@@ -1,0 +1,52 @@
+{
+  "version": "1.0.0",
+  "description": "Casos dorados para comparar interpretes LLM. Solo se evaluan los campos declarados en 'expected'. Los numeros admiten tolerancia; las categorias y etiquetas se comparan como conjuntos; las listas de texto exigen que el termino esperado aparezca.",
+  "default_tolerance_pct": 0.05,
+  "cases": [
+    {
+      "id": "g01",
+      "raw_text": "Quiero un plan semanal de 2000 kcal al dia, sin pescado.",
+      "expected": {
+        "target_kcal": 2000,
+        "excluded_categories": ["pescado"]
+      }
+    },
+    {
+      "id": "g02",
+      "raw_text": "Necesito un plan de 1800 kcal al dia con 120 g de proteina.",
+      "expected": {
+        "target_kcal": 1800,
+        "protein_g": 120
+      }
+    },
+    {
+      "id": "g03",
+      "raw_text": "No como lacteos ni frutos secos.",
+      "expected": {
+        "excluded_categories": ["lacteo", "fruto_seco"]
+      }
+    },
+    {
+      "id": "g04",
+      "raw_text": "Quiero pollo en el almuerzo.",
+      "expected": {
+        "preferred_items_must_include": [
+          {
+            "item": "pollo",
+            "meal_slot": "almuerzo"
+          }
+        ],
+        "ambiguities_min": 1
+      }
+    },
+    {
+      "id": "g05",
+      "raw_text": "Plan de 2500 kcal con 30% de la energia proveniente de grasa.",
+      "tolerance_pct": 0.10,
+      "expected": {
+        "target_kcal": 2500,
+        "fat_g": 83.33
+      }
+    }
+  ]
+}

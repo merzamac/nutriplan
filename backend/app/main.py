@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 
 from app.api.foods import router as foods_router
+from app.api.requests import router as requests_router
 
 app = FastAPI(
     title="NutriPlan API",
@@ -8,7 +9,8 @@ app = FastAPI(
     version="0.1.0",
 )
 
-app.include_router(foods_router)
+app.include_router(foods_router, prefix="/api/v1")
+app.include_router(requests_router, prefix="/api/v1")
 
 
 @app.get("/health", tags=["sistema"])

@@ -19,3 +19,7 @@ frontend/dist/
 # Sistema
 Thumbs.db
 .DS_Store
+
+# Solicitudes locales (Fase 2): contienen texto de usuarios
+data/requests/*.json
+data/requests/*.json.tmp

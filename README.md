@@ -10,15 +10,16 @@ frontend React.
 
 ```text
 backend/     API FastAPI (Python 3.12+, Pydantic v2)
-data/        catalogo curado y datos crudos de extraccion
+data/        catalogo curado, datos crudos y casos de evaluacion
 docs/        referencias bibliograficas
-scripts/     extraccion y validacion del catalogo
+scripts/     extraccion, validacion y comparacion de modelos
 frontend/    React + Vite + TS (Fase 5)
 ```
 
 ## Arranque local
 
 ```bash
+cp .env.example .env       # completar GEMINI_API_KEY y/o OPENROUTER_API_KEY
 cd backend
 uv sync
 uv run pytest
@@ -26,6 +27,27 @@ uv run uvicorn app.main:app --reload
 ```
 
 API en `http://localhost:8000` y documentacion en `http://localhost:8000/docs`.
+
+## Configuracion del interprete
+
+Los modelos disponibles se declaran en `.env`, como lista blanca separada por
+comas. La API solo acepta modelos declarados; un modelo desconocido responde
+`422` con la lista permitida.
+
+```env
+LLM_PROVIDER=gemini
+GEMINI_API_KEY=
+GEMINI_MODELS=gemini-2.5-flash,gemini-2.5-pro
+GEMINI_DEFAULT_MODEL=gemini-2.5-flash
+
+OPENROUTER_API_KEY=
+OPENROUTER_MODELS=openrouter/free,google/gemma-4-31b-it:free
+OPENROUTER_DEFAULT_MODEL=openrouter/free
+```
+
+Si el proveedor elegido no tiene API key, la app arranca igual y el endpoint de
+interpretacion responde `503` con un mensaje claro. Los tests no necesitan red
+ni claves: usan un interprete falso y transportes HTTP simulados.
 
 ## Catalogo
 
@@ -43,20 +65,60 @@ uv run --project backend python scripts/validate_catalog.py
 El extractor genera `data/raw/tca2012_extracted.csv` (662 alimentos) y
 `data/raw/tca2012_issues.csv` con las filas que requieren revision manual.
 
-## Endpoints (Fase 1)
+## Endpoints
+
+### Fase 1 - Catalogo
 
 | Metodo | Ruta | Descripcion |
 |---|---|---|
 | GET | `/health` | Estado del servicio |
-| GET | `/foods` | Listado con filtros `category`, `meal_slot`, `tag`, `q`, `offset`, `limit` |
-| GET | `/foods/search?q=` | Busqueda por nombre o etiqueta (ignora tildes) |
-| GET | `/foods/{food_id}` | Detalle de un alimento |
+| GET | `/api/v1/foods` | Listado con filtros `category`, `meal_slot`, `tag`, `q`, `offset`, `limit` |
+| GET | `/api/v1/foods/search?q=` | Busqueda por nombre o etiqueta (ignora tildes) |
+| GET | `/api/v1/foods/{food_id}` | Detalle de un alimento |
+
+### Fase 2 - Interprete de solicitudes
+
+| Metodo | Ruta | Descripcion |
+|---|---|---|
+| GET | `/api/v1/requests/models` | Modelos declarados por proveedor y si estan configurados |
+| POST | `/api/v1/requests/interpret` | Interpreta texto libre; guarda perfil, reporte y auditoria |
+| GET | `/api/v1/requests/{id}` | Recupera una solicitud con su traza cruda |
+| PATCH | `/api/v1/requests/{id}/confirm` | Revision humana; devuelve `409` si ya fue confirmada |
+
+El flujo es `interpret -> revision -> confirm`. El perfil interpretado es
+inmutable: la confirmacion guarda un `confirmed_profile` aparte junto con
+`reviewed_by` y `confirmed_at`. Cada respuesta del LLM se audita con proveedor,
+modelo solicitado/resuelto, modo de salida estructurada, tokens, latencia,
+hash del snapshot de modelos y respuesta cruda.
+
+### Validacion determinista
+
+El validador no llama a ningun LLM ni rellena datos faltantes. Verifica:
+
+- energia declarada vs. estimada con factores de Atwater (advertencia al 20 %);
+- distribucion de macros contra el RADM de adultos del VAREN 2018;
+- anclaje de terminos del usuario contra el catalogo (`resolved`, `ambiguous`,
+  `unresolved`);
+- presencia de kcal objetivo y ambiguedades que exigen revision humana.
 
 ## Pruebas
 
 ```bash
 cd backend
-uv run pytest        # 19 pruebas
+uv run pytest            # 66 pruebas, sin red
+uv run pytest -m live    # comparacion real; requiere API keys
 uv run ruff check .
-uv run mypy app
+uv run mypy app tests
+```
+
+## Comparacion de modelos (Fase 6)
+
+`data/evaluation/requests_golden.json` define casos con su perfil esperado.
+`scripts/compare_llms.py` ejecuta cada modelo configurado y produce una matriz
+de aciertos para la defensa de la tesis:
+
+```bash
+uv run --project backend python scripts/compare_llms.py \
+  --provider gemini --model gemini-2.5-flash \
+  --provider openrouter --model openrouter/free
 ```

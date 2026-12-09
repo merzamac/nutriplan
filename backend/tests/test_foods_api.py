@@ -6,33 +6,33 @@ client = TestClient(app)
 
 
 def test_listado_por_defecto_devuelve_50() -> None:
-    response = client.get("/foods")
+    response = client.get("/api/v1/foods")
     assert response.status_code == 200
     assert len(response.json()) == 50
 
 
 def test_filtro_por_categoria() -> None:
-    response = client.get("/foods", params={"category": "carne", "limit": 200})
+    response = client.get("/api/v1/foods", params={"category": "carne", "limit": 200})
     foods = response.json()
     assert foods
     assert all(food["category"] == "carne" for food in foods)
 
 
 def test_filtro_por_momento_del_dia() -> None:
-    response = client.get("/foods", params={"meal_slot": "merienda", "limit": 200})
+    response = client.get("/api/v1/foods", params={"meal_slot": "merienda", "limit": 200})
     foods = response.json()
     assert foods
     assert all("merienda" in food["meal_slots"] for food in foods)
 
 
 def test_busqueda_ignora_tildes() -> None:
-    response = client.get("/foods/search", params={"q": "platano"})
+    response = client.get("/api/v1/foods/search", params={"q": "platano"})
     assert response.status_code == 200
     assert any(food["id"] == "platano-maduro" for food in response.json())
 
 
 def test_detalle_de_alimento() -> None:
-    response = client.get("/foods/arroz-blanco-cocido")
+    response = client.get("/api/v1/foods/arroz-blanco-cocido")
     assert response.status_code == 200
     food = response.json()
     assert food["name"] == "Arroz blanco cocido"
@@ -40,17 +40,17 @@ def test_detalle_de_alimento() -> None:
 
 
 def test_detalle_inexistente_devuelve_404() -> None:
-    response = client.get("/foods/no-existe")
+    response = client.get("/api/v1/foods/no-existe")
     assert response.status_code == 404
 
 
 def test_paginacion() -> None:
-    primera = client.get("/foods", params={"limit": 5, "offset": 0}).json()
-    segunda = client.get("/foods", params={"limit": 5, "offset": 5}).json()
+    primera = client.get("/api/v1/foods", params={"limit": 5, "offset": 0}).json()
+    segunda = client.get("/api/v1/foods", params={"limit": 5, "offset": 5}).json()
     assert len(primera) == len(segunda) == 5
     assert {food["id"] for food in primera}.isdisjoint({food["id"] for food in segunda})
 
 
 def test_categoria_invalida_devuelve_422() -> None:
-    response = client.get("/foods", params={"category": "dulces"})
+    response = client.get("/api/v1/foods", params={"category": "dulces"})
     assert response.status_code == 422

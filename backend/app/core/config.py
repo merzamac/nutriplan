@@ -1,12 +1,28 @@
-from pathlib import Path
+from __future__ import annotations
 
-from pydantic_settings import BaseSettings, SettingsConfigDict
+import hashlib
+from functools import lru_cache
+from pathlib import Path
+from typing import Annotated, Literal
+
+from pydantic import SecretStr, field_validator, model_validator
+from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
 
+Provider = Literal["gemini", "openrouter"]
+
 
 class Settings(BaseSettings):
-    """Configuracion de la aplicacion, leida de variables de entorno o .env."""
+    """Configuracion de la aplicacion, leida de variables de entorno o .env.
+
+    Las listas de modelos se declaran separadas por comas, por ejemplo:
+
+        GEMINI_MODELS=gemini-2.5-flash,gemini-2.5-pro
+        OPENROUTER_MODELS=openrouter/free,google/gemma-4-31b-it:free
+
+    La lista actua como lista blanca: la API solo acepta modelos declarados.
+    """
 
     model_config = SettingsConfigDict(
         env_file=PROJECT_ROOT / ".env",
@@ -16,9 +32,98 @@ class Settings(BaseSettings):
 
     app_env: str = "local"
     catalog_path: Path = PROJECT_ROOT / "data" / "catalog.json"
+    requests_path: Path = PROJECT_ROOT / "data" / "requests"
     mongo_uri: str = "mongodb://localhost:27017"
     mongo_db_name: str = "nutriplan"
+
+    llm_provider: Provider = "gemini"
+    gemini_api_key: SecretStr | None = None
+    gemini_models: Annotated[list[str], NoDecode] = [
+        "gemini-2.5-flash",
+        "gemini-2.5-pro",
+    ]
+    gemini_default_model: str | None = None
+
+    openrouter_api_key: SecretStr | None = None
+    openrouter_models: Annotated[list[str], NoDecode] = [
+        "openrouter/free",
+        "google/gemma-4-31b-it:free",
+    ]
+    openrouter_default_model: str | None = None
+    openrouter_app_name: str = "NutriPlan-UC"
+
+    llm_timeout_sec: int = 60
+    llm_max_retries: int = 1
+    llm_max_output_tokens: int = 1500
+    max_request_chars: int = 4000
     solver_time_limit_sec: int = 60
 
+    @field_validator("catalog_path", "requests_path", mode="after")
+    @classmethod
+    def resolve_path(cls, value: Path) -> Path:
+        if value.is_absolute():
+            return value
+        return (PROJECT_ROOT / value).resolve()
 
-settings = Settings()
+    @field_validator("gemini_models", "openrouter_models", mode="before")
+    @classmethod
+    def split_csv(cls, value: object) -> object:
+        if isinstance(value, str):
+            items = (item.strip() for item in value.split(","))
+            return [item for item in items if item]
+        return value
+
+    @field_validator("gemini_models", "openrouter_models")
+    @classmethod
+    def dedupe(cls, value: list[str]) -> list[str]:
+        seen: set[str] = set()
+        ordered: list[str] = []
+        for model in value:
+            if model not in seen:
+                seen.add(model)
+                ordered.append(model)
+        return ordered
+
+    @model_validator(mode="after")
+    def check_model_lists(self) -> Settings:
+        for provider in ("gemini", "openrouter"):
+            models: list[str] = getattr(self, f"{provider}_models")
+            if not models:
+                raise ValueError(f"{provider.upper()}_MODELS no puede estar vacia")
+            default: str | None = getattr(self, f"{provider}_default_model")
+            if default is None:
+                setattr(self, f"{provider}_default_model", models[0])
+            elif default not in models:
+                raise ValueError(
+                    f"{provider.upper()}_DEFAULT_MODEL ({default}) no esta en "
+                    f"{provider.upper()}_MODELS"
+                )
+        return self
+
+    def models_for(self, provider: Provider) -> list[str]:
+        return list(getattr(self, f"{provider}_models"))
+
+    def default_model_for(self, provider: Provider) -> str:
+        return str(getattr(self, f"{provider}_default_model"))
+
+    def api_key_for(self, provider: Provider) -> str | None:
+        secret: SecretStr | None = getattr(self, f"{provider}_api_key")
+        if secret is None:
+            return None
+        value = secret.get_secret_value().strip()
+        return value or None
+
+    def is_configured(self, provider: Provider) -> bool:
+        return self.api_key_for(provider) is not None
+
+    def models_snapshot_hash(self, provider: Provider) -> str:
+        joined = "\n".join(sorted(self.models_for(provider)))
+        return hashlib.sha1(joined.encode("utf-8")).hexdigest()
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()
+
+
+settings = get_settings()
