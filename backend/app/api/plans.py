@@ -9,11 +9,13 @@ from app.api.deps import (
     OptimizerDep,
     PlanRepositoryDep,
     RequestRepositoryDep,
+    VerifierDep,
 )
 from app.interpreter.validator import validate_profile
 from app.optimizer.weekly import OptimizationError
 from app.schemas.plan import GeneratePlanRequest, WeeklyPlan
 from app.schemas.profile import REQUEST_ID_PATTERN
+from app.schemas.verification import VerificationReport
 
 router = APIRouter(prefix="/plans", tags=["planes"])
 
@@ -22,6 +24,7 @@ router = APIRouter(prefix="/plans", tags=["planes"])
 def generate_plan(
     payload: GeneratePlanRequest,
     optimizer: OptimizerDep,
+    verifier: VerifierDep,
     plans: PlanRepositoryDep,
     requests: RequestRepositoryDep,
     foods: FoodRepositoryDep,
@@ -61,12 +64,20 @@ def generate_plan(
 
     if report.warnings:
         merged = [*plan.warnings, *report.warnings]
-        plan = WeeklyPlan.model_validate(
-            {**plan.model_dump(), "warnings": list(dict.fromkeys(merged))}
-        )
+        plan = plan.model_copy(update={"warnings": list(dict.fromkeys(merged))})
 
+    verification = verifier.verify(plan)
+    plan = plan.model_copy(update={"verification": verification})
     plans.save(plan)
     return plan
+
+
+@router.post("/verify", response_model=VerificationReport)
+def verify_external_plan(
+    plan: WeeklyPlan,
+    verifier: VerifierDep,
+) -> VerificationReport:
+    return verifier.verify(plan)
 
 
 @router.get("", response_model=list[WeeklyPlan])
@@ -84,3 +95,34 @@ def get_plan(plan_id: str, plans: PlanRepositoryDep) -> WeeklyPlan:
     if plan is None:
         raise HTTPException(status_code=404, detail=f"Plan no encontrado: {plan_id}")
     return plan
+
+
+@router.post("/{plan_id}/verify", response_model=VerificationReport)
+def verify_stored_plan(
+    plan_id: str,
+    plans: PlanRepositoryDep,
+    verifier: VerifierDep,
+) -> VerificationReport:
+    plan = plans.get(plan_id)
+    if plan is None:
+        raise HTTPException(status_code=404, detail=f"Plan no encontrado: {plan_id}")
+    report = verifier.verify(plan)
+    updated = plan.model_copy(update={"verification": report})
+    plans.save(updated)
+    return report
+
+
+@router.get("/{plan_id}/verification", response_model=VerificationReport)
+def get_plan_verification(
+    plan_id: str,
+    plans: PlanRepositoryDep,
+) -> VerificationReport:
+    plan = plans.get(plan_id)
+    if plan is None:
+        raise HTTPException(status_code=404, detail=f"Plan no encontrado: {plan_id}")
+    if plan.verification is None:
+        raise HTTPException(
+            status_code=404,
+            detail=f"El plan {plan_id} aun no ha sido verificado",
+        )
+    return plan.verification

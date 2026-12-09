@@ -3,15 +3,21 @@
 from __future__ import annotations
 
 from datetime import datetime
-from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from app.schemas.food import MealSlot
+from app.schemas.nutrition import (
+    PLAN_ID_PATTERN as PLAN_ID_PATTERN,
+)
+from app.schemas.nutrition import (
+    NutritionTotals as NutritionTotals,
+)
+from app.schemas.nutrition import (
+    PlanStatus as PlanStatus,
+)
 from app.schemas.profile import REQUEST_ID_PATTERN, NutritionProfile
-
-PlanStatus = Literal["optimal", "infeasible", "time_limit", "error"]
-PLAN_ID_PATTERN = r"^plan_[a-f0-9]{12}$"
+from app.schemas.verification import VerificationReport
 
 DAY_LABELS: tuple[str, ...] = (
     "lunes",
@@ -24,15 +30,6 @@ DAY_LABELS: tuple[str, ...] = (
 )
 
 SLOTS: tuple[MealSlot, ...] = ("desayuno", "almuerzo", "cena", "merienda")
-
-
-class NutritionTotals(BaseModel):
-    model_config = ConfigDict(extra="forbid", frozen=True)
-
-    energy_kcal: float = Field(ge=0)
-    protein_g: float = Field(ge=0)
-    carbs_g: float = Field(ge=0)
-    fat_g: float = Field(ge=0)
 
 
 class PlanItem(BaseModel):
@@ -92,6 +89,7 @@ class WeeklyPlan(BaseModel):
     daily_average: NutritionTotals
     solver: SolverMetadata
     warnings: list[str] = Field(default_factory=list)
+    verification: VerificationReport | None = None
 
     @model_validator(mode="after")
     def check_days(self) -> WeeklyPlan:

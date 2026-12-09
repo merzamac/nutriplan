@@ -12,12 +12,14 @@ from app.optimizer.weekly import WeeklyPlanOptimizer
 from app.repositories.food_repository import FoodRepository, JsonFoodRepository
 from app.repositories.plan_repository import JsonPlanRepository, PlanRepository
 from app.repositories.request_repository import JsonRequestRepository, RequestRepository
+from app.verifier.audit import PlanVerifier
 
 _food_repository: FoodRepository | None = None
 _request_repository: RequestRepository | None = None
 _plan_repository: PlanRepository | None = None
 _interpreter_factory: InterpreterFactory | None = None
 _optimizer: WeeklyPlanOptimizer | None = None
+_verifier: PlanVerifier | None = None
 
 
 def get_settings() -> Settings:
@@ -67,9 +69,22 @@ def get_plan_optimizer() -> WeeklyPlanOptimizer:
     return _optimizer
 
 
+def get_plan_verifier() -> PlanVerifier:
+    global _verifier
+    if _verifier is None:
+        _verifier = PlanVerifier(
+            get_food_repository(),
+            max_repetitions_per_food=settings.max_repetitions_per_food,
+            min_items_per_meal=settings.min_items_per_meal,
+            max_items_per_meal=settings.max_items_per_meal,
+        )
+    return _verifier
+
+
 SettingsDep = Annotated[Settings, Depends(get_settings)]
 FactoryDep = Annotated[InterpreterFactory, Depends(get_interpreter_factory)]
 RequestRepositoryDep = Annotated[RequestRepository, Depends(get_request_repository)]
 PlanRepositoryDep = Annotated[PlanRepository, Depends(get_plan_repository)]
 FoodRepositoryDep = Annotated[FoodRepository, Depends(get_food_repository)]
 OptimizerDep = Annotated[WeeklyPlanOptimizer, Depends(get_plan_optimizer)]
+VerifierDep = Annotated[PlanVerifier, Depends(get_plan_verifier)]

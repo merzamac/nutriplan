@@ -111,6 +111,16 @@ El validador no llama a ningun LLM ni rellena datos faltantes. Verifica:
 
 El modelo en Pyomo + HiGHS (`appsi_highs`) optimiza 7 dias x 4 comidas respetando energia, macronutrientes (o RADM del VAREN 2018 cuando no se fijan gramos), limites de porcion, compatibilidad de momento del dia, exclusiones, preferencias y variedad semanal. Reporta explicitamente los estados `optimal`, `infeasible`, `time_limit` y `error`.
 
+### Fase 4 - Verificador Independiente
+
+| Metodo | Ruta | Descripcion |
+|---|---|---|
+| POST | `/api/v1/plans/verify` | Audita un `WeeklyPlan` enviado directamente y devuelve `VerificationReport` |
+| POST | `/api/v1/plans/{plan_id}/verify` | Re-verifica un plan guardado y actualiza su reporte |
+| GET | `/api/v1/plans/{plan_id}/verification` | Recupera el reporte de verificacion del plan |
+
+Implementado en Python puro (`app/verifier/`) sin importar `pyomo`, `highspy`, `optimizer` ni `interpreter`. Recalcula energia y macronutrientes directamente desde `data/catalog.json` y audita estructura, consistencia aritmetica, metas/RADM, exclusiones, porciones, `meal_slots`, variedad semanal, limites de frecuencia y estados sin solucion (`infeasible_proven` vs `time_limit_no_solution`).
+
 ## Pruebas
 
 ```bash
