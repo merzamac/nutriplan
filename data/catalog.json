@@ -1,0 +1,5238 @@
+{
+  "version": "1.0.0",
+  "description": "Catalogo curado de alimentos para planificacion semanal verificable. Valores por 100 g de parte comestible, INN Venezuela, revision 2012.",
+  "items": [
+    {
+      "id": "arroz-blanco-cocido",
+      "name": "Arroz blanco cocido",
+      "category": "cereal",
+      "preparation_state": "cocido",
+      "meal_slots": [
+        "desayuno",
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 106.0,
+        "protein_g": 2.2,
+        "fat_g": 0.1,
+        "carbs_g": 24.0,
+        "fiber_g": 0.4
+      },
+      "portion_bounds_g": {
+        "min_g": 80.0,
+        "max_g": 300.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1 taza cocida ≈ 200 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "sin-gluten",
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 2,
+        "page": 28
+      }
+    },
+    {
+      "id": "arroz-integral-cocido",
+      "name": "Arroz integral cocido",
+      "category": "cereal",
+      "preparation_state": "cocido",
+      "meal_slots": [
+        "desayuno",
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 96.0,
+        "protein_g": 2.4,
+        "fat_g": 0.3,
+        "carbs_g": 20.8,
+        "fiber_g": 1.8
+      },
+      "portion_bounds_g": {
+        "min_g": 80.0,
+        "max_g": 300.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1 taza cocida ≈ 200 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "sin-gluten",
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 9,
+        "page": 28
+      }
+    },
+    {
+      "id": "pasta-cocida",
+      "name": "Pasta cocida",
+      "category": "cereal",
+      "preparation_state": "cocido",
+      "meal_slots": [
+        "desayuno",
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 113.0,
+        "protein_g": 4.3,
+        "fat_g": 0.6,
+        "carbs_g": 22.6,
+        "fiber_g": 0.4
+      },
+      "portion_bounds_g": {
+        "min_g": 80.0,
+        "max_g": 300.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1 taza cocida ≈ 200 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 55,
+        "page": 36
+      }
+    },
+    {
+      "id": "pasta-cruda",
+      "name": "Pasta cruda",
+      "category": "cereal",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "desayuno",
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 363.0,
+        "protein_g": 15.6,
+        "fat_g": 1.6,
+        "carbs_g": 71.9,
+        "fiber_g": 0.5
+      },
+      "portion_bounds_g": {
+        "min_g": 40.0,
+        "max_g": 120.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1 taza cruda ≈ 100 g",
+      "yield_factor": 2.2,
+      "tags": [
+        "alto-en-carbohidratos",
+        "fuente-de-proteina",
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 54,
+        "page": 36
+      }
+    },
+    {
+      "id": "pan-blanco-de-sandwich",
+      "name": "Pan blanco de sandwich",
+      "category": "cereal",
+      "preparation_state": "procesado",
+      "meal_slots": [
+        "desayuno",
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 263.0,
+        "protein_g": 9.4,
+        "fat_g": 3.0,
+        "carbs_g": 49.6,
+        "fiber_g": 2.6
+      },
+      "portion_bounds_g": {
+        "min_g": 30.0,
+        "max_g": 150.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "2 rebanadas ≈ 60 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 47,
+        "page": 36
+      }
+    },
+    {
+      "id": "pan-integral-de-trigo",
+      "name": "Pan integral de trigo",
+      "category": "cereal",
+      "preparation_state": "procesado",
+      "meal_slots": [
+        "desayuno",
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 241.0,
+        "protein_g": 9.0,
+        "fat_g": 2.6,
+        "carbs_g": 45.4,
+        "fiber_g": 6.2
+      },
+      "portion_bounds_g": {
+        "min_g": 30.0,
+        "max_g": 150.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "2 rebanadas ≈ 60 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "alto-en-fibra",
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 51,
+        "page": 36
+      }
+    },
+    {
+      "id": "pan-canilla",
+      "name": "Pan canilla",
+      "category": "cereal",
+      "preparation_state": "procesado",
+      "meal_slots": [
+        "desayuno",
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 295.0,
+        "protein_g": 11.4,
+        "fat_g": 2.3,
+        "carbs_g": 57.1,
+        "fiber_g": 3.1
+      },
+      "portion_bounds_g": {
+        "min_g": 30.0,
+        "max_g": 150.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1 unidad ≈ 80 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "alto-en-carbohidratos",
+        "fuente-de-proteina",
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 48,
+        "page": 36
+      }
+    },
+    {
+      "id": "arepa-de-maiz-amarillo",
+      "name": "Arepa de maíz amarillo",
+      "category": "cereal",
+      "preparation_state": "cocido",
+      "meal_slots": [
+        "desayuno",
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 184.0,
+        "protein_g": 4.2,
+        "fat_g": 0.7,
+        "carbs_g": 40.2,
+        "fiber_g": 3.9
+      },
+      "portion_bounds_g": {
+        "min_g": 60.0,
+        "max_g": 240.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1 arepa ≈ 120 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "sin-gluten",
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 19,
+        "page": 28
+      }
+    },
+    {
+      "id": "arepa-de-maiz-blanco",
+      "name": "Arepa de maíz blanco",
+      "category": "cereal",
+      "preparation_state": "cocido",
+      "meal_slots": [
+        "desayuno",
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 168.0,
+        "protein_g": 3.8,
+        "fat_g": 0.6,
+        "carbs_g": 36.9,
+        "fiber_g": 3.6
+      },
+      "portion_bounds_g": {
+        "min_g": 60.0,
+        "max_g": 240.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1 arepa ≈ 120 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "sin-gluten",
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 29,
+        "page": 32
+      }
+    },
+    {
+      "id": "harina-de-maiz-precocida-amarilla",
+      "name": "Harina de maíz precocida amarilla",
+      "category": "cereal",
+      "preparation_state": "procesado",
+      "meal_slots": [
+        "desayuno",
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 355.0,
+        "protein_g": 7.2,
+        "fat_g": 1.2,
+        "carbs_g": 78.8,
+        "fiber_g": 3.2
+      },
+      "portion_bounds_g": {
+        "min_g": 20.0,
+        "max_g": 100.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1 taza ≈ 120 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "alto-en-carbohidratos",
+        "sin-gluten",
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 22,
+        "page": 28
+      }
+    },
+    {
+      "id": "harina-de-maiz-precocida-blanca",
+      "name": "Harina de maíz precocida blanca",
+      "category": "cereal",
+      "preparation_state": "procesado",
+      "meal_slots": [
+        "desayuno",
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 354.0,
+        "protein_g": 7.2,
+        "fat_g": 1.1,
+        "carbs_g": 77.7,
+        "fiber_g": 2.5
+      },
+      "portion_bounds_g": {
+        "min_g": 20.0,
+        "max_g": 100.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1 taza ≈ 120 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "alto-en-carbohidratos",
+        "sin-gluten",
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 33,
+        "page": 32
+      }
+    },
+    {
+      "id": "avena-en-hojuelas",
+      "name": "Avena en hojuelas",
+      "category": "cereal",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "desayuno",
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 348.0,
+        "protein_g": 9.6,
+        "fat_g": 7.3,
+        "carbs_g": 61.0,
+        "fiber_g": 10.2
+      },
+      "portion_bounds_g": {
+        "min_g": 30.0,
+        "max_g": 120.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1/2 taza ≈ 40 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "alto-en-carbohidratos",
+        "alto-en-fibra",
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 14,
+        "page": 28
+      }
+    },
+    {
+      "id": "harina-de-avena",
+      "name": "Harina de avena",
+      "category": "cereal",
+      "preparation_state": "procesado",
+      "meal_slots": [
+        "desayuno",
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 384.0,
+        "protein_g": 14.7,
+        "fat_g": 8.6,
+        "carbs_g": 62.9,
+        "fiber_g": 4.2
+      },
+      "portion_bounds_g": {
+        "min_g": 20.0,
+        "max_g": 100.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1/4 taza ≈ 30 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "alto-en-carbohidratos",
+        "fuente-de-proteina",
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 13,
+        "page": 28
+      }
+    },
+    {
+      "id": "cebada-en-grano",
+      "name": "Cebada en grano",
+      "category": "cereal",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "desayuno",
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 317.0,
+        "protein_g": 11.3,
+        "fat_g": 1.8,
+        "carbs_g": 64.0,
+        "fiber_g": 10.0
+      },
+      "portion_bounds_g": {
+        "min_g": 30.0,
+        "max_g": 120.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1/2 taza ≈ 90 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "alto-en-carbohidratos",
+        "alto-en-fibra",
+        "fuente-de-proteina",
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 16,
+        "page": 28
+      }
+    },
+    {
+      "id": "cebada-perlada",
+      "name": "Cebada perlada",
+      "category": "cereal",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "desayuno",
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 323.0,
+        "protein_g": 9.0,
+        "fat_g": 1.0,
+        "carbs_g": 69.5,
+        "fiber_g": 8.5
+      },
+      "portion_bounds_g": {
+        "min_g": 30.0,
+        "max_g": 120.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1/2 taza ≈ 90 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "alto-en-carbohidratos",
+        "alto-en-fibra",
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 18,
+        "page": 28
+      }
+    },
+    {
+      "id": "maiz-blanco-en-grano",
+      "name": "Maíz blanco en grano",
+      "category": "cereal",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "desayuno",
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 286.0,
+        "protein_g": 9.0,
+        "fat_g": 4.3,
+        "carbs_g": 52.8,
+        "fiber_g": 18.8
+      },
+      "portion_bounds_g": {
+        "min_g": 30.0,
+        "max_g": 150.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1/2 taza ≈ 80 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "alto-en-carbohidratos",
+        "alto-en-fibra",
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 31,
+        "page": 32
+      }
+    },
+    {
+      "id": "maiz-tierno-jojoto",
+      "name": "Maíz tierno (jojoto)",
+      "category": "cereal",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "desayuno",
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 98.0,
+        "protein_g": 3.4,
+        "fat_g": 1.0,
+        "carbs_g": 18.8,
+        "fiber_g": 1.9
+      },
+      "portion_bounds_g": {
+        "min_g": 50.0,
+        "max_g": 200.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1 mazorca ≈ 150 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "sin-gluten",
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 40,
+        "page": 32
+      }
+    },
+    {
+      "id": "galletas-de-soda",
+      "name": "Galletas de soda",
+      "category": "cereal",
+      "preparation_state": "procesado",
+      "meal_slots": [
+        "desayuno",
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 415.0,
+        "protein_g": 8.6,
+        "fat_g": 10.2,
+        "carbs_g": 72.4,
+        "fiber_g": null
+      },
+      "portion_bounds_g": {
+        "min_g": 15.0,
+        "max_g": 60.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "4 galletas ≈ 28 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "alto-en-carbohidratos",
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 41,
+        "page": 32
+      }
+    },
+    {
+      "id": "galletas-saltinas",
+      "name": "Galletas saltinas",
+      "category": "cereal",
+      "preparation_state": "procesado",
+      "meal_slots": [
+        "desayuno",
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 415.0,
+        "protein_g": 10.3,
+        "fat_g": 9.4,
+        "carbs_g": 72.8,
+        "fiber_g": null
+      },
+      "portion_bounds_g": {
+        "min_g": 15.0,
+        "max_g": 60.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "4 galletas ≈ 28 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "alto-en-carbohidratos",
+        "fuente-de-proteina",
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 45,
+        "page": 32
+      }
+    },
+    {
+      "id": "pasta-al-huevo",
+      "name": "Pasta al huevo",
+      "category": "cereal",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "desayuno",
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 372.0,
+        "protein_g": 15.6,
+        "fat_g": 2.3,
+        "carbs_g": 72.4,
+        "fiber_g": 0.7
+      },
+      "portion_bounds_g": {
+        "min_g": 40.0,
+        "max_g": 120.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1 taza cruda ≈ 100 g",
+      "yield_factor": 2.2,
+      "tags": [
+        "alto-en-carbohidratos",
+        "fuente-de-proteina"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 58,
+        "page": 36
+      }
+    },
+    {
+      "id": "papa",
+      "name": "Papa",
+      "category": "tuberculo",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 81.0,
+        "protein_g": 2.0,
+        "fat_g": 0.1,
+        "carbs_g": 17.9,
+        "fiber_g": 1.6
+      },
+      "portion_bounds_g": {
+        "min_g": 80.0,
+        "max_g": 300.0
+      },
+      "edible_fraction": 0.9,
+      "household_measure": "1 unidad mediana ≈ 150 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 348,
+        "page": 82
+      }
+    },
+    {
+      "id": "papa-cocida",
+      "name": "Papa cocida",
+      "category": "tuberculo",
+      "preparation_state": "cocido",
+      "meal_slots": [
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 68.0,
+        "protein_g": 2.0,
+        "fat_g": 0.1,
+        "carbs_g": 14.8,
+        "fiber_g": 1.3
+      },
+      "portion_bounds_g": {
+        "min_g": 80.0,
+        "max_g": 300.0
+      },
+      "edible_fraction": 0.9,
+      "household_measure": "1 unidad mediana ≈ 150 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 349,
+        "page": 82
+      }
+    },
+    {
+      "id": "yuca",
+      "name": "Yuca",
+      "category": "tuberculo",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 143.0,
+        "protein_g": 1.1,
+        "fat_g": 0.2,
+        "carbs_g": 34.2,
+        "fiber_g": 2.3
+      },
+      "portion_bounds_g": {
+        "min_g": 80.0,
+        "max_g": 300.0
+      },
+      "edible_fraction": 0.9,
+      "household_measure": "1 trozo ≈ 150 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 351,
+        "page": 82
+      }
+    },
+    {
+      "id": "yuca-cocida",
+      "name": "Yuca cocida",
+      "category": "tuberculo",
+      "preparation_state": "cocido",
+      "meal_slots": [
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 129.0,
+        "protein_g": 0.8,
+        "fat_g": 0.2,
+        "carbs_g": 30.9,
+        "fiber_g": 2.4
+      },
+      "portion_bounds_g": {
+        "min_g": 80.0,
+        "max_g": 300.0
+      },
+      "edible_fraction": 0.9,
+      "household_measure": "1 trozo ≈ 150 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 352,
+        "page": 82
+      }
+    },
+    {
+      "id": "name",
+      "name": "Ñame",
+      "category": "tuberculo",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 98.0,
+        "protein_g": 2.1,
+        "fat_g": 0.2,
+        "carbs_g": 21.9,
+        "fiber_g": 1.5
+      },
+      "portion_bounds_g": {
+        "min_g": 80.0,
+        "max_g": 300.0
+      },
+      "edible_fraction": 0.9,
+      "household_measure": "1 unidad mediana ≈ 150 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 343,
+        "page": 82
+      }
+    },
+    {
+      "id": "name-cocido",
+      "name": "Ñame cocido",
+      "category": "tuberculo",
+      "preparation_state": "cocido",
+      "meal_slots": [
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 88.0,
+        "protein_g": 1.7,
+        "fat_g": 0.1,
+        "carbs_g": 19.9,
+        "fiber_g": 1.8
+      },
+      "portion_bounds_g": {
+        "min_g": 80.0,
+        "max_g": 300.0
+      },
+      "edible_fraction": 0.9,
+      "household_measure": "1 unidad mediana ≈ 150 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 344,
+        "page": 82
+      }
+    },
+    {
+      "id": "batata",
+      "name": "Batata",
+      "category": "tuberculo",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 108.0,
+        "protein_g": 1.5,
+        "fat_g": 0.4,
+        "carbs_g": 24.7,
+        "fiber_g": 3.8
+      },
+      "portion_bounds_g": {
+        "min_g": 80.0,
+        "max_g": 300.0
+      },
+      "edible_fraction": 0.9,
+      "household_measure": "1 unidad mediana ≈ 150 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 339,
+        "page": 82
+      }
+    },
+    {
+      "id": "apio-arracacha",
+      "name": "Apio (arracacha)",
+      "category": "tuberculo",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 94.0,
+        "protein_g": 1.0,
+        "fat_g": 0.1,
+        "carbs_g": 22.3,
+        "fiber_g": 2.0
+      },
+      "portion_bounds_g": {
+        "min_g": 80.0,
+        "max_g": 300.0
+      },
+      "edible_fraction": 0.9,
+      "household_measure": "1 unidad mediana ≈ 150 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "sin-gluten",
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 337,
+        "page": 82
+      }
+    },
+    {
+      "id": "caraotas-negras-cocidas",
+      "name": "Caraotas negras cocidas",
+      "category": "leguminosa",
+      "preparation_state": "cocido",
+      "meal_slots": [
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 82.0,
+        "protein_g": 8.5,
+        "fat_g": 0.3,
+        "carbs_g": 11.3,
+        "fiber_g": 9.7
+      },
+      "portion_bounds_g": {
+        "min_g": 80.0,
+        "max_g": 250.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1 taza cocida ≈ 180 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "alto-en-fibra",
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 314,
+        "page": 78
+      }
+    },
+    {
+      "id": "caraotas-rojas-cocidas",
+      "name": "Caraotas rojas cocidas",
+      "category": "leguminosa",
+      "preparation_state": "cocido",
+      "meal_slots": [
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 91.0,
+        "protein_g": 8.6,
+        "fat_g": 0.5,
+        "carbs_g": 13.0,
+        "fiber_g": 8.1
+      },
+      "portion_bounds_g": {
+        "min_g": 80.0,
+        "max_g": 250.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1 taza cocida ≈ 180 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "alto-en-fibra",
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 317,
+        "page": 78
+      }
+    },
+    {
+      "id": "caraotas-blancas-cocidas",
+      "name": "Caraotas blancas cocidas",
+      "category": "leguminosa",
+      "preparation_state": "cocido",
+      "meal_slots": [
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 84.0,
+        "protein_g": 8.0,
+        "fat_g": 0.5,
+        "carbs_g": 11.8,
+        "fiber_g": 7.7
+      },
+      "portion_bounds_g": {
+        "min_g": 80.0,
+        "max_g": 250.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1 taza cocida ≈ 180 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "alto-en-fibra",
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 311,
+        "page": 78
+      }
+    },
+    {
+      "id": "lentejas-cocidas",
+      "name": "Lentejas cocidas",
+      "category": "leguminosa",
+      "preparation_state": "cocido",
+      "meal_slots": [
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 65.0,
+        "protein_g": 6.8,
+        "fat_g": 0.3,
+        "carbs_g": 8.7,
+        "fiber_g": 4.5
+      },
+      "portion_bounds_g": {
+        "min_g": 80.0,
+        "max_g": 250.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1 taza cocida ≈ 180 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 330,
+        "page": 78
+      }
+    },
+    {
+      "id": "garbanzos-cocidos",
+      "name": "Garbanzos cocidos",
+      "category": "leguminosa",
+      "preparation_state": "cocido",
+      "meal_slots": [
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 113.0,
+        "protein_g": 9.5,
+        "fat_g": 1.8,
+        "carbs_g": 14.7,
+        "fiber_g": 8.1
+      },
+      "portion_bounds_g": {
+        "min_g": 80.0,
+        "max_g": 250.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1 taza cocida ≈ 180 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "alto-en-fibra",
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 324,
+        "page": 78
+      }
+    },
+    {
+      "id": "arvejas-cocidas",
+      "name": "Arvejas cocidas",
+      "category": "leguminosa",
+      "preparation_state": "cocido",
+      "meal_slots": [
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 86.0,
+        "protein_g": 7.4,
+        "fat_g": 0.3,
+        "carbs_g": 13.5,
+        "fiber_g": 5.5
+      },
+      "portion_bounds_g": {
+        "min_g": 80.0,
+        "max_g": 250.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1 taza cocida ≈ 180 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 307,
+        "page": 78
+      }
+    },
+    {
+      "id": "quinchoncho-cocido",
+      "name": "Quinchoncho cocido",
+      "category": "leguminosa",
+      "preparation_state": "cocido",
+      "meal_slots": [
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 98.0,
+        "protein_g": 8.2,
+        "fat_g": 0.5,
+        "carbs_g": 15.2,
+        "fiber_g": 8.8
+      },
+      "portion_bounds_g": {
+        "min_g": 80.0,
+        "max_g": 250.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1 taza cocida ≈ 180 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "alto-en-fibra",
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 332,
+        "page": 78
+      }
+    },
+    {
+      "id": "soya-en-grano",
+      "name": "Soya en grano",
+      "category": "leguminosa",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 412.0,
+        "protein_g": 33.4,
+        "fat_g": 16.1,
+        "carbs_g": 38.3,
+        "fiber_g": null
+      },
+      "portion_bounds_g": {
+        "min_g": 30.0,
+        "max_g": 120.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1/2 taza ≈ 90 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "fuente-de-proteina",
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 334,
+        "page": 78
+      }
+    },
+    {
+      "id": "pechuga-de-pollo-cocida",
+      "name": "Pechuga de pollo cocida",
+      "category": "carne",
+      "preparation_state": "cocido",
+      "meal_slots": [
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 143.0,
+        "protein_g": 28.6,
+        "fat_g": 3.2,
+        "carbs_g": 0.0,
+        "fiber_g": 0.0
+      },
+      "portion_bounds_g": {
+        "min_g": 80.0,
+        "max_g": 220.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1 pechuga ≈ 150 g",
+      "yield_factor": 0.75,
+      "tags": [
+        "fuente-de-proteina"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 96,
+        "page": 40
+      }
+    },
+    {
+      "id": "pechuga-de-pollo-sin-piel",
+      "name": "Pechuga de pollo sin piel",
+      "category": "carne",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 103.0,
+        "protein_g": 23.1,
+        "fat_g": 1.2,
+        "carbs_g": 0.0,
+        "fiber_g": 0.0
+      },
+      "portion_bounds_g": {
+        "min_g": 80.0,
+        "max_g": 220.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1 pechuga ≈ 180 g",
+      "yield_factor": 0.75,
+      "tags": [
+        "fuente-de-proteina"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 100,
+        "page": 40
+      }
+    },
+    {
+      "id": "muslo-de-pollo-sin-piel",
+      "name": "Muslo de pollo sin piel",
+      "category": "carne",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 115.0,
+        "protein_g": 20.1,
+        "fat_g": 3.8,
+        "carbs_g": 0.0,
+        "fiber_g": 0.0
+      },
+      "portion_bounds_g": {
+        "min_g": 80.0,
+        "max_g": 250.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1 muslo ≈ 120 g",
+      "yield_factor": 0.75,
+      "tags": [
+        "fuente-de-proteina"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 94,
+        "page": 40
+      }
+    },
+    {
+      "id": "pierna-de-pollo-sin-piel",
+      "name": "Pierna de pollo sin piel",
+      "category": "carne",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 113.0,
+        "protein_g": 20.6,
+        "fat_g": 3.4,
+        "carbs_g": 0.0,
+        "fiber_g": 0.0
+      },
+      "portion_bounds_g": {
+        "min_g": 80.0,
+        "max_g": 250.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1 pierna ≈ 150 g",
+      "yield_factor": 0.75,
+      "tags": [
+        "fuente-de-proteina"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 102,
+        "page": 40
+      }
+    },
+    {
+      "id": "lomo-de-cerdo-magro",
+      "name": "Lomo de cerdo magro",
+      "category": "carne",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 121.0,
+        "protein_g": 24.4,
+        "fat_g": 2.6,
+        "carbs_g": 0.0,
+        "fiber_g": 0.0
+      },
+      "portion_bounds_g": {
+        "min_g": 80.0,
+        "max_g": 250.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1 filete ≈ 120 g",
+      "yield_factor": 0.75,
+      "tags": [
+        "fuente-de-proteina"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 110,
+        "page": 44
+      }
+    },
+    {
+      "id": "chuleta-de-cerdo-magra",
+      "name": "Chuleta de cerdo magra",
+      "category": "carne",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 111.0,
+        "protein_g": 22.9,
+        "fat_g": 2.2,
+        "carbs_g": 0.0,
+        "fiber_g": 0.0
+      },
+      "portion_bounds_g": {
+        "min_g": 80.0,
+        "max_g": 250.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1 chuleta ≈ 130 g",
+      "yield_factor": 0.75,
+      "tags": [
+        "fuente-de-proteina"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 107,
+        "page": 44
+      }
+    },
+    {
+      "id": "pernil-de-cerdo-magro",
+      "name": "Pernil de cerdo magro",
+      "category": "carne",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 120.0,
+        "protein_g": 21.4,
+        "fat_g": 3.8,
+        "carbs_g": 0.0,
+        "fiber_g": 0.0
+      },
+      "portion_bounds_g": {
+        "min_g": 80.0,
+        "max_g": 250.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1 filete ≈ 120 g",
+      "yield_factor": 0.75,
+      "tags": [
+        "fuente-de-proteina"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 114,
+        "page": 44
+      }
+    },
+    {
+      "id": "chocozuela-de-res",
+      "name": "Chocozuela de res",
+      "category": "carne",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 100.0,
+        "protein_g": 22.3,
+        "fat_g": 1.2,
+        "carbs_g": 0.0,
+        "fiber_g": 0.0
+      },
+      "portion_bounds_g": {
+        "min_g": 80.0,
+        "max_g": 250.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1 filete ≈ 120 g",
+      "yield_factor": 0.75,
+      "tags": [
+        "fuente-de-proteina"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 155,
+        "page": 52
+      }
+    },
+    {
+      "id": "falda-de-res",
+      "name": "Falda de res",
+      "category": "carne",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 91.0,
+        "protein_g": 20.6,
+        "fat_g": 0.9,
+        "carbs_g": 0.0,
+        "fiber_g": 0.0
+      },
+      "portion_bounds_g": {
+        "min_g": 80.0,
+        "max_g": 250.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1 filete ≈ 120 g",
+      "yield_factor": 0.75,
+      "tags": [
+        "fuente-de-proteina"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 156,
+        "page": 52
+      }
+    },
+    {
+      "id": "lagarto-de-res",
+      "name": "Lagarto de res",
+      "category": "carne",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 84.0,
+        "protein_g": 20.5,
+        "fat_g": 0.2,
+        "carbs_g": 0.0,
+        "fiber_g": 0.0
+      },
+      "portion_bounds_g": {
+        "min_g": 80.0,
+        "max_g": 250.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1 filete ≈ 120 g",
+      "yield_factor": 0.75,
+      "tags": [
+        "fuente-de-proteina"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 158,
+        "page": 52
+      }
+    },
+    {
+      "id": "muchacho-redondo-de-res",
+      "name": "Muchacho redondo de res",
+      "category": "carne",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 98.0,
+        "protein_g": 21.8,
+        "fat_g": 1.2,
+        "carbs_g": 0.0,
+        "fiber_g": 0.0
+      },
+      "portion_bounds_g": {
+        "min_g": 80.0,
+        "max_g": 250.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1 filete ≈ 120 g",
+      "yield_factor": 0.75,
+      "tags": [
+        "fuente-de-proteina"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 160,
+        "page": 52
+      }
+    },
+    {
+      "id": "pulpa-negra-de-res",
+      "name": "Pulpa negra de res",
+      "category": "carne",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 104.0,
+        "protein_g": 21.6,
+        "fat_g": 1.9,
+        "carbs_g": 0.0,
+        "fiber_g": 0.0
+      },
+      "portion_bounds_g": {
+        "min_g": 80.0,
+        "max_g": 250.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1 filete ≈ 120 g",
+      "yield_factor": 0.75,
+      "tags": [
+        "fuente-de-proteina"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 163,
+        "page": 52
+      }
+    },
+    {
+      "id": "solomo-de-res",
+      "name": "Solomo de res",
+      "category": "carne",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 98.0,
+        "protein_g": 23.2,
+        "fat_g": 0.6,
+        "carbs_g": 0.0,
+        "fiber_g": 0.0
+      },
+      "portion_bounds_g": {
+        "min_g": 80.0,
+        "max_g": 250.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1 filete ≈ 120 g",
+      "yield_factor": 0.75,
+      "tags": [
+        "fuente-de-proteina"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 165,
+        "page": 52
+      }
+    },
+    {
+      "id": "carne-molida-de-res",
+      "name": "Carne molida de res",
+      "category": "carne",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 201.0,
+        "protein_g": 18.2,
+        "fat_g": 14.2,
+        "carbs_g": 0.0,
+        "fiber_g": 0.0
+      },
+      "portion_bounds_g": {
+        "min_g": 80.0,
+        "max_g": 250.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1 porción ≈ 120 g",
+      "yield_factor": 0.75,
+      "tags": [
+        "fuente-de-proteina"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 154,
+        "page": 52
+      }
+    },
+    {
+      "id": "higado-de-cerdo",
+      "name": "Hígado de cerdo",
+      "category": "carne",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 134.0,
+        "protein_g": 20.0,
+        "fat_g": 4.7,
+        "carbs_g": 3.0,
+        "fiber_g": 0.0
+      },
+      "portion_bounds_g": {
+        "min_g": 80.0,
+        "max_g": 250.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1 filete ≈ 120 g",
+      "yield_factor": 0.75,
+      "tags": [
+        "fuente-de-proteina"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 116,
+        "page": 44
+      }
+    },
+    {
+      "id": "higado-de-pollo",
+      "name": "Hígado de pollo",
+      "category": "carne",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 157.0,
+        "protein_g": 17.9,
+        "fat_g": 7.3,
+        "carbs_g": 5.0,
+        "fiber_g": 0.0
+      },
+      "portion_bounds_g": {
+        "min_g": 80.0,
+        "max_g": 250.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1 filete ≈ 120 g",
+      "yield_factor": 0.75,
+      "tags": [
+        "fuente-de-proteina"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 89,
+        "page": 40
+      }
+    },
+    {
+      "id": "jamon-cocido",
+      "name": "Jamón cocido",
+      "category": "carne",
+      "preparation_state": "procesado",
+      "meal_slots": [
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 94.0,
+        "protein_g": 13.2,
+        "fat_g": 3.9,
+        "carbs_g": 1.6,
+        "fiber_g": 0.0
+      },
+      "portion_bounds_g": {
+        "min_g": 20.0,
+        "max_g": 100.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "2 láminas ≈ 40 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "fuente-de-proteina"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 118,
+        "page": 44
+      }
+    },
+    {
+      "id": "jamon-serrano",
+      "name": "Jamón serrano",
+      "category": "carne",
+      "preparation_state": "procesado",
+      "meal_slots": [
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 175.0,
+        "protein_g": 35.4,
+        "fat_g": 3.4,
+        "carbs_g": 0.6,
+        "fiber_g": 0.0
+      },
+      "portion_bounds_g": {
+        "min_g": 20.0,
+        "max_g": 80.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "2 láminas ≈ 30 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "fuente-de-proteina"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 122,
+        "page": 44
+      }
+    },
+    {
+      "id": "corvina",
+      "name": "Corvina",
+      "category": "pescado",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 94.0,
+        "protein_g": 20.8,
+        "fat_g": 1.2,
+        "carbs_g": 0.0,
+        "fiber_g": 0.0
+      },
+      "portion_bounds_g": {
+        "min_g": 80.0,
+        "max_g": 250.0
+      },
+      "edible_fraction": 0.8,
+      "household_measure": "1 filete ≈ 130 g",
+      "yield_factor": 0.8,
+      "tags": [
+        "fuente-de-proteina"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 203,
+        "page": 56
+      }
+    },
+    {
+      "id": "merluza",
+      "name": "Merluza",
+      "category": "pescado",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 91.0,
+        "protein_g": 20.5,
+        "fat_g": 1.0,
+        "carbs_g": 0.0,
+        "fiber_g": 0.0
+      },
+      "portion_bounds_g": {
+        "min_g": 80.0,
+        "max_g": 250.0
+      },
+      "edible_fraction": 0.8,
+      "household_measure": "1 filete ≈ 130 g",
+      "yield_factor": 0.8,
+      "tags": [
+        "fuente-de-proteina"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 218,
+        "page": 60
+      }
+    },
+    {
+      "id": "pargo",
+      "name": "Pargo",
+      "category": "pescado",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 77.0,
+        "protein_g": 18.2,
+        "fat_g": 0.5,
+        "carbs_g": 0.0,
+        "fiber_g": 0.0
+      },
+      "portion_bounds_g": {
+        "min_g": 80.0,
+        "max_g": 250.0
+      },
+      "edible_fraction": 0.8,
+      "household_measure": "1 filete ≈ 130 g",
+      "yield_factor": 0.8,
+      "tags": [
+        "fuente-de-proteina"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 222,
+        "page": 60
+      }
+    },
+    {
+      "id": "jurel",
+      "name": "Jurel",
+      "category": "pescado",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 112.0,
+        "protein_g": 22.0,
+        "fat_g": 2.7,
+        "carbs_g": 0.0,
+        "fiber_g": 0.0
+      },
+      "portion_bounds_g": {
+        "min_g": 80.0,
+        "max_g": 250.0
+      },
+      "edible_fraction": 0.8,
+      "household_measure": "1 filete ≈ 130 g",
+      "yield_factor": 0.8,
+      "tags": [
+        "fuente-de-proteina"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 207,
+        "page": 56
+      }
+    },
+    {
+      "id": "sardinas",
+      "name": "Sardinas",
+      "category": "pescado",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 145.0,
+        "protein_g": 20.6,
+        "fat_g": 7.0,
+        "carbs_g": 0.0,
+        "fiber_g": 0.0
+      },
+      "portion_bounds_g": {
+        "min_g": 60.0,
+        "max_g": 200.0
+      },
+      "edible_fraction": 0.8,
+      "household_measure": "1 filete ≈ 130 g",
+      "yield_factor": 0.8,
+      "tags": [
+        "fuente-de-proteina"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 232,
+        "page": 60
+      }
+    },
+    {
+      "id": "sardinas-enlatadas",
+      "name": "Sardinas enlatadas",
+      "category": "pescado",
+      "preparation_state": "enlatado",
+      "meal_slots": [
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 183.0,
+        "protein_g": 24.9,
+        "fat_g": 9.3,
+        "carbs_g": 0.0,
+        "fiber_g": 0.0
+      },
+      "portion_bounds_g": {
+        "min_g": 60.0,
+        "max_g": 200.0
+      },
+      "edible_fraction": 0.8,
+      "household_measure": "1 filete ≈ 130 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "fuente-de-proteina"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 233,
+        "page": 60
+      }
+    },
+    {
+      "id": "trucha-arcoiris",
+      "name": "Trucha arcoíris",
+      "category": "pescado",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 103.0,
+        "protein_g": 19.5,
+        "fat_g": 2.7,
+        "carbs_g": 0.0,
+        "fiber_g": 0.0
+      },
+      "portion_bounds_g": {
+        "min_g": 80.0,
+        "max_g": 250.0
+      },
+      "edible_fraction": 0.8,
+      "household_measure": "1 filete ≈ 130 g",
+      "yield_factor": 0.8,
+      "tags": [
+        "fuente-de-proteina"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 240,
+        "page": 64
+      }
+    },
+    {
+      "id": "bacalao",
+      "name": "Bacalao",
+      "category": "pescado",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 73.0,
+        "protein_g": 17.5,
+        "fat_g": 0.3,
+        "carbs_g": 0.0,
+        "fiber_g": 0.0
+      },
+      "portion_bounds_g": {
+        "min_g": 80.0,
+        "max_g": 250.0
+      },
+      "edible_fraction": 0.8,
+      "household_measure": "1 filete ≈ 130 g",
+      "yield_factor": 0.8,
+      "tags": [
+        "fuente-de-proteina"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 187,
+        "page": 56
+      }
+    },
+    {
+      "id": "camarones",
+      "name": "Camarones",
+      "category": "pescado",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 91.0,
+        "protein_g": 19.7,
+        "fat_g": 1.3,
+        "carbs_g": 0.0,
+        "fiber_g": 0.0
+      },
+      "portion_bounds_g": {
+        "min_g": 60.0,
+        "max_g": 200.0
+      },
+      "edible_fraction": 0.8,
+      "household_measure": "1 filete ≈ 130 g",
+      "yield_factor": 0.8,
+      "tags": [
+        "fuente-de-proteina"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 244,
+        "page": 64
+      }
+    },
+    {
+      "id": "langostinos",
+      "name": "Langostinos",
+      "category": "pescado",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 89.0,
+        "protein_g": 20.3,
+        "fat_g": 0.9,
+        "carbs_g": 0.0,
+        "fiber_g": 0.0
+      },
+      "portion_bounds_g": {
+        "min_g": 60.0,
+        "max_g": 200.0
+      },
+      "edible_fraction": 0.8,
+      "household_measure": "1 filete ≈ 130 g",
+      "yield_factor": 0.8,
+      "tags": [
+        "fuente-de-proteina"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 249,
+        "page": 64
+      }
+    },
+    {
+      "id": "calamares",
+      "name": "Calamares",
+      "category": "pescado",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 80.0,
+        "protein_g": 16.8,
+        "fat_g": 1.4,
+        "carbs_g": 0.0,
+        "fiber_g": 0.0
+      },
+      "portion_bounds_g": {
+        "min_g": 60.0,
+        "max_g": 200.0
+      },
+      "edible_fraction": 0.8,
+      "household_measure": "1 filete ≈ 130 g",
+      "yield_factor": 0.8,
+      "tags": [
+        "fuente-de-proteina"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 243,
+        "page": 64
+      }
+    },
+    {
+      "id": "pulpo",
+      "name": "Pulpo",
+      "category": "pescado",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 64.0,
+        "protein_g": 14.2,
+        "fat_g": 0.6,
+        "carbs_g": 0.4,
+        "fiber_g": 0.0
+      },
+      "portion_bounds_g": {
+        "min_g": 60.0,
+        "max_g": 200.0
+      },
+      "edible_fraction": 0.8,
+      "household_measure": "1 filete ≈ 130 g",
+      "yield_factor": 0.8,
+      "tags": [
+        "fuente-de-proteina"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 253,
+        "page": 64
+      }
+    },
+    {
+      "id": "almejas",
+      "name": "Almejas",
+      "category": "pescado",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 73.0,
+        "protein_g": 12.6,
+        "fat_g": 1.6,
+        "carbs_g": 2.0,
+        "fiber_g": 0.0
+      },
+      "portion_bounds_g": {
+        "min_g": 60.0,
+        "max_g": 200.0
+      },
+      "edible_fraction": 0.8,
+      "household_measure": "1 filete ≈ 130 g",
+      "yield_factor": 0.8,
+      "tags": [
+        "fuente-de-proteina"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 242,
+        "page": 64
+      }
+    },
+    {
+      "id": "cangrejos-enlatados",
+      "name": "Cangrejos enlatados",
+      "category": "pescado",
+      "preparation_state": "enlatado",
+      "meal_slots": [
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 97.0,
+        "protein_g": 17.4,
+        "fat_g": 2.5,
+        "carbs_g": 1.1,
+        "fiber_g": 0.0
+      },
+      "portion_bounds_g": {
+        "min_g": 60.0,
+        "max_g": 200.0
+      },
+      "edible_fraction": 0.8,
+      "household_measure": "1 filete ≈ 130 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "fuente-de-proteina"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 245,
+        "page": 64
+      }
+    },
+    {
+      "id": "huevo-de-gallina",
+      "name": "Huevo de gallina",
+      "category": "huevo",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "desayuno",
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 156.0,
+        "protein_g": 12.4,
+        "fat_g": 11.1,
+        "carbs_g": 1.5,
+        "fiber_g": 0.0
+      },
+      "portion_bounds_g": {
+        "min_g": 50.0,
+        "max_g": 150.0
+      },
+      "edible_fraction": 0.88,
+      "household_measure": "1 unidad ≈ 50 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "fuente-de-proteina",
+        "vegetariano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 255,
+        "page": 68
+      }
+    },
+    {
+      "id": "clara-de-huevo",
+      "name": "Clara de huevo",
+      "category": "huevo",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "desayuno",
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 46.0,
+        "protein_g": 10.8,
+        "fat_g": 0.2,
+        "carbs_g": 0.6,
+        "fiber_g": 0.0
+      },
+      "portion_bounds_g": {
+        "min_g": 60.0,
+        "max_g": 200.0
+      },
+      "edible_fraction": 0.88,
+      "household_measure": "3 claras ≈ 100 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "fuente-de-proteina",
+        "vegetariano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 256,
+        "page": 68
+      }
+    },
+    {
+      "id": "yema-de-huevo",
+      "name": "Yema de huevo",
+      "category": "huevo",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "desayuno",
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 354.0,
+        "protein_g": 16.1,
+        "fat_g": 31.6,
+        "carbs_g": 1.2,
+        "fiber_g": 0.0
+      },
+      "portion_bounds_g": {
+        "min_g": 10.0,
+        "max_g": 60.0
+      },
+      "edible_fraction": 0.88,
+      "household_measure": "1 yema ≈ 17 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "alto-en-grasa",
+        "fuente-de-proteina",
+        "vegetariano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 257,
+        "page": 68
+      }
+    },
+    {
+      "id": "leche-completa-de-vaca",
+      "name": "Leche completa de vaca",
+      "category": "lacteo",
+      "preparation_state": "procesado",
+      "meal_slots": [
+        "desayuno",
+        "merienda"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 63.0,
+        "protein_g": 3.5,
+        "fat_g": 3.4,
+        "carbs_g": 4.7,
+        "fiber_g": 0.0
+      },
+      "portion_bounds_g": {
+        "min_g": 150.0,
+        "max_g": 400.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1 vaso ≈ 240 ml",
+      "yield_factor": 1.0,
+      "tags": [
+        "vegetariano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 266,
+        "page": 70
+      }
+    },
+    {
+      "id": "leche-descremada-de-vaca",
+      "name": "Leche descremada de vaca",
+      "category": "lacteo",
+      "preparation_state": "procesado",
+      "meal_slots": [
+        "desayuno",
+        "merienda"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 43.0,
+        "protein_g": 3.6,
+        "fat_g": 0.9,
+        "carbs_g": 5.0,
+        "fiber_g": 0.0
+      },
+      "portion_bounds_g": {
+        "min_g": 150.0,
+        "max_g": 400.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1 vaso ≈ 240 ml",
+      "yield_factor": 1.0,
+      "tags": [
+        "vegetariano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 267,
+        "page": 70
+      }
+    },
+    {
+      "id": "leche-en-polvo-completa",
+      "name": "Leche en polvo completa",
+      "category": "lacteo",
+      "preparation_state": "procesado",
+      "meal_slots": [
+        "desayuno",
+        "merienda"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 492.0,
+        "protein_g": 25.8,
+        "fat_g": 26.7,
+        "carbs_g": 38.0,
+        "fiber_g": 0.0
+      },
+      "portion_bounds_g": {
+        "min_g": 10.0,
+        "max_g": 60.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "2 cucharadas ≈ 20 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "alto-en-grasa",
+        "fuente-de-proteina",
+        "vegetariano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 268,
+        "page": 70
+      }
+    },
+    {
+      "id": "leche-en-polvo-descremada",
+      "name": "Leche en polvo descremada",
+      "category": "lacteo",
+      "preparation_state": "procesado",
+      "meal_slots": [
+        "desayuno",
+        "merienda"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 356.0,
+        "protein_g": 35.0,
+        "fat_g": 1.0,
+        "carbs_g": 51.8,
+        "fiber_g": 0.0
+      },
+      "portion_bounds_g": {
+        "min_g": 10.0,
+        "max_g": 60.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "2 cucharadas ≈ 20 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "alto-en-carbohidratos",
+        "fuente-de-proteina",
+        "vegetariano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 269,
+        "page": 70
+      }
+    },
+    {
+      "id": "yogur-natural-completo",
+      "name": "Yogur natural completo",
+      "category": "lacteo",
+      "preparation_state": "procesado",
+      "meal_slots": [
+        "desayuno",
+        "merienda"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 74.0,
+        "protein_g": 4.3,
+        "fat_g": 3.8,
+        "carbs_g": 5.7,
+        "fiber_g": 0.0
+      },
+      "portion_bounds_g": {
+        "min_g": 100.0,
+        "max_g": 300.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1 pote ≈ 150 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "vegetariano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 304,
+        "page": 74
+      }
+    },
+    {
+      "id": "yogur-natural-descremado",
+      "name": "Yogur natural descremado",
+      "category": "lacteo",
+      "preparation_state": "procesado",
+      "meal_slots": [
+        "desayuno",
+        "merienda"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 51.0,
+        "protein_g": 4.6,
+        "fat_g": 0.6,
+        "carbs_g": 6.9,
+        "fiber_g": 0.0
+      },
+      "portion_bounds_g": {
+        "min_g": 100.0,
+        "max_g": 300.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1 pote ≈ 150 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "vegetariano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 305,
+        "page": 74
+      }
+    },
+    {
+      "id": "queso-blanco-duro-completo",
+      "name": "Queso blanco duro completo",
+      "category": "lacteo",
+      "preparation_state": "cocido",
+      "meal_slots": [
+        "desayuno",
+        "merienda"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 389.0,
+        "protein_g": 24.9,
+        "fat_g": 31.5,
+        "carbs_g": 1.4,
+        "fiber_g": 0.0
+      },
+      "portion_bounds_g": {
+        "min_g": 20.0,
+        "max_g": 100.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1 lámina ≈ 30 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "alto-en-grasa",
+        "fuente-de-proteina",
+        "vegetariano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 281,
+        "page": 70
+      }
+    },
+    {
+      "id": "queso-blanco-duro-descremado",
+      "name": "Queso blanco duro descremado",
+      "category": "lacteo",
+      "preparation_state": "cocido",
+      "meal_slots": [
+        "desayuno",
+        "merienda"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 224.0,
+        "protein_g": 38.2,
+        "fat_g": 5.7,
+        "carbs_g": 4.9,
+        "fiber_g": 0.0
+      },
+      "portion_bounds_g": {
+        "min_g": 20.0,
+        "max_g": 100.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1 lámina ≈ 30 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "fuente-de-proteina",
+        "vegetariano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 282,
+        "page": 70
+      }
+    },
+    {
+      "id": "queso-guayanes",
+      "name": "Queso guayanés",
+      "category": "lacteo",
+      "preparation_state": "cocido",
+      "meal_slots": [
+        "desayuno",
+        "merienda"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 284.0,
+        "protein_g": 18.8,
+        "fat_g": 23.0,
+        "carbs_g": 0.4,
+        "fiber_g": 0.0
+      },
+      "portion_bounds_g": {
+        "min_g": 20.0,
+        "max_g": 100.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1 trozo ≈ 40 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "alto-en-grasa",
+        "fuente-de-proteina",
+        "vegetariano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 292,
+        "page": 74
+      }
+    },
+    {
+      "id": "requeson",
+      "name": "Requesón",
+      "category": "lacteo",
+      "preparation_state": "cocido",
+      "meal_slots": [
+        "desayuno",
+        "merienda"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 161.0,
+        "protein_g": 13.4,
+        "fat_g": 10.8,
+        "carbs_g": 2.6,
+        "fiber_g": 0.0
+      },
+      "portion_bounds_g": {
+        "min_g": 20.0,
+        "max_g": 120.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "2 cucharadas ≈ 40 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "fuente-de-proteina",
+        "vegetariano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 297,
+        "page": 74
+      }
+    },
+    {
+      "id": "queso-mozzarella",
+      "name": "Queso mozzarella",
+      "category": "lacteo",
+      "preparation_state": "cocido",
+      "meal_slots": [
+        "desayuno",
+        "merienda"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 230.0,
+        "protein_g": 19.9,
+        "fat_g": 16.1,
+        "carbs_g": 1.3,
+        "fiber_g": 0.0
+      },
+      "portion_bounds_g": {
+        "min_g": 20.0,
+        "max_g": 100.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1 lámina ≈ 30 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "fuente-de-proteina",
+        "vegetariano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 294,
+        "page": 74
+      }
+    },
+    {
+      "id": "queso-de-mano",
+      "name": "Queso de mano",
+      "category": "lacteo",
+      "preparation_state": "cocido",
+      "meal_slots": [
+        "desayuno",
+        "merienda"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 316.0,
+        "protein_g": 19.3,
+        "fat_g": 24.8,
+        "carbs_g": 4.0,
+        "fiber_g": null
+      },
+      "portion_bounds_g": {
+        "min_g": 20.0,
+        "max_g": 100.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1 trozo ≈ 40 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "alto-en-grasa",
+        "fuente-de-proteina",
+        "vegetariano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 290,
+        "page": 74
+      }
+    },
+    {
+      "id": "acelga",
+      "name": "Acelga",
+      "category": "vegetal",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 19.0,
+        "protein_g": 2.0,
+        "fat_g": 0.2,
+        "carbs_g": 2.2,
+        "fiber_g": 3.6
+      },
+      "portion_bounds_g": {
+        "min_g": 50.0,
+        "max_g": 250.0
+      },
+      "edible_fraction": 0.9,
+      "household_measure": "1 taza ≈ 100 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 353,
+        "page": 86
+      }
+    },
+    {
+      "id": "espinaca",
+      "name": "Espinaca",
+      "category": "vegetal",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 17.0,
+        "protein_g": 2.3,
+        "fat_g": 0.3,
+        "carbs_g": 1.3,
+        "fiber_g": 2.5
+      },
+      "portion_bounds_g": {
+        "min_g": 50.0,
+        "max_g": 250.0
+      },
+      "edible_fraction": 0.9,
+      "household_measure": "1 taza ≈ 100 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 375,
+        "page": 86
+      }
+    },
+    {
+      "id": "lechuga",
+      "name": "Lechuga",
+      "category": "vegetal",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 10.0,
+        "protein_g": 1.2,
+        "fat_g": 0.2,
+        "carbs_g": 0.9,
+        "fiber_g": 2.6
+      },
+      "portion_bounds_g": {
+        "min_g": 50.0,
+        "max_g": 250.0
+      },
+      "edible_fraction": 0.9,
+      "household_measure": "1 taza ≈ 100 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 379,
+        "page": 86
+      }
+    },
+    {
+      "id": "repollo-blanco",
+      "name": "Repollo blanco",
+      "category": "vegetal",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 25.0,
+        "protein_g": 1.4,
+        "fat_g": 0.2,
+        "carbs_g": 4.3,
+        "fiber_g": 2.0
+      },
+      "portion_bounds_g": {
+        "min_g": 50.0,
+        "max_g": 250.0
+      },
+      "edible_fraction": 0.9,
+      "household_measure": "1 taza ≈ 100 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 391,
+        "page": 90
+      }
+    },
+    {
+      "id": "brocoli",
+      "name": "Brócoli",
+      "category": "vegetal",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 27.0,
+        "protein_g": 3.8,
+        "fat_g": 0.4,
+        "carbs_g": 2.1,
+        "fiber_g": 4.4
+      },
+      "portion_bounds_g": {
+        "min_g": 50.0,
+        "max_g": 250.0
+      },
+      "edible_fraction": 0.9,
+      "household_measure": "1 taza ≈ 100 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 366,
+        "page": 86
+      }
+    },
+    {
+      "id": "coliflor",
+      "name": "Coliflor",
+      "category": "vegetal",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 19.0,
+        "protein_g": 2.5,
+        "fat_g": 0.2,
+        "carbs_g": 1.8,
+        "fiber_g": 4.1
+      },
+      "portion_bounds_g": {
+        "min_g": 50.0,
+        "max_g": 250.0
+      },
+      "edible_fraction": 0.9,
+      "household_measure": "1 taza ≈ 100 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 369,
+        "page": 86
+      }
+    },
+    {
+      "id": "zanahoria",
+      "name": "Zanahoria",
+      "category": "vegetal",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 32.0,
+        "protein_g": 1.0,
+        "fat_g": 0.2,
+        "carbs_g": 6.5,
+        "fiber_g": 2.2
+      },
+      "portion_bounds_g": {
+        "min_g": 50.0,
+        "max_g": 250.0
+      },
+      "edible_fraction": 0.9,
+      "household_measure": "1 taza ≈ 100 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 400,
+        "page": 90
+      }
+    },
+    {
+      "id": "tomate",
+      "name": "Tomate",
+      "category": "vegetal",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 15.0,
+        "protein_g": 1.4,
+        "fat_g": 0.2,
+        "carbs_g": 1.9,
+        "fiber_g": 1.3
+      },
+      "portion_bounds_g": {
+        "min_g": 50.0,
+        "max_g": 250.0
+      },
+      "edible_fraction": 0.9,
+      "household_measure": "1 taza ≈ 100 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 395,
+        "page": 90
+      }
+    },
+    {
+      "id": "cebolla",
+      "name": "Cebolla",
+      "category": "vegetal",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 43.0,
+        "protein_g": 1.4,
+        "fat_g": 0.2,
+        "carbs_g": 9.0,
+        "fiber_g": 2.1
+      },
+      "portion_bounds_g": {
+        "min_g": 50.0,
+        "max_g": 250.0
+      },
+      "edible_fraction": 0.9,
+      "household_measure": "1 taza ≈ 100 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 368,
+        "page": 86
+      }
+    },
+    {
+      "id": "ajoporro",
+      "name": "Ajoporro",
+      "category": "vegetal",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 36.0,
+        "protein_g": 1.5,
+        "fat_g": 0.1,
+        "carbs_g": 7.2,
+        "fiber_g": 4.2
+      },
+      "portion_bounds_g": {
+        "min_g": 50.0,
+        "max_g": 250.0
+      },
+      "edible_fraction": 0.9,
+      "household_measure": "1 taza ≈ 100 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 359,
+        "page": 86
+      }
+    },
+    {
+      "id": "pimenton-rojo",
+      "name": "Pimentón rojo",
+      "category": "vegetal",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 20.0,
+        "protein_g": 0.8,
+        "fat_g": 0.2,
+        "carbs_g": 3.9,
+        "fiber_g": 2.3
+      },
+      "portion_bounds_g": {
+        "min_g": 50.0,
+        "max_g": 250.0
+      },
+      "edible_fraction": 0.9,
+      "household_measure": "1 taza ≈ 100 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 384,
+        "page": 90
+      }
+    },
+    {
+      "id": "pimenton-verde",
+      "name": "Pimentón verde",
+      "category": "vegetal",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 19.0,
+        "protein_g": 0.9,
+        "fat_g": 0.1,
+        "carbs_g": 3.7,
+        "fiber_g": 2.2
+      },
+      "portion_bounds_g": {
+        "min_g": 50.0,
+        "max_g": 250.0
+      },
+      "edible_fraction": 0.9,
+      "household_measure": "1 taza ≈ 100 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 385,
+        "page": 90
+      }
+    },
+    {
+      "id": "berenjena",
+      "name": "Berenjena",
+      "category": "vegetal",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 18.0,
+        "protein_g": 1.0,
+        "fat_g": 0.3,
+        "carbs_g": 2.8,
+        "fiber_g": 2.7
+      },
+      "portion_bounds_g": {
+        "min_g": 50.0,
+        "max_g": 250.0
+      },
+      "edible_fraction": 0.9,
+      "household_measure": "1 taza ≈ 100 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 364,
+        "page": 86
+      }
+    },
+    {
+      "id": "auyama",
+      "name": "Auyama",
+      "category": "vegetal",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 43.0,
+        "protein_g": 1.5,
+        "fat_g": 0.4,
+        "carbs_g": 8.4,
+        "fiber_g": 1.3
+      },
+      "portion_bounds_g": {
+        "min_g": 50.0,
+        "max_g": 250.0
+      },
+      "edible_fraction": 0.9,
+      "household_measure": "1 taza ≈ 100 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 362,
+        "page": 86
+      }
+    },
+    {
+      "id": "chayota",
+      "name": "Chayota",
+      "category": "vegetal",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 25.0,
+        "protein_g": 0.7,
+        "fat_g": 0.2,
+        "carbs_g": 5.2,
+        "fiber_g": 1.5
+      },
+      "portion_bounds_g": {
+        "min_g": 50.0,
+        "max_g": 250.0
+      },
+      "edible_fraction": 0.9,
+      "household_measure": "1 taza ≈ 100 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 371,
+        "page": 86
+      }
+    },
+    {
+      "id": "pepino",
+      "name": "Pepino",
+      "category": "vegetal",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 13.0,
+        "protein_g": 0.7,
+        "fat_g": 0.1,
+        "carbs_g": 2.4,
+        "fiber_g": 0.8
+      },
+      "portion_bounds_g": {
+        "min_g": 50.0,
+        "max_g": 250.0
+      },
+      "edible_fraction": 0.9,
+      "household_measure": "1 taza ≈ 100 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 382,
+        "page": 90
+      }
+    },
+    {
+      "id": "vainita",
+      "name": "Vainita",
+      "category": "vegetal",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 31.0,
+        "protein_g": 2.4,
+        "fat_g": 0.2,
+        "carbs_g": 4.8,
+        "fiber_g": 4.3
+      },
+      "portion_bounds_g": {
+        "min_g": 50.0,
+        "max_g": 250.0
+      },
+      "edible_fraction": 0.9,
+      "household_measure": "1 taza ≈ 100 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 397,
+        "page": 90
+      }
+    },
+    {
+      "id": "apio-espana",
+      "name": "Apio España",
+      "category": "vegetal",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 16.0,
+        "protein_g": 0.9,
+        "fat_g": 0.1,
+        "carbs_g": 2.8,
+        "fiber_g": 1.5
+      },
+      "portion_bounds_g": {
+        "min_g": 50.0,
+        "max_g": 250.0
+      },
+      "edible_fraction": 0.9,
+      "household_measure": "1 taza ≈ 100 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 361,
+        "page": 86
+      }
+    },
+    {
+      "id": "hongos",
+      "name": "Hongos",
+      "category": "vegetal",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 26.0,
+        "protein_g": 2.7,
+        "fat_g": 0.2,
+        "carbs_g": 3.4,
+        "fiber_g": 2.0
+      },
+      "portion_bounds_g": {
+        "min_g": 50.0,
+        "max_g": 250.0
+      },
+      "edible_fraction": 0.9,
+      "household_measure": "1 taza ≈ 70 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 376,
+        "page": 86
+      }
+    },
+    {
+      "id": "ajo",
+      "name": "Ajo",
+      "category": "vegetal",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 129.0,
+        "protein_g": 5.1,
+        "fat_g": 0.2,
+        "carbs_g": 27.8,
+        "fiber_g": null
+      },
+      "portion_bounds_g": {
+        "min_g": 2.0,
+        "max_g": 15.0
+      },
+      "edible_fraction": 0.9,
+      "household_measure": "1 diente ≈ 3 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 358,
+        "page": 86
+      }
+    },
+    {
+      "id": "uva",
+      "name": "Uva",
+      "category": "fruta",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "desayuno",
+        "merienda"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 68.0,
+        "protein_g": 0.7,
+        "fat_g": 0.3,
+        "carbs_g": 15.7,
+        "fiber_g": 1.5
+      },
+      "portion_bounds_g": {
+        "min_g": 80.0,
+        "max_g": 250.0
+      },
+      "edible_fraction": 0.8,
+      "household_measure": "1 unidad mediana ≈ 150 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 493,
+        "page": 102
+      }
+    },
+    {
+      "id": "pina",
+      "name": "Piña",
+      "category": "fruta",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "desayuno",
+        "merienda"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 55.0,
+        "protein_g": 0.4,
+        "fat_g": 0.2,
+        "carbs_g": 8.4,
+        "fiber_g": 5.7
+      },
+      "portion_bounds_g": {
+        "min_g": 80.0,
+        "max_g": 300.0
+      },
+      "edible_fraction": 0.6,
+      "household_measure": "1 rodaja ≈ 100 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 474,
+        "page": 102
+      }
+    },
+    {
+      "id": "lechosa",
+      "name": "Lechosa",
+      "category": "fruta",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "desayuno",
+        "merienda"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 31.0,
+        "protein_g": 0.6,
+        "fat_g": 0.1,
+        "carbs_g": 6.9,
+        "fiber_g": 1.5
+      },
+      "portion_bounds_g": {
+        "min_g": 80.0,
+        "max_g": 300.0
+      },
+      "edible_fraction": 0.7,
+      "household_measure": "1 taza ≈ 150 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 441,
+        "page": 98
+      }
+    },
+    {
+      "id": "naranja",
+      "name": "Naranja",
+      "category": "fruta",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "desayuno",
+        "merienda"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 58.0,
+        "protein_g": 0.7,
+        "fat_g": 0.1,
+        "carbs_g": 13.9,
+        "fiber_g": null
+      },
+      "portion_bounds_g": {
+        "min_g": 80.0,
+        "max_g": 300.0
+      },
+      "edible_fraction": 0.75,
+      "household_measure": "1 unidad ≈ 180 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 462,
+        "page": 102
+      }
+    },
+    {
+      "id": "mandarina",
+      "name": "Mandarina",
+      "category": "fruta",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "desayuno",
+        "merienda"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 50.0,
+        "protein_g": 0.8,
+        "fat_g": 0.3,
+        "carbs_g": 11.9,
+        "fiber_g": null
+      },
+      "portion_bounds_g": {
+        "min_g": 80.0,
+        "max_g": 300.0
+      },
+      "edible_fraction": 0.75,
+      "household_measure": "1 unidad ≈ 90 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 446,
+        "page": 98
+      }
+    },
+    {
+      "id": "mango",
+      "name": "Mango",
+      "category": "fruta",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "desayuno",
+        "merienda"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 62.0,
+        "protein_g": 0.6,
+        "fat_g": 0.1,
+        "carbs_g": 14.6,
+        "fiber_g": 2.0
+      },
+      "portion_bounds_g": {
+        "min_g": 80.0,
+        "max_g": 300.0
+      },
+      "edible_fraction": 0.7,
+      "household_measure": "1 unidad ≈ 200 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 448,
+        "page": 98
+      }
+    },
+    {
+      "id": "guayaba",
+      "name": "Guayaba",
+      "category": "fruta",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "desayuno",
+        "merienda"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 29.0,
+        "protein_g": 1.0,
+        "fat_g": 0.4,
+        "carbs_g": 5.4,
+        "fiber_g": 3.5
+      },
+      "portion_bounds_g": {
+        "min_g": 80.0,
+        "max_g": 300.0
+      },
+      "edible_fraction": 0.9,
+      "household_measure": "1 unidad ≈ 100 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 434,
+        "page": 98
+      }
+    },
+    {
+      "id": "fresa",
+      "name": "Fresa",
+      "category": "fruta",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "desayuno",
+        "merienda"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 39.0,
+        "protein_g": 0.8,
+        "fat_g": 0.5,
+        "carbs_g": 7.9,
+        "fiber_g": 1.8
+      },
+      "portion_bounds_g": {
+        "min_g": 80.0,
+        "max_g": 300.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1 taza ≈ 150 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 428,
+        "page": 94
+      }
+    },
+    {
+      "id": "manzana-criolla",
+      "name": "Manzana criolla",
+      "category": "fruta",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "desayuno",
+        "merienda"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 42.0,
+        "protein_g": 0.4,
+        "fat_g": 0.2,
+        "carbs_g": 9.7,
+        "fiber_g": 1.5
+      },
+      "portion_bounds_g": {
+        "min_g": 80.0,
+        "max_g": 300.0
+      },
+      "edible_fraction": 0.85,
+      "household_measure": "1 unidad ≈ 180 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 451,
+        "page": 98
+      }
+    },
+    {
+      "id": "manzana-importada",
+      "name": "Manzana importada",
+      "category": "fruta",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "desayuno",
+        "merienda"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 55.0,
+        "protein_g": 0.3,
+        "fat_g": 0.3,
+        "carbs_g": 12.8,
+        "fiber_g": 1.9
+      },
+      "portion_bounds_g": {
+        "min_g": 80.0,
+        "max_g": 300.0
+      },
+      "edible_fraction": 0.85,
+      "household_measure": "1 unidad ≈ 180 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 452,
+        "page": 98
+      }
+    },
+    {
+      "id": "pera",
+      "name": "Pera",
+      "category": "fruta",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "desayuno",
+        "merienda"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 63.0,
+        "protein_g": 0.7,
+        "fat_g": 0.4,
+        "carbs_g": 14.2,
+        "fiber_g": 3.0
+      },
+      "portion_bounds_g": {
+        "min_g": 80.0,
+        "max_g": 300.0
+      },
+      "edible_fraction": 0.85,
+      "household_measure": "1 unidad ≈ 170 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 471,
+        "page": 102
+      }
+    },
+    {
+      "id": "melon",
+      "name": "Melón",
+      "category": "fruta",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "desayuno",
+        "merienda"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 21.0,
+        "protein_g": 0.6,
+        "fat_g": 0.2,
+        "carbs_g": 4.3,
+        "fiber_g": 0.3
+      },
+      "portion_bounds_g": {
+        "min_g": 80.0,
+        "max_g": 300.0
+      },
+      "edible_fraction": 0.6,
+      "household_measure": "1 rodaja ≈ 150 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 458,
+        "page": 98
+      }
+    },
+    {
+      "id": "semeruco",
+      "name": "Semeruco",
+      "category": "fruta",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "desayuno",
+        "merienda"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 40.0,
+        "protein_g": 0.4,
+        "fat_g": 0.4,
+        "carbs_g": 9.1,
+        "fiber_g": null
+      },
+      "portion_bounds_g": {
+        "min_g": 80.0,
+        "max_g": 300.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1 taza ≈ 100 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 487,
+        "page": 102
+      }
+    },
+    {
+      "id": "platano-maduro",
+      "name": "Plátano maduro",
+      "category": "fruta",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "desayuno",
+        "merienda"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 137.0,
+        "protein_g": 1.2,
+        "fat_g": 0.4,
+        "carbs_g": 32.1,
+        "fiber_g": 1.9
+      },
+      "portion_bounds_g": {
+        "min_g": 80.0,
+        "max_g": 300.0
+      },
+      "edible_fraction": 0.65,
+      "household_measure": "1 unidad ≈ 120 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 476,
+        "page": 102
+      }
+    },
+    {
+      "id": "platano-verde",
+      "name": "Plátano verde",
+      "category": "fruta",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "desayuno",
+        "merienda"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 148.0,
+        "protein_g": 1.4,
+        "fat_g": 0.3,
+        "carbs_g": 34.9,
+        "fiber_g": 2.2
+      },
+      "portion_bounds_g": {
+        "min_g": 80.0,
+        "max_g": 300.0
+      },
+      "edible_fraction": 0.65,
+      "household_measure": "1 unidad ≈ 150 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 480,
+        "page": 102
+      }
+    },
+    {
+      "id": "coco-maduro",
+      "name": "Coco maduro",
+      "category": "fruta",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "desayuno",
+        "merienda"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 295.0,
+        "protein_g": 3.5,
+        "fat_g": 27.2,
+        "carbs_g": 9.1,
+        "fiber_g": 8.4
+      },
+      "portion_bounds_g": {
+        "min_g": 20.0,
+        "max_g": 80.0
+      },
+      "edible_fraction": 0.5,
+      "household_measure": "1 taza rallado ≈ 80 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "alto-en-fibra",
+        "alto-en-grasa",
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 421,
+        "page": 94
+      }
+    },
+    {
+      "id": "aceite-de-girasol",
+      "name": "Aceite de girasol",
+      "category": "grasa",
+      "preparation_state": "procesado",
+      "meal_slots": [
+        "desayuno",
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 884.0,
+        "protein_g": 0.0,
+        "fat_g": 100.0,
+        "carbs_g": 0.0,
+        "fiber_g": 0.0
+      },
+      "portion_bounds_g": {
+        "min_g": 5.0,
+        "max_g": 25.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1 cucharada ≈ 14 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "alto-en-grasa"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 540,
+        "page": 112
+      }
+    },
+    {
+      "id": "aceite-de-oliva",
+      "name": "Aceite de oliva",
+      "category": "grasa",
+      "preparation_state": "procesado",
+      "meal_slots": [
+        "desayuno",
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 884.0,
+        "protein_g": 0.0,
+        "fat_g": 100.0,
+        "carbs_g": 0.0,
+        "fiber_g": 0.0
+      },
+      "portion_bounds_g": {
+        "min_g": 5.0,
+        "max_g": 25.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1 cucharada ≈ 14 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "alto-en-grasa"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 542,
+        "page": 112
+      }
+    },
+    {
+      "id": "aceite-de-maiz",
+      "name": "Aceite de maíz",
+      "category": "grasa",
+      "preparation_state": "procesado",
+      "meal_slots": [
+        "desayuno",
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 884.0,
+        "protein_g": 0.0,
+        "fat_g": 100.0,
+        "carbs_g": 0.0,
+        "fiber_g": 0.0
+      },
+      "portion_bounds_g": {
+        "min_g": 5.0,
+        "max_g": 25.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1 cucharada ≈ 14 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "alto-en-grasa"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 541,
+        "page": 112
+      }
+    },
+    {
+      "id": "aceite-de-soya",
+      "name": "Aceite de soya",
+      "category": "grasa",
+      "preparation_state": "procesado",
+      "meal_slots": [
+        "desayuno",
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 884.0,
+        "protein_g": 0.0,
+        "fat_g": 100.0,
+        "carbs_g": 0.0,
+        "fiber_g": 0.0
+      },
+      "portion_bounds_g": {
+        "min_g": 5.0,
+        "max_g": 25.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1 cucharada ≈ 14 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "alto-en-grasa"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 545,
+        "page": 112
+      }
+    },
+    {
+      "id": "mantequilla-con-sal",
+      "name": "Mantequilla con sal",
+      "category": "grasa",
+      "preparation_state": "procesado",
+      "meal_slots": [
+        "desayuno",
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 717.0,
+        "protein_g": 0.85,
+        "fat_g": 81.11,
+        "carbs_g": 0.06,
+        "fiber_g": 0.0
+      },
+      "portion_bounds_g": {
+        "min_g": 5.0,
+        "max_g": 25.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1 cucharada ≈ 14 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "alto-en-grasa"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 549,
+        "page": 112
+      }
+    },
+    {
+      "id": "mantequilla-sin-sal",
+      "name": "Mantequilla sin sal",
+      "category": "grasa",
+      "preparation_state": "procesado",
+      "meal_slots": [
+        "desayuno",
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 717.0,
+        "protein_g": 0.85,
+        "fat_g": 81.11,
+        "carbs_g": 0.06,
+        "fiber_g": 0.0
+      },
+      "portion_bounds_g": {
+        "min_g": 5.0,
+        "max_g": 25.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1 cucharada ≈ 14 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "alto-en-grasa"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 551,
+        "page": 112
+      }
+    },
+    {
+      "id": "margarina-suave",
+      "name": "Margarina suave",
+      "category": "grasa",
+      "preparation_state": "procesado",
+      "meal_slots": [
+        "desayuno",
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 531.0,
+        "protein_g": 0.6,
+        "fat_g": 60.0,
+        "carbs_g": 0.0,
+        "fiber_g": 0.0
+      },
+      "portion_bounds_g": {
+        "min_g": 5.0,
+        "max_g": 25.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1 cucharada ≈ 14 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "alto-en-grasa"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 552,
+        "page": 112
+      }
+    },
+    {
+      "id": "aguacate",
+      "name": "Aguacate",
+      "category": "grasa",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "desayuno",
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 152.0,
+        "protein_g": 1.3,
+        "fat_g": 14.0,
+        "carbs_g": 5.2,
+        "fiber_g": 2.8
+      },
+      "portion_bounds_g": {
+        "min_g": 30.0,
+        "max_g": 150.0
+      },
+      "edible_fraction": 0.7,
+      "household_measure": "1/2 unidad ≈ 100 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "grasa-saludable",
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 354,
+        "page": 86
+      }
+    },
+    {
+      "id": "mani-tostado",
+      "name": "Maní tostado",
+      "category": "fruto_seco",
+      "preparation_state": "procesado",
+      "meal_slots": [
+        "merienda"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 558.0,
+        "protein_g": 28.8,
+        "fat_g": 45.4,
+        "carbs_g": 8.5,
+        "fiber_g": 11.1
+      },
+      "portion_bounds_g": {
+        "min_g": 10.0,
+        "max_g": 50.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1 puñado ≈ 30 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "alto-en-fibra",
+        "alto-en-grasa",
+        "fuente-de-proteina",
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 645,
+        "page": 124
+      }
+    },
+    {
+      "id": "almendra",
+      "name": "Almendra",
+      "category": "fruto_seco",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "merienda"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 579.0,
+        "protein_g": 18.6,
+        "fat_g": 54.1,
+        "carbs_g": 4.3,
+        "fiber_g": 15.3
+      },
+      "portion_bounds_g": {
+        "min_g": 10.0,
+        "max_g": 50.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1 puñado ≈ 30 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "alto-en-fibra",
+        "alto-en-grasa",
+        "fuente-de-proteina",
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 642,
+        "page": 124
+      }
+    },
+    {
+      "id": "nuez",
+      "name": "Nuez",
+      "category": "fruto_seco",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "merienda"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 772.0,
+        "protein_g": 14.0,
+        "fat_g": 63.3,
+        "carbs_g": 11.5,
+        "fiber_g": 6.2
+      },
+      "portion_bounds_g": {
+        "min_g": 10.0,
+        "max_g": 50.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1 puñado ≈ 30 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "alto-en-fibra",
+        "alto-en-grasa",
+        "fuente-de-proteina",
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 647,
+        "page": 124
+      }
+    },
+    {
+      "id": "merey-nuez",
+      "name": "Merey (nuez)",
+      "category": "fruto_seco",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "merienda"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 567.0,
+        "protein_g": 19.4,
+        "fat_g": 42.2,
+        "carbs_g": 27.3,
+        "fiber_g": 2.9
+      },
+      "portion_bounds_g": {
+        "min_g": 10.0,
+        "max_g": 50.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1 puñado ≈ 30 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "alto-en-grasa",
+        "fuente-de-proteina",
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 646,
+        "page": 124
+      }
+    },
+    {
+      "id": "pistacho",
+      "name": "Pistacho",
+      "category": "fruto_seco",
+      "preparation_state": "crudo",
+      "meal_slots": [
+        "merienda"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 581.0,
+        "protein_g": 17.6,
+        "fat_g": 51.6,
+        "carbs_g": 11.6,
+        "fiber_g": 10.6
+      },
+      "portion_bounds_g": {
+        "min_g": 10.0,
+        "max_g": 50.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1 puñado ≈ 30 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "alto-en-fibra",
+        "alto-en-grasa",
+        "fuente-de-proteina",
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 649,
+        "page": 124
+      }
+    },
+    {
+      "id": "arepa-con-carne-mechada",
+      "name": "Arepa con carne mechada",
+      "category": "preparacion",
+      "preparation_state": "cocido",
+      "meal_slots": [
+        "desayuno",
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 160.0,
+        "protein_g": 15.5,
+        "fat_g": 2.7,
+        "carbs_g": 18.5,
+        "fiber_g": 2.3
+      },
+      "portion_bounds_g": {
+        "min_g": 120.0,
+        "max_g": 350.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1 arepa ≈ 180 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "fuente-de-proteina",
+        "sin-gluten"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 497,
+        "page": 106
+      }
+    },
+    {
+      "id": "arepa-con-pollo",
+      "name": "Arepa con pollo",
+      "category": "preparacion",
+      "preparation_state": "cocido",
+      "meal_slots": [
+        "desayuno",
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 160.0,
+        "protein_g": 10.9,
+        "fat_g": 3.8,
+        "carbs_g": 20.7,
+        "fiber_g": 2.0
+      },
+      "portion_bounds_g": {
+        "min_g": 120.0,
+        "max_g": 350.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1 arepa ≈ 180 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "fuente-de-proteina",
+        "sin-gluten"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 500,
+        "page": 106
+      }
+    },
+    {
+      "id": "arepa-con-queso-guayanes",
+      "name": "Arepa con queso guayanés",
+      "category": "preparacion",
+      "preparation_state": "cocido",
+      "meal_slots": [
+        "desayuno",
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 198.0,
+        "protein_g": 8.8,
+        "fat_g": 8.4,
+        "carbs_g": 21.7,
+        "fiber_g": 2.5
+      },
+      "portion_bounds_g": {
+        "min_g": 120.0,
+        "max_g": 350.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1 arepa ≈ 180 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "sin-gluten",
+        "vegetariano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 501,
+        "page": 106
+      }
+    },
+    {
+      "id": "cachapa",
+      "name": "Cachapa",
+      "category": "preparacion",
+      "preparation_state": "cocido",
+      "meal_slots": [
+        "desayuno",
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 137.0,
+        "protein_g": 4.0,
+        "fat_g": 1.3,
+        "carbs_g": 27.3,
+        "fiber_g": 6.9
+      },
+      "portion_bounds_g": {
+        "min_g": 100.0,
+        "max_g": 300.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1 unidad ≈ 150 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "alto-en-fibra",
+        "sin-gluten"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 503,
+        "page": 106
+      }
+    },
+    {
+      "id": "casabe",
+      "name": "Casabe",
+      "category": "preparacion",
+      "preparation_state": "procesado",
+      "meal_slots": [
+        "desayuno",
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 333.0,
+        "protein_g": 1.3,
+        "fat_g": 0.6,
+        "carbs_g": 80.6,
+        "fiber_g": 4.1
+      },
+      "portion_bounds_g": {
+        "min_g": 30.0,
+        "max_g": 120.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1 torta ≈ 60 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "alto-en-carbohidratos",
+        "sin-gluten",
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 506,
+        "page": 106
+      }
+    },
+    {
+      "id": "cotufa",
+      "name": "Cotufa",
+      "category": "preparacion",
+      "preparation_state": "procesado",
+      "meal_slots": [
+        "desayuno",
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 350.0,
+        "protein_g": 12.0,
+        "fat_g": 5.6,
+        "carbs_g": 62.8,
+        "fiber_g": 10.0
+      },
+      "portion_bounds_g": {
+        "min_g": 20.0,
+        "max_g": 80.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "3 tazas ≈ 30 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "alto-en-carbohidratos",
+        "alto-en-fibra",
+        "fuente-de-proteina",
+        "sin-gluten",
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 508,
+        "page": 106
+      }
+    },
+    {
+      "id": "empanada-de-carne",
+      "name": "Empanada de carne",
+      "category": "preparacion",
+      "preparation_state": "cocido",
+      "meal_slots": [
+        "desayuno",
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 282.0,
+        "protein_g": 5.8,
+        "fat_g": 14.7,
+        "carbs_g": 31.7,
+        "fiber_g": null
+      },
+      "portion_bounds_g": {
+        "min_g": 80.0,
+        "max_g": 250.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1 empanada ≈ 100 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "sin-gluten"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 511,
+        "page": 106
+      }
+    },
+    {
+      "id": "empanada-de-caraota",
+      "name": "Empanada de caraota",
+      "category": "preparacion",
+      "preparation_state": "cocido",
+      "meal_slots": [
+        "desayuno",
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 253.0,
+        "protein_g": 4.1,
+        "fat_g": 13.4,
+        "carbs_g": 29.1,
+        "fiber_g": null
+      },
+      "portion_bounds_g": {
+        "min_g": 80.0,
+        "max_g": 250.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1 empanada ≈ 100 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "sin-gluten",
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 510,
+        "page": 106
+      }
+    },
+    {
+      "id": "empanada-de-queso",
+      "name": "Empanada de queso",
+      "category": "preparacion",
+      "preparation_state": "cocido",
+      "meal_slots": [
+        "desayuno",
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 292.0,
+        "protein_g": 6.1,
+        "fat_g": 15.7,
+        "carbs_g": 31.6,
+        "fiber_g": null
+      },
+      "portion_bounds_g": {
+        "min_g": 80.0,
+        "max_g": 250.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1 empanada ≈ 100 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "sin-gluten",
+        "vegetariano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 513,
+        "page": 106
+      }
+    },
+    {
+      "id": "hallaca-criolla",
+      "name": "Hallaca criolla",
+      "category": "preparacion",
+      "preparation_state": "cocido",
+      "meal_slots": [
+        "desayuno",
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 183.0,
+        "protein_g": 6.5,
+        "fat_g": 10.8,
+        "carbs_g": 15.0,
+        "fiber_g": null
+      },
+      "portion_bounds_g": {
+        "min_g": 150.0,
+        "max_g": 400.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1 hallaca ≈ 250 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "sin-gluten"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 517,
+        "page": 106
+      }
+    },
+    {
+      "id": "hamburguesa-con-queso",
+      "name": "Hamburguesa con queso",
+      "category": "preparacion",
+      "preparation_state": "cocido",
+      "meal_slots": [
+        "desayuno",
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 247.0,
+        "protein_g": 12.3,
+        "fat_g": 11.8,
+        "carbs_g": 23.0,
+        "fiber_g": 1.6
+      },
+      "portion_bounds_g": {
+        "min_g": 150.0,
+        "max_g": 350.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1 unidad ≈ 220 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "fuente-de-proteina"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 518,
+        "page": 106
+      }
+    },
+    {
+      "id": "pabellon",
+      "name": "Pabellón",
+      "category": "preparacion",
+      "preparation_state": "cocido",
+      "meal_slots": [
+        "desayuno",
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 136.0,
+        "protein_g": 10.4,
+        "fat_g": 4.9,
+        "carbs_g": 12.6,
+        "fiber_g": 4.3
+      },
+      "portion_bounds_g": {
+        "min_g": 200.0,
+        "max_g": 500.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1 plato ≈ 350 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "fuente-de-proteina",
+        "sin-gluten"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 528,
+        "page": 110
+      }
+    },
+    {
+      "id": "hervido-de-gallina",
+      "name": "Hervido de gallina",
+      "category": "preparacion",
+      "preparation_state": "cocido",
+      "meal_slots": [
+        "desayuno",
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 74.0,
+        "protein_g": 2.4,
+        "fat_g": 4.2,
+        "carbs_g": 7.2,
+        "fiber_g": null
+      },
+      "portion_bounds_g": {
+        "min_g": 200.0,
+        "max_g": 500.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1 plato ≈ 350 ml",
+      "yield_factor": 1.0,
+      "tags": [
+        "sin-gluten"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 521,
+        "page": 106
+      }
+    },
+    {
+      "id": "hervido-de-res",
+      "name": "Hervido de res",
+      "category": "preparacion",
+      "preparation_state": "cocido",
+      "meal_slots": [
+        "desayuno",
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 60.0,
+        "protein_g": 2.8,
+        "fat_g": 3.1,
+        "carbs_g": 6.5,
+        "fiber_g": null
+      },
+      "portion_bounds_g": {
+        "min_g": 200.0,
+        "max_g": 500.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1 plato ≈ 350 ml",
+      "yield_factor": 1.0,
+      "tags": [
+        "sin-gluten"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 523,
+        "page": 106
+      }
+    },
+    {
+      "id": "papas-fritas",
+      "name": "Papas fritas",
+      "category": "preparacion",
+      "preparation_state": "cocido",
+      "meal_slots": [
+        "desayuno",
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 318.0,
+        "protein_g": 4.5,
+        "fat_g": 11.3,
+        "carbs_g": 49.5,
+        "fiber_g": 3.6
+      },
+      "portion_bounds_g": {
+        "min_g": 80.0,
+        "max_g": 250.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1 porción ≈ 200 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "sin-gluten",
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 529,
+        "page": 110
+      }
+    },
+    {
+      "id": "platano-maduro-frito",
+      "name": "Plátano maduro frito",
+      "category": "preparacion",
+      "preparation_state": "cocido",
+      "meal_slots": [
+        "desayuno",
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 224.0,
+        "protein_g": 1.4,
+        "fat_g": 9.2,
+        "carbs_g": 34.0,
+        "fiber_g": 5.2
+      },
+      "portion_bounds_g": {
+        "min_g": 60.0,
+        "max_g": 200.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1 porción ≈ 200 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "sin-gluten",
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 531,
+        "page": 110
+      }
+    },
+    {
+      "id": "tostones-de-platano-verde",
+      "name": "Tostones de plátano verde",
+      "category": "preparacion",
+      "preparation_state": "cocido",
+      "meal_slots": [
+        "desayuno",
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 252.0,
+        "protein_g": 1.9,
+        "fat_g": 10.1,
+        "carbs_g": 38.3,
+        "fiber_g": 13.5
+      },
+      "portion_bounds_g": {
+        "min_g": 60.0,
+        "max_g": 200.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1 porción ≈ 200 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "alto-en-fibra",
+        "sin-gluten",
+        "vegano"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 533,
+        "page": 110
+      }
+    },
+    {
+      "id": "carne-mechada-frita",
+      "name": "Carne mechada frita",
+      "category": "preparacion",
+      "preparation_state": "cocido",
+      "meal_slots": [
+        "desayuno",
+        "almuerzo",
+        "cena"
+      ],
+      "nutrition_per_100g": {
+        "energy_kcal": 247.0,
+        "protein_g": 21.3,
+        "fat_g": 16.5,
+        "carbs_g": 0.0,
+        "fiber_g": 0.0
+      },
+      "portion_bounds_g": {
+        "min_g": 80.0,
+        "max_g": 250.0
+      },
+      "edible_fraction": 1.0,
+      "household_measure": "1 porción ≈ 200 g",
+      "yield_factor": 1.0,
+      "tags": [
+        "fuente-de-proteina",
+        "sin-gluten"
+      ],
+      "source": {
+        "institution": "Instituto Nacional de Nutricion (INN)",
+        "table": "Tabla de Composicion de Alimentos",
+        "edition": "Revision 2012",
+        "code": 505,
+        "page": 106
+      }
+    }
+  ]
+}

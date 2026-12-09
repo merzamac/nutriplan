@@ -1,0 +1,184 @@
+tca_code,tca_group,name,name_raw,heading,page,kcal,protein_g,fat_g,carbs_avail_g,carbs_total_g,fiber_g,calcium_mg,phosphorus_mg,iron_mg,flags
+6,Cereales y derivados,Arroz harina de,harina de,Arroz,28,366.0,7.6,0.7,,82.9,,7.0,157.0,1.4,kcal_incoherente_estimado_37
+7,Cereales y derivados,Arroz harina enriquecida de 1/,harina enriquecida de 1/,Arroz,28,370.0,8.5,0.7,,83.0,,500.0,250.0,15.0,kcal_incoherente_estimado_40
+15,Cereales y derivados,Avena hojuelas saborizadas de,hojuelas saborizadas de,Avena,28,395.0,5.4,5.8,,80.3,,,,,kcal_incoherente_estimado_74
+30,Cereales y derivados,Maíz blanco arepa de (1) grano pelado con cal,arepa de (1) grano pelado con cal,Maíz blanco,32,196.0,5.7,2.5,,38.5,,75.0,153.0,2.0,kcal_incoherente_estimado_45
+37,Cereales y derivados,"Maíz blanco Maíz cariaco, harina de","Maíz cariaco, harina de",Maíz blanco,32,360.0,9.5,4.1,,73.7,,12.0,307.0,3.1,kcal_incoherente_estimado_75
+38,Cereales y derivados,"Maíz blanco Maíz tostado, harina de","Maíz tostado, harina de",Maíz blanco,32,364.0,9.9,4.6,,73.3,,20.0,307.0,4.2,kcal_incoherente_estimado_81
+39,Cereales y derivados,Maíz blanco Maicena enriquecida (almidón de maíz)1/,Maicena enriquecida (almidón de maíz)1/,Maíz blanco,32,345.0,0.6,0.2,,85.6,,8.0,16.0,3.6,kcal_incoherente_estimado_4
+41,Cereales y derivados,Galletas de soda,de soda,Galletas,32,415.0,8.6,10.2,,72.4,,71.0,110.0,1.6,kcal_incoherente_estimado_126
+42,Cereales y derivados,Galletas dulce (tipo María),dulce (tipo María),Galletas,32,420.0,7.7,9.2,,77.1,,47.0,132.0,1.5,kcal_incoherente_estimado_114
+45,Cereales y derivados,Galletas Saltines,Saltines,Galletas,32,415.0,10.3,9.4,,72.8,,39.0,134.0,4.6,kcal_incoherente_estimado_126
+46,Cereales y derivados,Galletas simples surtidas,simples surtidas,Galletas,32,438.0,6.0,12.7,,75.0,,22.0,65.0,0.6,kcal_incoherente_estimado_138
+50,Cereales y derivados,Pan de gluten,de gluten,Pan,36,299.0,17.3,1.8,,54.0,0.6,42.0,131.0,2.6,kcal_incoherente_estimado_85
+52,Cereales y derivados,pan de horno (25),pan de horno (25),Pan,36,416.0,5.1,16.7,,67.4,1.5,39.0,,6.0,kcal_incoherente_estimado_171
+53,Cereales y derivados,Panela de San Joaquín (26),Panela de San Joaquín (26),Pan,36,370.0,6.3,5.3,,74.8,1.0,55.0,149.0,5.2,kcal_incoherente_estimado_73
+54,Cereales y derivados,Pastas no enriquecidas,no enriquecidas,Pastas,36,363.0,15.6,1.6,,71.9,0.5,35.0,117.0,2.5,kcal_incoherente_estimado_77
+55,Cereales y derivados,Pastas no enriquecidas cocidas,no enriquecidas cocidas,Pastas,36,113.0,4.3,0.6,,22.6,0.4,21.0,33.0,0.7,kcal_incoherente_estimado_23
+56,Cereales y derivados,Pastas enriquecidas 5/,enriquecidas 5/,Pastas,36,353.0,15.0,1.9,,69.3,0.7,25.0,174.0,5.2,kcal_incoherente_estimado_77
+57,Cereales y derivados,Pastas enriquecidas cocidas,enriquecidas cocidas,Pastas,36,124.0,4.6,0.7,,24.9,0.4,9.0,58.0,2.8,kcal_incoherente_estimado_25
+58,Cereales y derivados,Pastas al huevo,al huevo,Pastas,36,372.0,15.6,2.3,,72.4,0.7,48.0,118.0,2.3,kcal_incoherente_estimado_83
+59,Cereales y derivados,Pastas al huevo cocidas,al huevo cocidas,Pastas,36,126.0,6.2,1.0,,23.2,0.5,34.0,28.0,1.0,kcal_incoherente_estimado_34
+60,Cereales y derivados,Pastas con espinacas,con espinacas,Pastas,36,365.0,14.8,1.8,,72.8,1.0,44.0,116.0,3.5,kcal_incoherente_estimado_75
+61,Cereales y derivados,Pastas con espinacas cocidas,con espinacas cocidas,Pastas,36,108.0,5.3,0.8,,27.1,0.5,31.0,50.0,1.3,kcal_incoherente_estimado_28
+67,Cereales y derivados,Trigo arepa andina de (2),arepa andina de (2),Trigo,36,303.0,10.9,2.6,,59.7,1.8,30.0,117.0,2.2,kcal_incoherente_estimado_67
+76,Cereales y derivados,Trigo salvado de cereal,salvado de cereal,Trigo,36,347.0,14.5,2.8,,72.6,6.6,,,,kcal_incoherente_estimado_83
+266,Leche y productos lacteos,De vaca líquida completa,líquida completa,De vaca,70,63.0,3.5,3.4,4.7,4.7,0.0,131.0,90.0,0.03,nombre_fragmento
+267,Leche y productos lacteos,De vaca líquida descremada,líquida descremada,De vaca,70,43.0,3.6,0.9,5.0,5.0,0.0,121.0,95.0,0.06,nombre_fragmento
+268,Leche y productos lacteos,"De vaca en polvo completa, enriquecida 6/","en polvo completa, enriquecida 6/",De vaca,70,492.0,25.8,26.7,38.0,38.0,0.0,949.0,728.0,0.6,nombre_fragmento
+269,Leche y productos lacteos,De vaca en polvo descremada,en polvo descremada,De vaca,70,356.0,35.0,1.0,51.8,51.8,0.0,1290.0,1030.0,0.8,nombre_fragmento
+270,Leche y productos lacteos,De vaca condensada,condensada,De vaca,70,324.0,8.0,8.7,53.5,53.5,0.0,276.0,229.0,0.2,nombre_fragmento
+271,Leche y productos lacteos,De vaca evaporada,evaporada,De vaca,70,138.0,6.8,7.9,9.8,9.8,0.0,214.0,195.0,0.2,nombre_fragmento
+272,Leche y productos lacteos,De vaca Crema de leche pasteurizada,Crema de leche pasteurizada,De vaca,70,382.0,2.0,40.3,2.9,0.9,0.0,77.0,62.0,0.3,nombre_fragmento
+273,Leche y productos lacteos,De vaca Cuajada,Cuajada,De vaca,70,257.0,15.5,18.9,6.2,6.2,0.0,490.0,270.0,1.5,nombre_fragmento
+274,Leche y productos lacteos,De vaca Mantequilla,Mantequilla,De vaca,70,731.0,0.6,81.0,0.0,0.0,0.0,20.0,16.0,,nombre_fragmento
+275,Leche y productos lacteos,De vaca Nata,Nata,De vaca,70,326.0,2.5,32.0,7.1,7.1,0.0,105.0,77.0,0.4,nombre_fragmento
+276,Leche y productos lacteos,De vaca Suero criollo pausterizado,Suero criollo pausterizado,De vaca,70,63.0,3.1,3.3,5.3,5.3,0.0,51.0,53.0,0.1,nombre_fragmento
+319,Legumbres y leguminosas,Cuarentano,Cuarentano,,78,322.0,24.1,1.3,57.4,57.4,,67.0,529.0,8.5,nombre_una_palabra
+320,Legumbres y leguminosas,Frijol,Frijol,,78,257.0,26.7,0.9,35.5,57.4,21.9,58.0,333.0,8.1,nombre_una_palabra
+322,Legumbres y leguminosas,Gallinazo,Gallinazo,,78,311.0,22.1,1.0,61.2,61.2,,46.0,375.0,7.3,nombre_una_palabra
+323,Legumbres y leguminosas,Garbanzos,Garbanzos,,78,310.0,20.0,4.6,47.0,60.0,13.0,146.0,312.0,7.5,nombre_una_palabra
+325,Legumbres y leguminosas,Guaracaro,Guaracaro,,78,324.0,21.2,1.5,60.9,60.9,,152.0,368.0,7.1,nombre_una_palabra
+329,Legumbres y leguminosas,Lentejas,Lentejas,,78,252.0,23.9,0.9,37.0,59.7,22.7,80.0,356.0,8.1,nombre_una_palabra
+337,Tuberculos y raices,Apio,Apio,,82,94.0,1.0,0.1,22.3,24.3,2.0,25.0,60.0,0.9,nombre_una_palabra
+339,Tuberculos y raices,Batata,Batata,,82,108.0,1.5,0.4,24.7,28.5,3.8,17.0,62.0,1.2,nombre_una_palabra
+343,Tuberculos y raices,Ñame,Ñame,,82,98.0,2.1,0.2,21.9,23.4,1.5,18.0,49.0,0.9,nombre_una_palabra
+345,Tuberculos y raices,Ocumo,Ocumo,,82,103.0,1.7,0.8,22.3,24.4,2.1,22.0,72.0,0.9,nombre_una_palabra
+348,Tuberculos y raices,Papa,Papa,,82,81.0,2.0,0.1,17.9,19.5,1.6,8.0,45.0,0.8,nombre_una_palabra
+351,Tuberculos y raices,Yuca,Yuca,,82,143.0,1.1,0.2,34.2,36.5,2.3,29.0,53.0,0.7,nombre_una_palabra
+353,Legumbres y leguminosas,Acelga,Acelga,,86,19.0,2.0,0.2,2.2,5.8,3.6,112.0,47.0,3.4,nombre_una_palabra
+354,Legumbres y leguminosas,Aguacate,Aguacate,,86,152.0,1.3,14.0,5.2,8.0,2.8,10.0,39.0,0.6,nombre_una_palabra
+358,Legumbres y leguminosas,Ajo,Ajo,,86,129.0,5.1,0.2,27.8,27.8,,52.0,151.0,1.2,nombre_una_palabra
+359,Legumbres y leguminosas,Ajoporro,Ajoporro,,86,36.0,1.5,0.1,7.2,11.4,4.2,59.0,52.0,1.0,nombre_una_palabra
+360,Legumbres y leguminosas,Alcachofa,Alcachofa,,86,25.0,2.8,0.2,2.9,9.1,6.2,44.0,68.0,1.7,nombre_una_palabra
+362,Legumbres y leguminosas,Auyama,Auyama,,86,43.0,1.5,0.4,8.4,9.7,1.3,26.0,34.0,0.8,nombre_una_palabra
+364,Legumbres y leguminosas,Berenjena,Berenjena,,86,18.0,1.0,0.3,2.8,5.5,2.7,15.0,31.0,0.7,nombre_una_palabra
+365,Legumbres y leguminosas,Berro,Berro,,86,18.0,2.2,0.4,1.5,4.5,3.0,200.0,50.0,2.3,nombre_una_palabra
+366,Legumbres y leguminosas,Brócoli,Brócoli,,86,27.0,3.8,0.4,2.1,6.5,4.4,160.0,64.0,1.6,nombre_una_palabra
+367,Legumbres y leguminosas,Calabacín,Calabacín,,86,11.0,1.2,0.2,1.1,1.9,0.8,22.0,45.0,0.5,nombre_una_palabra
+368,Legumbres y leguminosas,Cebolla,Cebolla,,86,43.0,1.4,0.2,9.0,11.1,2.1,34.0,44.0,0.4,nombre_una_palabra
+369,Legumbres y leguminosas,Coliflor,Coliflor,,86,19.0,2.5,0.2,1.8,5.9,4.1,28.0,61.0,0.9,nombre_una_palabra
+370,Legumbres y leguminosas,Colinabo,Colinabo,,86,31.0,2.0,0.1,6.4,6.4,,36.0,52.0,0.4,nombre_una_palabra
+371,Legumbres y leguminosas,Chayota,Chayota,,86,25.0,0.7,0.2,5.2,6.7,1.5,19.0,22.0,0.5,nombre_una_palabra
+372,Legumbres y leguminosas,Escarola,Escarola,,86,14.0,1.4,0.2,1.6,4.5,2.9,94.0,57.0,1.6,nombre_una_palabra
+373,Legumbres y leguminosas,Espárrago,Espárrago,,86,23.0,2.2,0.2,3.1,4.6,1.5,21.0,62.0,0.9,nombre_una_palabra
+375,Legumbres y leguminosas,Espinaca,Espinaca,,86,17.0,2.3,0.3,1.3,3.8,2.5,81.0,55.0,3.0,nombre_una_palabra
+376,Legumbres y leguminosas,Hongos,Hongos,,86,26.0,2.7,0.2,3.4,5.4,2.0,11.0,125.0,1.2,nombre_una_palabra
+378,Legumbres y leguminosas,Lairén,Lairén,,86,45.0,0.5,0.8,9.7,9.7,,15.0,34.0,3.1,nombre_una_palabra
+379,Legumbres y leguminosas,Lechuga,Lechuga,,86,10.0,1.2,0.2,0.9,3.5,2.6,62.0,20.0,1.1,nombre_una_palabra
+381,Legumbres y leguminosas,Palmito,Palmito,,90,41.0,1.6,0.2,8.1,13.9,5.8,70.0,40.0,0.5,nombre_una_palabra
+382,Legumbres y leguminosas,Pepino,Pepino,,90,13.0,0.7,0.1,2.4,3.2,0.8,10.0,21.0,0.3,nombre_una_palabra
+383,Legumbres y leguminosas,Perejil,Perejil,,90,37.0,4.0,0.8,3.4,9.4,6.0,210.0,68.0,4.3,nombre_una_palabra
+386,Legumbres y leguminosas,Quimbombó,Quimbombó,,90,34.0,2.4,0.3,6.5,6.5,,112.0,66.0,1.7,nombre_una_palabra
+387,Legumbres y leguminosas,Rábano,Rábano,,90,15.0,1.0,0.1,2.6,4.1,1.5,32.0,30.0,1.1,nombre_una_palabra
+388,Legumbres y leguminosas,Remolacha,Remolacha,,90,35.0,1.4,0.2,6.9,10.4,3.5,26.0,39.0,1.1,nombre_una_palabra
+393,Legumbres y leguminosas,Ruibarbo,Ruibarbo,,90,17.0,0.6,0.1,4.2,4.2,,56.0,21.0,0.4,nombre_una_palabra
+394,Legumbres y leguminosas,Tomate enlatado,Tomate enlatado,,90,10.0,1.1,0.2,2.6,3.2,0.6,20.0,33.0,0.9,kcal_incoherente_estimado_17
+397,Legumbres y leguminosas,Vainita,Vainita,,90,31.0,2.4,0.2,4.8,9.1,4.3,65.0,44.0,1.1,nombre_una_palabra
+400,Legumbres y leguminosas,Zanahoria,Zanahoria,,90,32.0,1.0,0.2,6.5,8.7,2.2,42.0,34.0,0.6,nombre_una_palabra
+403,Frutas y derivados,albaricoque,albaricoque,,94,50.0,1.0,0.1,11.3,13.9,1.6,16.0,23.0,0.5,nombre_una_palabra
+407,Frutas y derivados,anón,anón,,94,100.0,1.6,0.2,24.6,24.6,,28.0,36.0,1.8,nombre_una_palabra
+408,Frutas y derivados,caimito,caimito,,94,72.0,0.8,1.6,14.5,14.5,,21.0,17.0,0.8,nombre_una_palabra
+423,Frutas y derivados,curuba,curuba,,94,29.0,0.6,0.1,6.6,6.6,,4.0,20.0,0.4,nombre_una_palabra
+428,Frutas y derivados,fresa,fresa,,94,39.0,0.8,0.5,7.9,9.7,1.8,28.0,27.0,0.8,nombre_una_palabra
+430,Frutas y derivados,granada,granada,,98,69.0,0.7,0.5,15.2,17.9,2.4,7.0,25.0,0.5,nombre_una_palabra
+432,Frutas y derivados,guama,guama,,98,67.0,1.0,0.1,,16.7,,21.0,20.0,0.9,kcal_incoherente_estimado_5|nombre_una_palabra
+433,Frutas y derivados,guanabana,guanabana,,98,63.0,1.0,0.4,,14.9,,24.0,28.0,0.5,kcal_incoherente_estimado_8|nombre_una_palabra
+436,Frutas y derivados,higo,higo,,98,85.0,1.4,0.4,18.9,21.3,2.4,54.0,32.0,0.6,nombre_una_palabra
+438,Frutas y derivados,icaco,icaco,,98,51.0,0.4,0.1,,13.1,,37.0,18.0,0.5,kcal_incoherente_estimado_2|nombre_una_palabra
+439,Frutas y derivados,jobo amarillo,jobo amarillo,,98,77.0,0.8,2.1,,14.8,,26.0,31.0,2.2,kcal_incoherente_estimado_22
+440,Frutas y derivados,kiwi,kiwi,,98,60.0,1.0,0.6,12.6,,2.1,38.0,31.0,0.8,sin_carbohidratos|nombre_una_palabra
+441,Frutas y derivados,lechosa,lechosa,,98,31.0,0.6,0.1,6.9,8.4,1.5,19.0,14.0,0.3,nombre_una_palabra
+442,Frutas y derivados,lima dulce,lima dulce,,98,34.0,0.7,0.6,,7.4,,28.0,20.0,0.5,kcal_incoherente_estimado_8
+443,Frutas y derivados,limón,limón,,98,44.0,0.9,0.6,,9.6,,40.0,22.0,0.6,kcal_incoherente_estimado_9|nombre_una_palabra
+444,Frutas y derivados,mamey,mamey,,98,41.0,0.3,0.6,,9.9,,22.0,13.0,0.5,kcal_incoherente_estimado_7|nombre_una_palabra
+445,Frutas y derivados,mamón,mamón,,98,83.0,1.2,1.3,,16.9,,12.0,26.0,1.1,kcal_incoherente_estimado_16|nombre_una_palabra
+446,Frutas y derivados,mandarina,mandarina,,98,50.0,0.8,0.3,,11.9,,33.0,23.0,0.4,kcal_incoherente_estimado_6|nombre_una_palabra
+447,Frutas y derivados,manga,manga,,98,55.0,0.6,0.1,12.8,14.8,2.0,10.0,13.0,0.2,nombre_una_palabra
+450,Frutas y derivados,"manzana, compota para niños","manzana, compota para niños",,98,65.0,0.5,0.2,,16.0,,5.0,7.0,0.4,kcal_incoherente_estimado_4
+454,Frutas y derivados,melocotón,melocotón,,98,65.0,0.5,0.1,15.4,18.4,3.0,8.0,22.0,0.6,nombre_una_palabra
+455,Frutas y derivados,"melocotón, compota para niños","melocotón, compota para niños",,98,65.0,0.8,0.3,,15.1,,7.0,19.0,0.9,kcal_incoherente_estimado_6
+458,Frutas y derivados,melón,melón,,98,21.0,0.6,0.2,4.3,4.6,0.3,15.0,15.0,0.4,nombre_una_palabra
+459,Frutas y derivados,membrillo,membrillo,,102,51.0,0.3,0.5,11.4,17.3,5.9,14.0,24.0,0.4,nombre_una_palabra
+460,Frutas y derivados,merey,merey,,102,46.0,0.8,0.3,11.4,11.4,,10.0,15.0,0.5,nombre_una_palabra
+461,Frutas y derivados,Mora-zarzamora,Mora-zarzamora,,102,66.0,1.2,0.6,13.9,17.1,3.2,34.0,36.0,2.0,nombre_una_palabra
+465,Frutas y derivados,níspero,níspero,,102,79.0,0.4,1.0,17.9,17.9,,40.0,6.0,0.5,nombre_una_palabra
+469,Frutas y derivados,parchita,parchita,,102,78.0,1.8,3.4,13.9,13.9,,20.0,9.0,1.6,nombre_una_palabra
+470,Frutas y derivados,patilla,patilla,,102,21.0,0.5,,4.8,5.1,0.3,11.0,8.0,0.8,sin_grasa|nombre_una_palabra
+471,Frutas y derivados,pera,pera,,102,63.0,0.7,0.4,14.2,17.2,3.0,13.0,16.0,0.3,nombre_una_palabra
+474,Frutas y derivados,piña,piña,,102,55.0,0.4,0.2,8.4,14.1,5.7,16.0,11.0,0.5,nombre_una_palabra
+475,Frutas y derivados,pitahaya,pitahaya,,102,62.0,1.4,0.4,14.6,14.6,,10.0,26.0,1.3,nombre_una_palabra
+485,Frutas y derivados,pomarrosa,pomarrosa,,102,67.0,0.6,0.2,17.0,17.0,,35.0,16.0,0.6,nombre_una_palabra
+486,Frutas y derivados,riñón,riñón,,102,87.0,2.1,0.9,19.2,19.2,,34.0,57.0,0.8,nombre_una_palabra
+487,Frutas y derivados,Semeruco,Semeruco,,102,40.0,0.4,0.4,9.1,9.1,,12.0,11.0,0.2,nombre_una_palabra
+488,Frutas y derivados,Tamarindo,Tamarindo,,102,296.0,2.4,0.3,73.7,73.7,,73.0,79.0,1.3,nombre_una_palabra
+490,Frutas y derivados,Toronja,Toronja,,102,38.0,0.6,0.2,8.5,9.3,0.8,26.0,26.0,0.5,nombre_una_palabra
+492,Frutas y derivados,Urupagua,Urupagua,,102,200.0,2.7,3.6,40.9,40.9,,28.0,34.0,2.4,nombre_una_palabra
+493,Frutas y derivados,Uva,Uva,,102,68.0,0.7,0.3,15.7,17.2,1.5,17.0,21.0,0.6,nombre_una_palabra
+502,Alimentos preparados,Bocadillo de guayaba (3),Bocadillo de guayaba (3),,106,322.0,0.4,,80.1,80.1,,23.0,16.0,1.1,sin_grasa
+508,Alimentos preparados,Cotufa,Cotufa,,106,350.0,12.0,5.6,62.8,72.8,10.0,39.0,284.0,5.0,nombre_una_palabra
+522,Alimentos preparados,Hervido de pescado (17),Hervido de pescado (17),,106,49.0,8.6,3.0,3.2,3.2,,108.0,73.0,0.5,kcal_incoherente_estimado_74
+525,Alimentos preparados,Majarete(20),Majarete(20),,110,128.0,1.3,2.9,24.2,24.2,,75.0,21.0,3.0,nombre_una_palabra
+526,Alimentos preparados,Mermelada,Mermelada,,110,287.0,0.5,0.3,71.2,71.2,,12.0,12.0,0.3,nombre_una_palabra
+536,Alimentos varios,Aceite,Aceite,,112,900.0,0.0,100.0,0.0,0.0,0.0,,,,nombre_una_palabra
+548,Alimentos varios,"manteca vegetal, todo uso","manteca vegetal, todo uso",,112,884.0,0.0,,,0.0,0.0,0.0,0.0,0.0,sin_grasa
+557,Alimentos varios,Cafe tostado,Cafe tostado,,112,398.0,14.2,14.0,,61.4,,150.0,200.0,5.0,kcal_incoherente_estimado_183
+560,Alimentos varios,Cereales infantiles,Cereales infantiles,,112,,,,,,,,,,sin_kcal|sin_proteina|sin_grasa|sin_carbohidratos
+561,Alimentos varios,Con leche 7/8/11,Con leche 7/8/11,,112,410.0,16.0,8.0,,69.2,,500.0,238.0,15.0,kcal_incoherente_estimado_136|nombre_fragmento
+562,Alimentos varios,Sin leche 7/8/9/11,Sin leche 7/8/9/11,,112,356.0,16.0,0.8,,72.2,,500.0,300.0,15.0,kcal_incoherente_estimado_71|nombre_fragmento
+563,Alimentos varios,Sin leche 7/10/11,Sin leche 7/10/11,,112,365.0,9.6,2.6,,78.9,,500.0,450.0,15.0,kcal_incoherente_estimado_62|nombre_fragmento
+564,Alimentos varios,Chocolate simple dulce,Chocolate simple dulce,,112,467.0,3.8,16.8,,76.1,,46.0,150.0,2.8,kcal_incoherente_estimado_166
+566,Alimentos varios,"Ensaladas de vegetales a la mayonesa, enlatada","Ensaladas de vegetales a la mayonesa, enlatada",,112,83.0,1.3,3.8,,12.1,,23.0,27.0,0.6,kcal_incoherente_estimado_39
+568,Alimentos varios,Gelatina en polvo (con azúcar y sabor),Gelatina en polvo (con azúcar y sabor),,112,392.0,9.4,0.0,28.7,88.7,0.0,,,,kcal_incoherente_estimado_152
+570,Alimentos varios,Gofoi cumanes (13),Gofoi cumanes (13),,112,334.0,0.5,1.4,,80.4,,41.0,28.0,2.3,kcal_incoherente_estimado_15
+573,Alimentos varios,Lactovisoy (19),Lactovisoy (19),,114,389.0,16.0,0.9,,78.4,,500.0,225.0,15.0,kcal_incoherente_estimado_72
+574,Alimentos varios,"Levadura de cerveza,seca","Levadura de cerveza,seca",,114,345.0,36.9,1.6,,46.6,,106.0,1893.0,18.0,kcal_incoherente_estimado_162
+576,Alimentos varios,Margarina,Margarina,,114,733.0,0.6,81.0,0.4,0.4,0.0,20.0,16.0,,nombre_una_palabra
+578,Alimentos varios,Melaza,Melaza,,114,260.0,0.0,0.0,65.0,65.0,0.0,579.0,85.0,11.3,nombre_una_palabra
+579,Alimentos varios,chocolates c/ leche (golosina) (43),chocolates c/ leche (golosina) (43),,114,535.0,7.7,29.7,,59.4,3.4,189.0,208.0,2.4,kcal_incoherente_estimado_298
+582,Alimentos varios,goma de mascar (chicle) con azúcar (43),goma de mascar (chicle) con azúcar (43),,114,247.0,0.0,0.3,,66.1,2.4,0.0,0.0,0.0,kcal_incoherente_estimado_3
+583,Alimentos varios,goma de mascar (chicle) sin azúcar (43),goma de mascar (chicle) sin azúcar (43),,114,268.0,0.0,0.4,,94.8,2.4,20.0,0.0,0.0,kcal_incoherente_estimado_4
+584,Alimentos varios,mezclas para hacer cachapas,mezclas para hacer cachapas,,114,366.0,6.9,1.5,,81.3,,17.0,135.0,5.0,kcal_incoherente_estimado_41
+588,Alimentos varios,mostaza,mostaza,,114,84.0,4.7,4.4,6.4,6.4,0.0,84.0,73.0,2.0,nombre_una_palabra
+589,Alimentos varios,con leche en polvo,con leche en polvo,,114,528.0,6.2,30.0,58.4,58.4,0.0,63.0,79.0,1.2,nombre_fragmento
+590,Alimentos varios,sin leche en polvo,sin leche en polvo,,114,496.0,6.0,24.0,58.4,64.0,0.0,33.0,55.0,1.1,nombre_fragmento
+595,Alimentos varios,productos en polvo,productos en polvo,,114,393.0,6.8,2.3,,86.3,,275.0,197.0,2.5,kcal_incoherente_estimado_48
+597,Alimentos varios,Sopas deshidratadas: caldos con fdi eos y arroz 320,"Sopas deshidratadas:
+caldos con fdi eos y arroz 320",,114,,18.8,4.3,,51.9,,,,,sin_kcal
+598,Alimentos varios,crema de pollo,crema de pollo,,114,393.0,15.2,14.1,,51.5,,,,,kcal_incoherente_estimado_188
+599,Alimentos varios,crema de vegetales,crema de vegetales,,114,352.0,12.6,9.1,,55.9,,,,,kcal_incoherente_estimado_132
+602,Alimentos varios,minestrone,minestrone,,114,,13.5,6.7,,58.7,,,,,sin_kcal|nombre_una_palabra
+606,Bebidas alcoholicas y analcoholicas,Bebidas Alcohólicas aguardiente (40% alcohol),aguardiente (40% alcohol),Bebidas Alcohólicas,116,278.0,,,,,,,,,sin_proteina|sin_grasa|sin_carbohidratos
+607,Bebidas alcoholicas y analcoholicas,Bebidas Alcohólicas cerveza (5% alcohol),cerveza (5% alcohol),Bebidas Alcohólicas,116,48.0,0.6,0.0,3.8,3.8,0.0,4.0,26.0,,kcal_incoherente_estimado_18
+608,Bebidas alcoholicas y analcoholicas,Bebidas Alcohólicas ginebra (45%alcohol),ginebra (45%alcohol),Bebidas Alcohólicas,116,263.0,,,,,,,,,sin_proteina|sin_grasa|sin_carbohidratos
+609,Bebidas alcoholicas y analcoholicas,Bebidas Alcohólicas ponche crema (14%alcohol),ponche crema (14%alcohol),Bebidas Alcohólicas,116,220.0,4.5,5.2,14.4,14.4,0.0,,,,kcal_incoherente_estimado_122
+610,Bebidas alcoholicas y analcoholicas,Bebidas Alcohólicas ron (44%alcohol),ron (44%alcohol),Bebidas Alcohólicas,116,305.0,,,,,,,,,sin_proteina|sin_grasa|sin_carbohidratos
+611,Bebidas alcoholicas y analcoholicas,"Bebidas Alcohólicas vino (promedio 7,5% alcohol)","vino (promedio 7,5% alcohol)",Bebidas Alcohólicas,116,53.0,,,0.1,0.1,,10.0,10.0,,sin_proteina|sin_grasa
+612,Bebidas alcoholicas y analcoholicas,Bebidas Alcohólicas vodka (40%alcohol),vodka (40%alcohol),Bebidas Alcohólicas,116,231.0,,,,,,,,,sin_proteina|sin_grasa|sin_carbohidratos
+613,Bebidas alcoholicas y analcoholicas,"Bebidas Alcohólicas whisky (42,2% alcohol)","whisky (42,2% alcohol)",Bebidas Alcohólicas,116,293.0,,,,,,,,,sin_proteina|sin_grasa|sin_carbohidratos
+629,Bebidas alcoholicas y analcoholicas,"Bebidas Analcohólicas bebida gatorade, líquido","bebida gatorade, líquido",Bebidas Analcohólicas,120,26.0,0.0,0.1,,6.3,0.0,1.0,9.0,0.2,kcal_incoherente_estimado_1
+630,Bebidas alcoholicas y analcoholicas,"Bebidas Analcohólicas café instantáneo, decafeinado","café instantáneo, decafeinado,",Bebidas Analcohólicas,120,224.0,11.6,0.2,42.6,,0.0,140.0,286.0,3.8,sin_carbohidratos
+631,Bebidas alcoholicas y analcoholicas,"Bebidas Analcohólicas café instantáneo, polvo","café instantáneo, polvo",Bebidas Analcohólicas,120,241.0,12.2,0.5,41.1,,0.0,141.0,303.0,4.41,sin_carbohidratos
+632,Bebidas alcoholicas y analcoholicas,"Bebidas Analcohólicas café instantáneo, preparado","café instantáneo, preparado",Bebidas Analcohólicas,120,2.0,0.1,0.0,0.34,,0.0,4.0,3.0,0.04,sin_carbohidratos
+633,Bebidas alcoholicas y analcoholicas,"Bebidas Analcohólicas café instantáneo, sabor capuchino","café instantáneo, sabor capuchino,",Bebidas Analcohólicas,120,406.0,3.1,5.56,85.94,,1.2,133.0,183.0,0.48,sin_carbohidratos
+634,Bebidas alcoholicas y analcoholicas,"Bebidas Analcohólicas café tostado molido, preparado","café tostado molido, preparado",Bebidas Analcohólicas,120,1.0,0.12,0.02,0.0,,0.0,2.0,3.0,0.01,sin_carbohidratos
+635,Bebidas alcoholicas y analcoholicas,"Bebidas Analcohólicas chocolate, tablillas para bebida","chocolate, tablillas para bebida",Bebidas Analcohólicas,120,457.0,3.4,15.1,78.4,,0.0,38.0,128.0,3.0,sin_carbohidratos
+636,Bebidas alcoholicas y analcoholicas,Bebidas Analcohólicas té de hierbas (no manzanilla),"té de hierbas (no manzanilla),",Bebidas Analcohólicas,120,1.0,0.0,0.0,0.2,,0.0,2.0,0.0,0.08,sin_carbohidratos
+637,Bebidas alcoholicas y analcoholicas,"Bebidas Analcohólicas té de manzanilla, preparado","té de manzanilla, preparado",Bebidas Analcohólicas,120,1.0,0.0,0.0,0.2,,8.5,2.0,0.0,0.08,sin_carbohidratos
+638,Bebidas alcoholicas y analcoholicas,"Bebidas Analcohólicas té negro instantáneo, en polvo","té negro instantáneo, en polvo",Bebidas Analcohólicas,120,315.0,20.21,0.0,58.66,,0.0,118.0,239.0,2.26,sin_carbohidratos
+639,Bebidas alcoholicas y analcoholicas,Bebidas Analcohólicas té negro instantáneo,"té negro instantáneo,",Bebidas Analcohólicas,120,1.0,0.06,0.0,0.17,,,3.0,1.0,0.01,sin_carbohidratos
+640,Bebidas alcoholicas y analcoholicas,"Bebidas Analcohólicas té negro, hojas secas","té negro, hojas secas",Bebidas Analcohólicas,120,308.0,8.0,4.0,71.4,,,400.0,300.0,11.9,sin_carbohidratos
+641,Bebidas alcoholicas y analcoholicas,"Bebidas Analcohólicas té negro, hojas secas","té negro, hojas secas,",Bebidas Analcohólicas,120,1.0,0.0,0.0,0.3,,0.0,0.0,1.0,0.02,sin_carbohidratos
+642,Nueces y afines,Almendra,Almendra,,124,579.0,18.6,54.1,4.3,19.6,15.3,254.0,475.0,4.4,nombre_una_palabra
+643,Nueces y afines,Avellana,Avellana,,124,622.0,12.5,58.0,12.4,18.6,6.0,200.0,350.0,4.1,nombre_una_palabra
+646,Nueces y afines,Merey,Merey,,124,567.0,19.4,42.2,27.3,30.2,2.9,38.0,497.0,7.3,nombre_una_palabra
+647,Nueces y afines,Nuez,Nuez,,124,772.0,14.0,63.3,11.5,17.7,6.2,83.0,380.0,2.1,nombre_una_palabra
+649,Nueces y afines,Pistacho,Pistacho,,124,581.0,17.6,51.6,11.6,22.2,10.6,136.0,500.0,7.3,nombre_una_palabra
+651,Alimentos autoctonos del estado Amazonas,Copoazú,Copoazú,,126,49.0,1.2,0.4,10.2,11.5,1.3,5.0,22.0,0.9,nombre_una_palabra
+652,Alimentos autoctonos del estado Amazonas,Chufa,Chufa,,126,317.0,4.9,15.0,,45.4,,116.0,222.0,9.8,kcal_incoherente_estimado_155|nombre_una_palabra
+653,Alimentos autoctonos del estado Amazonas,Guayaba brasilera,Guayaba brasilera,,126,12.0,0.5,,2.4,3.3,0.9,5.0,11.0,0.2,sin_grasa
+656,Alimentos autoctonos del estado Amazonas,Marirote,Marirote,,126,58.0,0.8,0.6,,13.4,,30.0,22.0,1.2,kcal_incoherente_estimado_9|nombre_una_palabra
+658,Alimentos autoctonos del estado Amazonas,Mañoco de pijiguao,Mañoco de pijiguao,,126,378.0,4.9,12.1,,5.9,0.0,32.0,52.0,3.8,kcal_incoherente_estimado_128
+660,Alimentos autoctonos del estado Amazonas,Pijiguao,Pijiguao,,126,132.0,3.7,5.0,4.4,6.3,1.9,7.0,17.0,0.7,kcal_incoherente_estimado_77|nombre_una_palabra
+661,Alimentos autoctonos del estado Amazonas,Tupiro,Tupiro,,126,20.0,0.5,,,70.9,,51.0,12.0,1.0,sin_grasa|nombre_una_palabra
+662,Alimentos autoctonos del estado Amazonas,Yorumo (32),Yorumo (32),,126,285.0,0.2,0.2,,,,,,,sin_carbohidratos|kcal_incoherente_estimado_3
