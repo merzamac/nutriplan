@@ -101,11 +101,21 @@ El validador no llama a ningun LLM ni rellena datos faltantes. Verifica:
   `unresolved`);
 - presencia de kcal objetivo y ambiguedades que exigen revision humana.
 
+### Fase 3 - Optimizador MILP
+
+| Metodo | Ruta | Descripcion |
+|---|---|---|
+| POST | `/api/v1/plans` | Genera un plan semanal desde `request_id` confirmado o `profile` directo |
+| GET | `/api/v1/plans` | Lista planes guardados (filtro opcional `request_id`) |
+| GET | `/api/v1/plans/{plan_id}` | Recupera un plan semanal con sus metadatos del solver |
+
+El modelo en Pyomo + HiGHS (`appsi_highs`) optimiza 7 dias x 4 comidas respetando energia, macronutrientes (o RADM del VAREN 2018 cuando no se fijan gramos), limites de porcion, compatibilidad de momento del dia, exclusiones, preferencias y variedad semanal. Reporta explicitamente los estados `optimal`, `infeasible`, `time_limit` y `error`.
+
 ## Pruebas
 
 ```bash
 cd backend
-uv run pytest            # 66 pruebas, sin red
+uv run pytest            # pruebas locales, sin red ni API keys
 uv run pytest -m live    # comparacion real; requiere API keys
 uv run ruff check .
 uv run mypy app tests

@@ -10,6 +10,8 @@ dependencies = [
     "pydantic-settings>=2.6",
     "httpx>=0.27",
     "google-genai>=1.0",
+    "pyomo>=6.7",
+    "highspy>=1.7",
 ]
 
 [dependency-groups]
@@ -43,3 +45,7 @@ select = ["E", "F", "I", "UP", "B", "SIM"]
 [tool.mypy]
 python_version = "3.12"
 strict = true
+
+[[tool.mypy.overrides]]
+module = ["pyomo.*", "highspy.*"]
+ignore_missing_imports = true

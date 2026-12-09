@@ -9,7 +9,8 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 
-from app.repositories.food_repository import FoodRepository, normalize
+from app.core.radm import ENERGY_WARNING_THRESHOLD, RADM, RADM_SOURCE
+from app.repositories.food_repository import FoodRepository, matches_term
 from app.schemas.food import FoodItem
 from app.schemas.profile import (
     EnergyCheck,
@@ -19,18 +20,6 @@ from app.schemas.profile import (
     RadmCheck,
     ResolvedTerm,
 )
-
-# Rangos Aceptables de Distribucion de Macronutrientes para adultos (>= 19 anos),
-# expresados como % de la energia total diaria.
-# Fuente: VAREN 2018, Tablas 2, 6, 7, 8 y 9 (pp. 16-23).
-RADM: dict[str, tuple[float, float]] = {
-    "protein": (10.0, 35.0),
-    "fat": (20.0, 35.0),
-    "carbs": (45.0, 65.0),
-}
-
-ENERGY_WARNING_THRESHOLD = 0.20
-RADM_SOURCE = "VAREN 2018, Tablas 2, 6, 7, 8 y 9 (pp. 16-23)"
 
 
 def _energy_check(profile: NutritionProfile) -> EnergyCheck | None:
@@ -81,10 +70,9 @@ def _radm_checks(profile: NutritionProfile) -> list[RadmCheck]:
 
 
 def _resolve_term(term: str, foods: Sequence[FoodItem]) -> ResolvedTerm:
-    needle = normalize(term)
     ids: list[str] = []
     for item in foods:
-        if needle and needle in normalize(item.name):
+        if matches_term(term, item.name):
             ids.append(item.id)
     return ResolvedTerm(term=term, food_ids=ids[:10], ambiguous=len(ids) > 1)
 

@@ -6,6 +6,7 @@ la API: hoy JSON local (Fase 1) y mas adelante MongoDB (Fase 0.5).
 
 from __future__ import annotations
 
+import re
 import unicodedata
 from pathlib import Path
 from typing import Protocol
@@ -16,6 +17,19 @@ from app.schemas.food import FoodCatalog, FoodItem
 def normalize(text: str) -> str:
     decomposed = unicodedata.normalize("NFKD", text)
     return "".join(char for char in decomposed if not unicodedata.combining(char)).lower()
+
+
+def matches_term(term: str, name: str) -> bool:
+    """Coincidencia por palabra completa, ignorando tildes y mayusculas.
+
+    Evita que un termino como "pollo" active "repollo".
+    """
+    needle = normalize(term).strip()
+    if not needle:
+        return False
+    haystack = normalize(name)
+    pattern = r"(?<![a-z0-9])" + re.escape(needle) + r"(?![a-z0-9])"
+    return re.search(pattern, haystack) is not None
 
 
 class FoodRepository(Protocol):

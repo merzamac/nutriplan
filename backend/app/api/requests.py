@@ -4,18 +4,16 @@ from __future__ import annotations
 
 import secrets
 from datetime import UTC, datetime
-from typing import Annotated
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, HTTPException
 from pydantic import ValidationError
 
 from app.api.deps import (
-    get_food_repository,
-    get_interpreter_factory,
-    get_request_repository,
-    get_settings,
+    FactoryDep,
+    FoodRepositoryDep,
+    RequestRepositoryDep,
+    SettingsDep,
 )
-from app.core.config import Settings
 from app.interpreter.base import InterpreterResult
 from app.interpreter.errors import (
     LLMConfigurationError,
@@ -25,10 +23,7 @@ from app.interpreter.errors import (
     LLMResponseError,
     LLMTimeoutError,
 )
-from app.interpreter.factory import InterpreterFactory
 from app.interpreter.validator import validate_profile
-from app.repositories.food_repository import FoodRepository
-from app.repositories.request_repository import RequestRepository
 from app.schemas.profile import (
     ConfirmRequest,
     DietRequestDocument,
@@ -41,11 +36,6 @@ from app.schemas.profile import (
 )
 
 router = APIRouter(prefix="/requests", tags=["solicitudes"])
-
-SettingsDep = Annotated[Settings, Depends(get_settings)]
-FactoryDep = Annotated[InterpreterFactory, Depends(get_interpreter_factory)]
-RequestRepositoryDep = Annotated[RequestRepository, Depends(get_request_repository)]
-FoodRepositoryDep = Annotated[FoodRepository, Depends(get_food_repository)]
 
 
 def _new_request_id() -> str:

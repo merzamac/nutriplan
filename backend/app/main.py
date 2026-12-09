@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 
 from app.api.foods import router as foods_router
+from app.api.plans import router as plans_router
 from app.api.requests import router as requests_router
 
 app = FastAPI(
@@ -11,6 +12,7 @@ app = FastAPI(
 
 app.include_router(foods_router, prefix="/api/v1")
 app.include_router(requests_router, prefix="/api/v1")
+app.include_router(plans_router, prefix="/api/v1")
 
 
 @app.get("/health", tags=["sistema"])

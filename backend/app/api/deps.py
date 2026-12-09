@@ -2,14 +2,22 @@
 
 from __future__ import annotations
 
+from typing import Annotated
+
+from fastapi import Depends
+
 from app.core.config import Settings, settings
 from app.interpreter.factory import InterpreterFactory, SettingsInterpreterFactory
+from app.optimizer.weekly import WeeklyPlanOptimizer
 from app.repositories.food_repository import FoodRepository, JsonFoodRepository
+from app.repositories.plan_repository import JsonPlanRepository, PlanRepository
 from app.repositories.request_repository import JsonRequestRepository, RequestRepository
 
 _food_repository: FoodRepository | None = None
 _request_repository: RequestRepository | None = None
+_plan_repository: PlanRepository | None = None
 _interpreter_factory: InterpreterFactory | None = None
+_optimizer: WeeklyPlanOptimizer | None = None
 
 
 def get_settings() -> Settings:
@@ -30,8 +38,38 @@ def get_request_repository() -> RequestRepository:
     return _request_repository
 
 
+def get_plan_repository() -> PlanRepository:
+    global _plan_repository
+    if _plan_repository is None:
+        _plan_repository = JsonPlanRepository(settings.plans_path)
+    return _plan_repository
+
+
 def get_interpreter_factory() -> InterpreterFactory:
     global _interpreter_factory
     if _interpreter_factory is None:
         _interpreter_factory = SettingsInterpreterFactory(settings)
     return _interpreter_factory
+
+
+def get_plan_optimizer() -> WeeklyPlanOptimizer:
+    global _optimizer
+    if _optimizer is None:
+        _optimizer = WeeklyPlanOptimizer(
+            get_food_repository(),
+            time_limit_sec=settings.solver_time_limit_sec,
+            mip_gap=settings.solver_mip_gap,
+            solver_name=settings.solver_name,
+            max_repetitions_per_food=settings.max_repetitions_per_food,
+            min_items_per_meal=settings.min_items_per_meal,
+            max_items_per_meal=settings.max_items_per_meal,
+        )
+    return _optimizer
+
+
+SettingsDep = Annotated[Settings, Depends(get_settings)]
+FactoryDep = Annotated[InterpreterFactory, Depends(get_interpreter_factory)]
+RequestRepositoryDep = Annotated[RequestRepository, Depends(get_request_repository)]
+PlanRepositoryDep = Annotated[PlanRepository, Depends(get_plan_repository)]
+FoodRepositoryDep = Annotated[FoodRepository, Depends(get_food_repository)]
+OptimizerDep = Annotated[WeeklyPlanOptimizer, Depends(get_plan_optimizer)]

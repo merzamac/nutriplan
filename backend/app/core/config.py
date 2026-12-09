@@ -5,7 +5,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Annotated, Literal
 
-from pydantic import SecretStr, field_validator, model_validator
+from pydantic import Field, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
@@ -33,6 +33,7 @@ class Settings(BaseSettings):
     app_env: str = "local"
     catalog_path: Path = PROJECT_ROOT / "data" / "catalog.json"
     requests_path: Path = PROJECT_ROOT / "data" / "requests"
+    plans_path: Path = PROJECT_ROOT / "data" / "plans"
     mongo_uri: str = "mongodb://localhost:27017"
     mongo_db_name: str = "nutriplan"
 
@@ -56,9 +57,14 @@ class Settings(BaseSettings):
     llm_max_retries: int = 1
     llm_max_output_tokens: int = 1500
     max_request_chars: int = 4000
-    solver_time_limit_sec: int = 60
+    solver_time_limit_sec: int = 30
+    solver_mip_gap: float = Field(default=0.05, ge=0, le=0.5)
+    solver_name: str = "appsi_highs"
+    max_repetitions_per_food: int = Field(default=4, ge=1, le=21)
+    min_items_per_meal: int = Field(default=2, ge=0, le=5)
+    max_items_per_meal: int = Field(default=4, ge=1, le=6)
 
-    @field_validator("catalog_path", "requests_path", mode="after")
+    @field_validator("catalog_path", "requests_path", "plans_path", mode="after")
     @classmethod
     def resolve_path(cls, value: Path) -> Path:
         if value.is_absolute():
@@ -86,6 +92,8 @@ class Settings(BaseSettings):
 
     @model_validator(mode="after")
     def check_model_lists(self) -> Settings:
+        if self.min_items_per_meal > self.max_items_per_meal:
+            raise ValueError("MIN_ITEMS_PER_MEAL no puede superar MAX_ITEMS_PER_MEAL")
         for provider in ("gemini", "openrouter"):
             models: list[str] = getattr(self, f"{provider}_models")
             if not models:
