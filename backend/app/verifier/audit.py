@@ -14,6 +14,7 @@ from datetime import UTC, datetime
 
 from app.core.radm import RADM
 from app.repositories.food_repository import FoodRepository, matches_term, normalize
+from app.repositories.request_repository import RequestRepository
 from app.schemas.food import FoodItem, MealSlot
 from app.schemas.nutrition import NutritionTotals
 from app.schemas.plan import SLOTS, WeeklyPlan
@@ -52,6 +53,7 @@ class PlanVerifier:
         self,
         foods: FoodRepository,
         *,
+        requests: RequestRepository | None = None,
         max_repetitions_per_food: int = 4,
         min_items_per_meal: int = 2,
         max_items_per_meal: int = 4,
@@ -62,6 +64,7 @@ class PlanVerifier:
         arithmetic_week_tol: float = DEFAULT_ARITHMETIC_WEEK_TOL,
     ) -> None:
         self._foods = foods
+        self._requests = requests
         self._max_repetitions = max_repetitions_per_food
         self._min_items = min_items_per_meal
         self._max_items = max_items_per_meal
@@ -153,7 +156,11 @@ class PlanVerifier:
             "frequency_limits",
             "preferences",
         )
-        checks: list[RuleCheckResult] = [structure_rule, solution_rule]
+        checks: list[RuleCheckResult] = [
+            structure_rule,
+            solution_rule,
+            self._check_provenance(plan),
+        ]
         for rule_name in skipped_names:
             checks.append(
                 RuleCheckResult(
@@ -186,6 +193,7 @@ class PlanVerifier:
             )
 
         structure_rule = self._check_structure(plan)
+        provenance_rule = self._check_provenance(plan)
         catalog_rule, arithmetic_rule, day_recalc_map = self._recalculate_and_check_arithmetic(
             plan, by_id
         )
@@ -202,6 +210,7 @@ class PlanVerifier:
 
         checks: list[RuleCheckResult] = [
             structure_rule,
+            provenance_rule,
             catalog_rule,
             arithmetic_rule,
             energy_rule,
@@ -242,6 +251,58 @@ class PlanVerifier:
         )
 
     # ------------------------------------------------------------ reglas individuales
+
+    def _check_provenance(self, plan: WeeklyPlan) -> RuleCheckResult:
+        if plan.request_id is None:
+            return RuleCheckResult(
+                rule="profile_provenance",
+                status="SKIPPED",
+                message=(
+                    "plan generado directamente desde un perfil; no hay solicitud "
+                    "confirmada que contrastar"
+                ),
+            )
+        if self._requests is None:
+            return RuleCheckResult(
+                rule="profile_provenance",
+                status="SKIPPED",
+                message=(
+                    "verificador sin repositorio de solicitudes; no se pudo contrastar "
+                    "la procedencia del perfil"
+                ),
+            )
+
+        document = self._requests.get(plan.request_id)
+        if document is None:
+            return _result(
+                "profile_provenance",
+                [f"solicitud inexistente: {plan.request_id}"],
+                ok_msg="la solicitud asociada al plan existe y esta confirmada",
+                fail_msg="no se encontro la solicitud asociada al plan",
+            )
+
+        violations: list[str] = []
+        if document.status != "confirmed":
+            violations.append(
+                f"la solicitud {plan.request_id} esta en estado "
+                f"'{document.status}', no 'confirmed'"
+            )
+        if document.confirmed_profile is None:
+            violations.append(
+                f"la solicitud {plan.request_id} no tiene perfil confirmado"
+            )
+        elif plan.profile != document.confirmed_profile:
+            violations.append(
+                "el perfil del plan no coincide con el perfil confirmado de "
+                f"{plan.request_id}"
+            )
+
+        return _result(
+            "profile_provenance",
+            violations,
+            ok_msg="el perfil del plan coincide con el perfil confirmado de la solicitud",
+            fail_msg="el plan no puede acreditar un perfil confirmado vigente",
+        )
 
     def _check_structure(self, plan: WeeklyPlan) -> RuleCheckResult:
         violations: list[str] = []

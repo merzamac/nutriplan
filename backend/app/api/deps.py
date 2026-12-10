@@ -65,6 +65,7 @@ def get_plan_optimizer() -> WeeklyPlanOptimizer:
             max_repetitions_per_food=settings.max_repetitions_per_food,
             min_items_per_meal=settings.min_items_per_meal,
             max_items_per_meal=settings.max_items_per_meal,
+            processed_penalty=settings.solver_processed_penalty,
         )
     return _optimizer
 
@@ -74,6 +75,7 @@ def get_plan_verifier() -> PlanVerifier:
     if _verifier is None:
         _verifier = PlanVerifier(
             get_food_repository(),
+            requests=get_request_repository(),
             max_repetitions_per_food=settings.max_repetitions_per_food,
             min_items_per_meal=settings.min_items_per_meal,
             max_items_per_meal=settings.max_items_per_meal,

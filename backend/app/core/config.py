@@ -11,6 +11,7 @@ from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
 
 Provider = Literal["gemini", "openrouter"]
+SolverName = Literal["appsi_highs"]
 
 
 class Settings(BaseSettings):
@@ -59,7 +60,8 @@ class Settings(BaseSettings):
     max_request_chars: int = 4000
     solver_time_limit_sec: int = 30
     solver_mip_gap: float = Field(default=0.05, ge=0, le=0.5)
-    solver_name: str = "appsi_highs"
+    solver_name: SolverName = "appsi_highs"
+    solver_processed_penalty: float = Field(default=1.0, ge=0, le=5)
     max_repetitions_per_food: int = Field(default=4, ge=1, le=21)
     min_items_per_meal: int = Field(default=2, ge=0, le=5)
     max_items_per_meal: int = Field(default=4, ge=1, le=6)

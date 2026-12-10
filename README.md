@@ -109,7 +109,7 @@ El validador no llama a ningun LLM ni rellena datos faltantes. Verifica:
 | GET | `/api/v1/plans` | Lista planes guardados (filtro opcional `request_id`) |
 | GET | `/api/v1/plans/{plan_id}` | Recupera un plan semanal con sus metadatos del solver |
 
-El modelo en Pyomo + HiGHS (`appsi_highs`) optimiza 7 dias x 4 comidas respetando energia, macronutrientes (o RADM del VAREN 2018 cuando no se fijan gramos), limites de porcion, compatibilidad de momento del dia, exclusiones, preferencias y variedad semanal. Reporta explicitamente los estados `optimal`, `infeasible`, `time_limit` y `error`.
+El modelo en Pyomo + HiGHS (`appsi_highs`) optimiza 7 dias x 4 comidas respetando energia, macronutrientes (o RADM del VAREN 2018 cuando no se fijan gramos), limites de porcion, compatibilidad de momento del dia, exclusiones, preferencias y variedad semanal. Reporta explicitamente los estados `optimal`, `infeasible`, `time_limit` y `error`. El objetivo penaliza suavemente el gramaje de alimentos procesados/enlatados y de la categoria `preparacion` (`SOLVER_PROCESSED_PENALTY`, por defecto `1.0`) para desincentivar productos industrializados, sin alterar la factibilidad.
 
 ### Fase 4 - Verificador Independiente
 
@@ -119,7 +119,7 @@ El modelo en Pyomo + HiGHS (`appsi_highs`) optimiza 7 dias x 4 comidas respetand
 | POST | `/api/v1/plans/{plan_id}/verify` | Re-verifica un plan guardado y actualiza su reporte |
 | GET | `/api/v1/plans/{plan_id}/verification` | Recupera el reporte de verificacion del plan |
 
-Implementado en Python puro (`app/verifier/`) sin importar `pyomo`, `highspy`, `optimizer` ni `interpreter`. Recalcula energia y macronutrientes directamente desde `data/catalog.json` y audita estructura, consistencia aritmetica, metas/RADM, exclusiones, porciones, `meal_slots`, variedad semanal, limites de frecuencia y estados sin solucion (`infeasible_proven` vs `time_limit_no_solution`).
+Implementado en Python puro (`app/verifier/`) sin importar `pyomo`, `highspy`, `optimizer` ni `interpreter`. Recalcula energia y macronutrientes directamente desde `data/catalog.json` y audita estructura, consistencia aritmetica, metas/RADM, exclusiones, porciones, `meal_slots`, variedad semanal, limites de frecuencia y estados sin solucion (`infeasible_proven` vs `time_limit_no_solution`). Cuando el plan declara `request_id`, la regla `profile_provenance` exige que la solicitud exista, este `confirmed` y que su `confirmed_profile` coincida con el perfil del plan; las preferencias se auditan como reglas blandas y se reportan como advertencias.
 
 ## Pruebas
 

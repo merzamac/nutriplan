@@ -13,6 +13,12 @@ Restricciones:
 - reglas de variedad y limites de frecuencia;
 - al menos una preparacion por comida.
 
+El objetivo minimiza el gramaje total, con una penalizacion suave sobre los
+alimentos procesados/enlatados y sobre la categoria `preparacion`, para evitar
+que el optimizador concentre el plan en productos industrializados o platos
+preparados solo porque son mas densos energeticamente. La penalizacion es
+configurable y no altera la factibilidad: unicamente desempata entre soluciones.
+
 Estados del solver: `optimal`, `infeasible` (demostrada), `time_limit` y `error`.
 """
 
@@ -48,6 +54,8 @@ MACRO_SPECS: tuple[tuple[str, float, str], ...] = (
     ("fat_g", 9.0, "fat"),
     ("carbs_g", 4.0, "carbs"),
 )
+PROCESSED_STATES: frozenset[str] = frozenset({"procesado", "enlatado"})
+PROCESSED_CATEGORIES: frozenset[str] = frozenset({"preparacion"})
 
 
 class OptimizationError(Exception):
@@ -81,13 +89,16 @@ class WeeklyPlanOptimizer:
         max_repetitions_per_food: int = 4,
         min_items_per_meal: int = 2,
         max_items_per_meal: int = 4,
+        processed_penalty: float = 1.0,
     ) -> None:
         if min_items_per_meal > max_items_per_meal:
             raise OptimizationError(
                 "min_items_per_meal no puede superar max_items_per_meal"
             )
-        if solver_name not in {"appsi_highs", "highs"}:
+        if solver_name != "appsi_highs":
             raise OptimizationError(f"solver no soportado: {solver_name}")
+        if processed_penalty < 0:
+            raise OptimizationError("processed_penalty no puede ser negativo")
         self._foods = foods
         self._time_limit = time_limit_sec
         self._mip_gap = mip_gap
@@ -95,6 +106,7 @@ class WeeklyPlanOptimizer:
         self._max_repetitions = max_repetitions_per_food
         self._min_items = min_items_per_meal
         self._max_items = max_items_per_meal
+        self._processed_penalty = processed_penalty
 
     def generate(
         self, profile: NutritionProfile, *, request_id: str | None = None
@@ -401,10 +413,18 @@ class WeeklyPlanOptimizer:
                     <= max_per_week
                 )
 
+        processed = [
+            item
+            for item in index
+            if by_id[item[0]].preparation_state in PROCESSED_STATES
+            or by_id[item[0]].category in PROCESSED_CATEGORIES
+        ]
         model.objective = pyo.Objective(
             expr=pyo.quicksum(model.x[item] for item in index)
             + 0.05 * pyo.quicksum(model.y[item] for item in index)
-            - 0.05 * pyo.quicksum(model.y[item] for item in preferred),
+            - 0.05 * pyo.quicksum(model.y[item] for item in preferred)
+            + self._processed_penalty
+            * pyo.quicksum(model.x[item] for item in processed),
             sense=pyo.minimize,
         )
         return model, index, by_id

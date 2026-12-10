@@ -1,6 +1,9 @@
 from __future__ import annotations
 
 import ast
+import subprocess
+import sys
+from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
@@ -8,14 +11,21 @@ import pytest
 from app.core.config import settings
 from app.optimizer.weekly import WeeklyPlanOptimizer
 from app.repositories.food_repository import JsonFoodRepository
+from app.repositories.request_repository import JsonRequestRepository
 from app.schemas.food import FoodItem
 from app.schemas.nutrition import NutritionTotals
 from app.schemas.plan import DayPlan, PlanItem, SolverMetadata, WeeklyPlan
 from app.schemas.profile import (
+    DietRequestDocument,
     FrequencyLimit,
+    GroundingReport,
+    LLMAudit,
     LLMProfileDraft,
     NutritionConstraints,
     NutritionProfile,
+    PreferredRule,
+    ProfileValidationReport,
+    RequestStatus,
 )
 from app.verifier.audit import PlanVerifier
 
@@ -154,6 +164,31 @@ def test_verificador_no_importa_optimizador_ni_llm() -> None:
                     assert not alias.name.startswith(FORBIDDEN_IMPORT_PREFIXES), alias.name
             elif isinstance(node, ast.ImportFrom) and node.module is not None:
                 assert not node.module.startswith(FORBIDDEN_IMPORT_PREFIXES), node.module
+
+
+def test_verificador_importa_sin_dependencias_prohibidas_en_subproceso() -> None:
+    code = """
+import sys
+
+class Block:
+    def find_spec(self, name, path=None, target=None):
+        blocked = {"pyomo", "highspy", "google", "httpx", "openai"}
+        if name in blocked or any(name.startswith(item + ".") for item in blocked):
+            raise ImportError("bloqueado: " + name)
+        return None
+
+sys.meta_path.insert(0, Block())
+import app.verifier.audit
+"""
+    backend_dir = Path(__file__).resolve().parents[1]
+    result = subprocess.run(
+        [sys.executable, "-c", code],
+        cwd=backend_dir,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert result.returncode == 0, result.stderr
 
 
 def test_plan_optimo_con_macros_pasa_verificacion(valid_macro_plan: WeeklyPlan) -> None:
@@ -484,3 +519,147 @@ def test_reporta_estado_infeasible_time_limit_y_estructura_corrupta(
     inconsistent_report = make_verifier().verify(inconsistent_empty)
     assert inconsistent_report.overall_status == "FAIL"
     assert inconsistent_report.outcome == "inconsistent_no_solution"
+
+
+def _request_document(
+    request_id: str,
+    profile: NutritionProfile,
+    *,
+    status: RequestStatus = "confirmed",
+) -> DietRequestDocument:
+    confirmed = status == "confirmed"
+    return DietRequestDocument(
+        id=request_id,
+        created_at=datetime.now(UTC),
+        raw_text="Plan semanal de referencia para la prueba de procedencia",
+        interpreted_profile=profile,
+        validation_report=ProfileValidationReport(
+            ready_for_optimization=True, grounding=GroundingReport()
+        ),
+        confirmed_profile=profile if confirmed else None,
+        reviewed_by="nutricionista" if confirmed else None,
+        confirmed_at=datetime.now(UTC) if confirmed else None,
+        status=status,
+        llm_audit=LLMAudit(
+            provider="gemini",
+            requested_model="gemini-2.5-flash",
+            prompt_version="1.0.0",
+            structured_output_mode="json_schema",
+            latency_ms=10,
+            models_snapshot_hash="0" * 40,
+            raw_response="{}",
+        ),
+    )
+
+
+def test_procedencia_contrasta_el_perfil_confirmado(
+    valid_radm_plan: WeeklyPlan, tmp_path: Path
+) -> None:
+    request_id = "req_000000000001"
+    requests = JsonRequestRepository(tmp_path)
+    requests.save(_request_document(request_id, valid_radm_plan.profile))
+    plan = valid_radm_plan.model_copy(update={"request_id": request_id})
+    verifier = PlanVerifier(repository(), requests=requests)
+
+    report = verifier.verify(plan)
+    provenance = next(c for c in report.checks if c.rule == "profile_provenance")
+    assert provenance.status == "PASS"
+
+    other_profile = LLMProfileDraft(target_kcal=2200).to_profile()
+    tampered = plan.model_copy(update={"profile": other_profile})
+    provenance = next(
+        c for c in verifier.verify(tampered).checks if c.rule == "profile_provenance"
+    )
+    assert provenance.status == "FAIL"
+    assert any("no coincide" in item for item in provenance.violations)
+
+    requests.save(_request_document(request_id, valid_radm_plan.profile, status="interpreted"))
+    provenance = next(c for c in verifier.verify(plan).checks if c.rule == "profile_provenance")
+    assert provenance.status == "FAIL"
+    assert any("confirmed" in item for item in provenance.violations)
+
+    missing = plan.model_copy(update={"request_id": "req_000000000099"})
+    provenance = next(
+        c for c in verifier.verify(missing).checks if c.rule == "profile_provenance"
+    )
+    assert provenance.status == "FAIL"
+
+    without_request = verifier.verify(valid_radm_plan)
+    provenance = next(
+        c for c in without_request.checks if c.rule == "profile_provenance"
+    )
+    assert provenance.status == "SKIPPED"
+
+
+def test_preferencias_son_blandas_y_dejan_traza(
+    valid_radm_plan: WeeklyPlan,
+) -> None:
+    present_item = valid_radm_plan.days[0].meals[0].items[0]
+    present_profile = NutritionProfile(
+        targets=valid_radm_plan.profile.targets,
+        constraints=NutritionConstraints(
+            preferred_items=[PreferredRule(item=present_item.name)]
+        ),
+        signals=valid_radm_plan.profile.signals,
+    )
+    report = make_verifier().verify(
+        valid_radm_plan.model_copy(update={"profile": present_profile})
+    )
+    preferences = next(c for c in report.checks if c.rule == "preferences")
+    assert preferences.status == "PASS"
+    assert "1/1" in preferences.message
+
+    missing_profile = NutritionProfile(
+        targets=valid_radm_plan.profile.targets,
+        constraints=NutritionConstraints(
+            preferred_items=[PreferredRule(item="caviar-beluga-inexistente")]
+        ),
+        signals=valid_radm_plan.profile.signals,
+    )
+    report = make_verifier().verify(
+        valid_radm_plan.model_copy(update={"profile": missing_profile})
+    )
+    preferences = next(c for c in report.checks if c.rule == "preferences")
+    assert preferences.status == "PASS"
+    assert any("caviar-beluga-inexistente" in warning for warning in report.warnings)
+
+
+def test_detecta_frecuencia_por_alimento_y_por_etiqueta(
+    valid_radm_plan: WeeklyPlan,
+) -> None:
+    first_item = valid_radm_plan.days[0].meals[0].items[0]
+    food = repository().get(first_item.food_id)
+    assert food is not None
+    tag = next(iter(food.tags))
+
+    day1 = valid_radm_plan.days[1]
+    extra = _item_from_food(food, food.portion_bounds_g.min_g)
+    day1_updated = day1.model_copy(
+        update={
+            "meals": [
+                day1.meals[0].model_copy(update={"items": [extra]}),
+                *day1.meals[1:],
+            ]
+        }
+    )
+    days = [
+        valid_radm_plan.days[0],
+        day1_updated,
+        *valid_radm_plan.days[2:],
+    ]
+
+    for limit in (
+        FrequencyLimit(target=food.name, kind="food", max_per_week=1),
+        FrequencyLimit(target=tag, kind="tag", max_per_week=1),
+    ):
+        profile = NutritionProfile(
+            targets=valid_radm_plan.profile.targets,
+            constraints=NutritionConstraints(frequency_limits=[limit]),
+            signals=valid_radm_plan.profile.signals,
+        )
+        tampered = _rebuild_plan_totals(
+            valid_radm_plan.model_copy(update={"profile": profile, "days": days})
+        )
+        report = make_verifier().verify(tampered)
+        frequency = next(c for c in report.checks if c.rule == "frequency_limits")
+        assert frequency.status == "FAIL"
