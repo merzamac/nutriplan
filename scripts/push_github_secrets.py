@@ -29,6 +29,20 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 SECRET_NAMES = ("GEMINI_API_KEY", "OPENROUTER_API_KEY", "MONGO_URI", "AWS_ROLE_ARN")
 VARIABLE_NAMES = ("AWS_REGION", "ECR_REPOSITORY", "CLOUDFORMATION_STACK", "LLM_PROVIDER")
+GH_FALLBACKS = (
+    Path(r"C:\Program Files\GitHub CLI\gh.exe"),
+    Path(r"C:\Program Files (x86)\GitHub CLI\gh.exe"),
+)
+
+
+def find_gh() -> str | None:
+    found = shutil.which("gh")
+    if found:
+        return found
+    for candidate in GH_FALLBACKS:
+        if candidate.exists():
+            return str(candidate)
+    return None
 
 
 def parse_env(path: Path) -> dict[str, str]:
@@ -45,7 +59,10 @@ def parse_env(path: Path) -> dict[str, str]:
 
 
 def run_gh(args: list[str]) -> None:
-    completed = subprocess.run(["gh", *args], check=False, text=True, capture_output=True)
+    gh = find_gh()
+    if gh is None:
+        raise SystemExit("error: GitHub CLI no esta disponible")
+    completed = subprocess.run([gh, *args], check=False, text=True, capture_output=True)
     if completed.returncode != 0:
         message = completed.stderr.strip() or completed.stdout.strip()
         raise SystemExit(f"error de gh: {message}")
@@ -59,7 +76,7 @@ def main() -> int:
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
 
-    if not args.dry_run and shutil.which("gh") is None:
+    if not args.dry_run and find_gh() is None:
         print(
             "error: GitHub CLI no esta instalado. "
             "Instala con `winget install --id GitHub.cli` y ejecuta `gh auth login`.",
