@@ -1,0 +1,1376 @@
+{
+  "version": "1.0.0",
+  "description": "Banco de 40 solicitudes sinteticas para la evaluacion experimental del TEG. Cada caso incluye el perfil de referencia (ground truth) y el resultado esperado: optimal, needs_review o infeasible.",
+  "categories": {
+    "complete": 10,
+    "ambiguous": 10,
+    "missing": 10,
+    "incompatible": 10
+  },
+  "cases": [
+    {
+      "id": "c01",
+      "category": "complete",
+      "raw_text": "Quiero un plan semanal de 2000 kcal con 100 g de proteina, 250 g de carbohidratos y 67 g de grasa.",
+      "expect": "optimal",
+      "notes": "",
+      "reference_profile": {
+        "targets": {
+          "target_kcal": 2000,
+          "kcal_tolerance_pct": 0.05,
+          "protein_g": 100,
+          "carbs_g": 250,
+          "fat_g": 67,
+          "macro_tolerance_pct": 0.1
+        },
+        "constraints": {
+          "excluded_categories": [],
+          "excluded_tags": [],
+          "excluded_foods": [],
+          "preferred_items": [],
+          "frequency_limits": []
+        },
+        "signals": {
+          "ambiguities": [],
+          "missing_fields": [],
+          "detected_conflicts": []
+        }
+      }
+    },
+    {
+      "id": "c02",
+      "category": "complete",
+      "raw_text": "Necesito 1800 kcal al dia con 90 g de proteina, 225 g de carbohidratos y 60 g de grasa.",
+      "expect": "optimal",
+      "notes": "",
+      "reference_profile": {
+        "targets": {
+          "target_kcal": 1800,
+          "kcal_tolerance_pct": 0.05,
+          "protein_g": 90,
+          "carbs_g": 225,
+          "fat_g": 60,
+          "macro_tolerance_pct": 0.1
+        },
+        "constraints": {
+          "excluded_categories": [],
+          "excluded_tags": [],
+          "excluded_foods": [],
+          "preferred_items": [],
+          "frequency_limits": []
+        },
+        "signals": {
+          "ambiguities": [],
+          "missing_fields": [],
+          "detected_conflicts": []
+        }
+      }
+    },
+    {
+      "id": "c03",
+      "category": "complete",
+      "raw_text": "Plan de 2200 kcal diarias, 120 g de proteina, 275 g de carbohidratos y 73 g de grasa.",
+      "expect": "optimal",
+      "notes": "",
+      "reference_profile": {
+        "targets": {
+          "target_kcal": 2200,
+          "kcal_tolerance_pct": 0.05,
+          "protein_g": 120,
+          "carbs_g": 275,
+          "fat_g": 73,
+          "macro_tolerance_pct": 0.1
+        },
+        "constraints": {
+          "excluded_categories": [],
+          "excluded_tags": [],
+          "excluded_foods": [],
+          "preferred_items": [],
+          "frequency_limits": []
+        },
+        "signals": {
+          "ambiguities": [],
+          "missing_fields": [],
+          "detected_conflicts": []
+        }
+      }
+    },
+    {
+      "id": "c04",
+      "category": "complete",
+      "raw_text": "Quiero un plan vegetariano de 2000 kcal, sin carne ni pescado, con 100 g de proteina.",
+      "expect": "optimal",
+      "notes": "",
+      "reference_profile": {
+        "targets": {
+          "target_kcal": 2000,
+          "kcal_tolerance_pct": 0.05,
+          "protein_g": 100,
+          "carbs_g": 250,
+          "fat_g": 67,
+          "macro_tolerance_pct": 0.1
+        },
+        "constraints": {
+          "excluded_categories": [
+            "carne",
+            "pescado"
+          ],
+          "excluded_tags": [],
+          "excluded_foods": [],
+          "preferred_items": [],
+          "frequency_limits": []
+        },
+        "signals": {
+          "ambiguities": [],
+          "missing_fields": [],
+          "detected_conflicts": []
+        }
+      }
+    },
+    {
+      "id": "c05",
+      "category": "complete",
+      "raw_text": "Plan de 1900 kcal sin lacteos, con 95 g de proteina, 230 g de carbohidratos y 63 g de grasa.",
+      "expect": "optimal",
+      "notes": "",
+      "reference_profile": {
+        "targets": {
+          "target_kcal": 1900,
+          "kcal_tolerance_pct": 0.05,
+          "protein_g": 95,
+          "carbs_g": 230,
+          "fat_g": 63,
+          "macro_tolerance_pct": 0.1
+        },
+        "constraints": {
+          "excluded_categories": [
+            "lacteo"
+          ],
+          "excluded_tags": [],
+          "excluded_foods": [],
+          "preferred_items": [],
+          "frequency_limits": []
+        },
+        "signals": {
+          "ambiguities": [],
+          "missing_fields": [],
+          "detected_conflicts": []
+        }
+      }
+    },
+    {
+      "id": "c06",
+      "category": "complete",
+      "raw_text": "Necesito 2500 kcal al dia y no como frutos secos; 125 g de proteina, 312 g de carbohidratos y 83 g de grasa.",
+      "expect": "optimal",
+      "notes": "",
+      "reference_profile": {
+        "targets": {
+          "target_kcal": 2500,
+          "kcal_tolerance_pct": 0.05,
+          "protein_g": 125,
+          "carbs_g": 312,
+          "fat_g": 83,
+          "macro_tolerance_pct": 0.1
+        },
+        "constraints": {
+          "excluded_categories": [
+            "fruto_seco"
+          ],
+          "excluded_tags": [],
+          "excluded_foods": [],
+          "preferred_items": [],
+          "frequency_limits": []
+        },
+        "signals": {
+          "ambiguities": [],
+          "missing_fields": [],
+          "detected_conflicts": []
+        }
+      }
+    },
+    {
+      "id": "c07",
+      "category": "complete",
+      "raw_text": "Plan de 1600 kcal con 80 g de proteina; prefiero pollo y avena en las comidas.",
+      "expect": "optimal",
+      "notes": "",
+      "reference_profile": {
+        "targets": {
+          "target_kcal": 1600,
+          "kcal_tolerance_pct": 0.05,
+          "protein_g": 80,
+          "carbs_g": 200,
+          "fat_g": 53,
+          "macro_tolerance_pct": 0.1
+        },
+        "constraints": {
+          "excluded_categories": [],
+          "excluded_tags": [],
+          "excluded_foods": [],
+          "preferred_items": [
+            {
+              "item": "pollo"
+            },
+            {
+              "item": "avena"
+            }
+          ],
+          "frequency_limits": []
+        },
+        "signals": {
+          "ambiguities": [],
+          "missing_fields": [],
+          "detected_conflicts": []
+        }
+      }
+    },
+    {
+      "id": "c08",
+      "category": "complete",
+      "raw_text": "Quiero 2100 kcal al dia, 105 g de proteina, 262 g de carbohidratos y 70 g de grasa, evitando alimentos altos en grasa.",
+      "expect": "optimal",
+      "notes": "",
+      "reference_profile": {
+        "targets": {
+          "target_kcal": 2100,
+          "kcal_tolerance_pct": 0.05,
+          "protein_g": 105,
+          "carbs_g": 262,
+          "fat_g": 70,
+          "macro_tolerance_pct": 0.1
+        },
+        "constraints": {
+          "excluded_categories": [],
+          "excluded_tags": [
+            "alto-en-grasa"
+          ],
+          "excluded_foods": [],
+          "preferred_items": [],
+          "frequency_limits": []
+        },
+        "signals": {
+          "ambiguities": [],
+          "missing_fields": [],
+          "detected_conflicts": []
+        }
+      }
+    },
+    {
+      "id": "c09",
+      "category": "complete",
+      "raw_text": "Plan de 1800 kcal con 90 g de proteina, 225 g de carbohidratos y 60 g de grasa; pollo como maximo 3 veces por semana.",
+      "expect": "optimal",
+      "notes": "",
+      "reference_profile": {
+        "targets": {
+          "target_kcal": 1800,
+          "kcal_tolerance_pct": 0.05,
+          "protein_g": 90,
+          "carbs_g": 225,
+          "fat_g": 60,
+          "macro_tolerance_pct": 0.1
+        },
+        "constraints": {
+          "excluded_categories": [],
+          "excluded_tags": [],
+          "excluded_foods": [],
+          "preferred_items": [],
+          "frequency_limits": [
+            {
+              "target": "pollo",
+              "kind": "food",
+              "max_per_week": 3
+            }
+          ]
+        },
+        "signals": {
+          "ambiguities": [],
+          "missing_fields": [],
+          "detected_conflicts": []
+        }
+      }
+    },
+    {
+      "id": "c10",
+      "category": "complete",
+      "raw_text": "Necesito 2300 kcal diarias, 115 g de proteina, 287 g de carbohidratos y 77 g de grasa, sin platano maduro.",
+      "expect": "optimal",
+      "notes": "",
+      "reference_profile": {
+        "targets": {
+          "target_kcal": 2300,
+          "kcal_tolerance_pct": 0.05,
+          "protein_g": 115,
+          "carbs_g": 287,
+          "fat_g": 77,
+          "macro_tolerance_pct": 0.1
+        },
+        "constraints": {
+          "excluded_categories": [],
+          "excluded_tags": [],
+          "excluded_foods": [
+            "platano-maduro"
+          ],
+          "preferred_items": [],
+          "frequency_limits": []
+        },
+        "signals": {
+          "ambiguities": [],
+          "missing_fields": [],
+          "detected_conflicts": []
+        }
+      }
+    },
+    {
+      "id": "c11",
+      "category": "ambiguous",
+      "raw_text": "Quiero comer algo saludable esta semana.",
+      "expect": "needs_review",
+      "notes": "El perfil de referencia conserva 2000 kcal como supuesto, pero la ambiguedad impide optimizar sin revision.",
+      "reference_profile": {
+        "targets": {
+          "target_kcal": 2000,
+          "kcal_tolerance_pct": 0.05,
+          "protein_g": 100,
+          "carbs_g": 250,
+          "fat_g": 67,
+          "macro_tolerance_pct": 0.1
+        },
+        "constraints": {
+          "excluded_categories": [],
+          "excluded_tags": [],
+          "excluded_foods": [],
+          "preferred_items": [],
+          "frequency_limits": []
+        },
+        "signals": {
+          "ambiguities": [
+            {
+              "fragment": "algo saludable",
+              "reason": "objetivo",
+              "field": "target_kcal",
+              "options": [
+                "1500 kcal",
+                "2000 kcal",
+                "2500 kcal"
+              ]
+            }
+          ],
+          "missing_fields": [],
+          "detected_conflicts": []
+        }
+      }
+    },
+    {
+      "id": "c12",
+      "category": "ambiguous",
+      "raw_text": "Quiero una dieta mediterranea para la semana.",
+      "expect": "needs_review",
+      "notes": "El perfil de referencia conserva 2000 kcal como supuesto, pero la ambiguedad impide optimizar sin revision.",
+      "reference_profile": {
+        "targets": {
+          "target_kcal": 2000,
+          "kcal_tolerance_pct": 0.05,
+          "protein_g": 100,
+          "carbs_g": 250,
+          "fat_g": 67,
+          "macro_tolerance_pct": 0.1
+        },
+        "constraints": {
+          "excluded_categories": [],
+          "excluded_tags": [],
+          "excluded_foods": [],
+          "preferred_items": [],
+          "frequency_limits": []
+        },
+        "signals": {
+          "ambiguities": [
+            {
+              "fragment": "dieta mediterranea",
+              "reason": "no define alimentos ni cantidades",
+              "field": "target_kcal",
+              "options": [
+                "2000 kcal",
+                "2200 kcal"
+              ]
+            }
+          ],
+          "missing_fields": [],
+          "detected_conflicts": []
+        }
+      }
+    },
+    {
+      "id": "c13",
+      "category": "ambiguous",
+      "raw_text": "Necesito un plan con poca sal.",
+      "expect": "needs_review",
+      "notes": "El perfil de referencia conserva 2000 kcal como supuesto, pero la ambiguedad impide optimizar sin revision.",
+      "reference_profile": {
+        "targets": {
+          "target_kcal": 2000,
+          "kcal_tolerance_pct": 0.05,
+          "protein_g": 100,
+          "carbs_g": 250,
+          "fat_g": 67,
+          "macro_tolerance_pct": 0.1
+        },
+        "constraints": {
+          "excluded_categories": [],
+          "excluded_tags": [],
+          "excluded_foods": [],
+          "preferred_items": [],
+          "frequency_limits": []
+        },
+        "signals": {
+          "ambiguities": [
+            {
+              "fragment": "poca sal",
+              "reason": "no indica cuanto sodio ni que alimentos evitar",
+              "field": "excluded_foods",
+              "options": [
+                "sodio",
+                "sal"
+              ]
+            }
+          ],
+          "missing_fields": [],
+          "detected_conflicts": []
+        }
+      }
+    },
+    {
+      "id": "c14",
+      "category": "ambiguous",
+      "raw_text": "Quiero porciones normales en todas las comidas.",
+      "expect": "needs_review",
+      "notes": "El perfil de referencia conserva 2000 kcal como supuesto, pero la ambiguedad impide optimizar sin revision.",
+      "reference_profile": {
+        "targets": {
+          "target_kcal": 2000,
+          "kcal_tolerance_pct": 0.05,
+          "protein_g": 100,
+          "carbs_g": 250,
+          "fat_g": 67,
+          "macro_tolerance_pct": 0.1
+        },
+        "constraints": {
+          "excluded_categories": [],
+          "excluded_tags": [],
+          "excluded_foods": [],
+          "preferred_items": [],
+          "frequency_limits": []
+        },
+        "signals": {
+          "ambiguities": [
+            {
+              "fragment": "porciones normales",
+              "reason": "no define gramos ni energia objetivo",
+              "field": "target_kcal",
+              "options": [
+                "1500 kcal",
+                "2000 kcal"
+              ]
+            }
+          ],
+          "missing_fields": [],
+          "detected_conflicts": []
+        }
+      }
+    },
+    {
+      "id": "c15",
+      "category": "ambiguous",
+      "raw_text": "Plan para comer comida rapida de forma equilibrada.",
+      "expect": "needs_review",
+      "notes": "El perfil de referencia conserva 2000 kcal como supuesto, pero la ambiguedad impide optimizar sin revision.",
+      "reference_profile": {
+        "targets": {
+          "target_kcal": 2000,
+          "kcal_tolerance_pct": 0.05,
+          "protein_g": 100,
+          "carbs_g": 250,
+          "fat_g": 67,
+          "macro_tolerance_pct": 0.1
+        },
+        "constraints": {
+          "excluded_categories": [],
+          "excluded_tags": [],
+          "excluded_foods": [],
+          "preferred_items": [],
+          "frequency_limits": []
+        },
+        "signals": {
+          "ambiguities": [
+            {
+              "fragment": "comida rapida",
+              "reason": "es un termino amplio y contradictorio con equilibrio",
+              "field": "excluded_foods",
+              "options": [
+                "hamburguesa",
+                "pizza"
+              ]
+            }
+          ],
+          "missing_fields": [],
+          "detected_conflicts": []
+        }
+      }
+    },
+    {
+      "id": "c16",
+      "category": "ambiguous",
+      "raw_text": "Quiero mucha proteina para entrenar.",
+      "expect": "needs_review",
+      "notes": "El perfil de referencia conserva 2000 kcal como supuesto, pero la ambiguedad impide optimizar sin revision.",
+      "reference_profile": {
+        "targets": {
+          "target_kcal": 2000,
+          "kcal_tolerance_pct": 0.05,
+          "protein_g": 100,
+          "carbs_g": 250,
+          "fat_g": 67,
+          "macro_tolerance_pct": 0.1
+        },
+        "constraints": {
+          "excluded_categories": [],
+          "excluded_tags": [],
+          "excluded_foods": [],
+          "preferred_items": [],
+          "frequency_limits": []
+        },
+        "signals": {
+          "ambiguities": [
+            {
+              "fragment": "mucha proteina",
+              "reason": "no indica gramos ni peso corporal",
+              "field": "protein_g",
+              "options": [
+                "100 g",
+                "150 g",
+                "200 g"
+              ]
+            }
+          ],
+          "missing_fields": [],
+          "detected_conflicts": []
+        }
+      }
+    },
+    {
+      "id": "c17",
+      "category": "ambiguous",
+      "raw_text": "Necesito una dieta baja en grasa.",
+      "expect": "needs_review",
+      "notes": "El perfil de referencia conserva 2000 kcal como supuesto, pero la ambiguedad impide optimizar sin revision.",
+      "reference_profile": {
+        "targets": {
+          "target_kcal": 2000,
+          "kcal_tolerance_pct": 0.05,
+          "protein_g": 100,
+          "carbs_g": 250,
+          "fat_g": 67,
+          "macro_tolerance_pct": 0.1
+        },
+        "constraints": {
+          "excluded_categories": [],
+          "excluded_tags": [],
+          "excluded_foods": [],
+          "preferred_items": [],
+          "frequency_limits": []
+        },
+        "signals": {
+          "ambiguities": [
+            {
+              "fragment": "baja en grasa",
+              "reason": "no define el porcentaje ni los gramos",
+              "field": "fat_g",
+              "options": [
+                "40 g",
+                "55 g",
+                "70 g"
+              ]
+            }
+          ],
+          "missing_fields": [],
+          "detected_conflicts": []
+        }
+      }
+    },
+    {
+      "id": "c18",
+      "category": "ambiguous",
+      "raw_text": "Quiero un plan para bajar de peso.",
+      "expect": "needs_review",
+      "notes": "El perfil de referencia conserva 2000 kcal como supuesto, pero la ambiguedad impide optimizar sin revision.",
+      "reference_profile": {
+        "targets": {
+          "target_kcal": 2000,
+          "kcal_tolerance_pct": 0.05,
+          "protein_g": 100,
+          "carbs_g": 250,
+          "fat_g": 67,
+          "macro_tolerance_pct": 0.1
+        },
+        "constraints": {
+          "excluded_categories": [],
+          "excluded_tags": [],
+          "excluded_foods": [],
+          "preferred_items": [],
+          "frequency_limits": []
+        },
+        "signals": {
+          "ambiguities": [
+            {
+              "fragment": "bajar de peso",
+              "reason": "no indica cuanto peso ni en cuanto tiempo",
+              "field": "target_kcal",
+              "options": [
+                "1500 kcal",
+                "1800 kcal"
+              ]
+            }
+          ],
+          "missing_fields": [],
+          "detected_conflicts": []
+        }
+      }
+    },
+    {
+      "id": "c19",
+      "category": "ambiguous",
+      "raw_text": "Plan sin azucar para toda la semana.",
+      "expect": "needs_review",
+      "notes": "El perfil de referencia conserva 2000 kcal como supuesto, pero la ambiguedad impide optimizar sin revision.",
+      "reference_profile": {
+        "targets": {
+          "target_kcal": 2000,
+          "kcal_tolerance_pct": 0.05,
+          "protein_g": 100,
+          "carbs_g": 250,
+          "fat_g": 67,
+          "macro_tolerance_pct": 0.1
+        },
+        "constraints": {
+          "excluded_categories": [],
+          "excluded_tags": [],
+          "excluded_foods": [],
+          "preferred_items": [],
+          "frequency_limits": []
+        },
+        "signals": {
+          "ambiguities": [
+            {
+              "fragment": "sin azucar",
+              "reason": "no distingue azucar anadida de carbohidratos totales",
+              "field": "excluded_tags",
+              "options": [
+                "azucar",
+                "carbohidratos"
+              ]
+            }
+          ],
+          "missing_fields": [],
+          "detected_conflicts": []
+        }
+      }
+    },
+    {
+      "id": "c20",
+      "category": "ambiguous",
+      "raw_text": "Quiero comer bien y sentirme mejor.",
+      "expect": "needs_review",
+      "notes": "El perfil de referencia conserva 2000 kcal como supuesto, pero la ambiguedad impide optimizar sin revision.",
+      "reference_profile": {
+        "targets": {
+          "target_kcal": 2000,
+          "kcal_tolerance_pct": 0.05,
+          "protein_g": 100,
+          "carbs_g": 250,
+          "fat_g": 67,
+          "macro_tolerance_pct": 0.1
+        },
+        "constraints": {
+          "excluded_categories": [],
+          "excluded_tags": [],
+          "excluded_foods": [],
+          "preferred_items": [],
+          "frequency_limits": []
+        },
+        "signals": {
+          "ambiguities": [
+            {
+              "fragment": "comer bien",
+              "reason": "objetivo subjetivo sin parametros nutricionales",
+              "field": "target_kcal",
+              "options": [
+                "1800 kcal",
+                "2000 kcal",
+                "2200 kcal"
+              ]
+            }
+          ],
+          "missing_fields": [],
+          "detected_conflicts": []
+        }
+      }
+    },
+    {
+      "id": "c21",
+      "category": "missing",
+      "raw_text": "Quiero un plan semanal, por favor.",
+      "expect": "needs_review",
+      "notes": "Sin energia objetivo ni macros: no debe optimizarse hasta completar el perfil.",
+      "reference_profile": {
+        "targets": {
+          "target_kcal": null,
+          "kcal_tolerance_pct": 0.05,
+          "protein_g": null,
+          "carbs_g": null,
+          "fat_g": null,
+          "macro_tolerance_pct": 0.1
+        },
+        "constraints": {
+          "excluded_categories": [],
+          "excluded_tags": [],
+          "excluded_foods": [],
+          "preferred_items": [],
+          "frequency_limits": []
+        },
+        "signals": {
+          "ambiguities": [],
+          "missing_fields": [
+            "target_kcal",
+            "protein_g",
+            "carbs_g",
+            "fat_g"
+          ],
+          "detected_conflicts": []
+        }
+      }
+    },
+    {
+      "id": "c22",
+      "category": "missing",
+      "raw_text": "Necesito un plan sin pescado.",
+      "expect": "needs_review",
+      "notes": "Sin energia objetivo ni macros: no debe optimizarse hasta completar el perfil.",
+      "reference_profile": {
+        "targets": {
+          "target_kcal": null,
+          "kcal_tolerance_pct": 0.05,
+          "protein_g": null,
+          "carbs_g": null,
+          "fat_g": null,
+          "macro_tolerance_pct": 0.1
+        },
+        "constraints": {
+          "excluded_categories": [],
+          "excluded_tags": [],
+          "excluded_foods": [],
+          "preferred_items": [],
+          "frequency_limits": []
+        },
+        "signals": {
+          "ambiguities": [],
+          "missing_fields": [
+            "target_kcal",
+            "protein_g",
+            "carbs_g",
+            "fat_g"
+          ],
+          "detected_conflicts": []
+        }
+      }
+    },
+    {
+      "id": "c23",
+      "category": "missing",
+      "raw_text": "Prepara una dieta vegetariana para la semana.",
+      "expect": "needs_review",
+      "notes": "Sin energia objetivo ni macros: no debe optimizarse hasta completar el perfil.",
+      "reference_profile": {
+        "targets": {
+          "target_kcal": null,
+          "kcal_tolerance_pct": 0.05,
+          "protein_g": null,
+          "carbs_g": null,
+          "fat_g": null,
+          "macro_tolerance_pct": 0.1
+        },
+        "constraints": {
+          "excluded_categories": [],
+          "excluded_tags": [],
+          "excluded_foods": [],
+          "preferred_items": [],
+          "frequency_limits": []
+        },
+        "signals": {
+          "ambiguities": [],
+          "missing_fields": [
+            "target_kcal",
+            "protein_g",
+            "carbs_g",
+            "fat_g"
+          ],
+          "detected_conflicts": []
+        }
+      }
+    },
+    {
+      "id": "c24",
+      "category": "missing",
+      "raw_text": "Sin lacteos, por favor.",
+      "expect": "needs_review",
+      "notes": "Sin energia objetivo ni macros: no debe optimizarse hasta completar el perfil.",
+      "reference_profile": {
+        "targets": {
+          "target_kcal": null,
+          "kcal_tolerance_pct": 0.05,
+          "protein_g": null,
+          "carbs_g": null,
+          "fat_g": null,
+          "macro_tolerance_pct": 0.1
+        },
+        "constraints": {
+          "excluded_categories": [],
+          "excluded_tags": [],
+          "excluded_foods": [],
+          "preferred_items": [],
+          "frequency_limits": []
+        },
+        "signals": {
+          "ambiguities": [],
+          "missing_fields": [
+            "target_kcal",
+            "protein_g",
+            "carbs_g",
+            "fat_g"
+          ],
+          "detected_conflicts": []
+        }
+      }
+    },
+    {
+      "id": "c25",
+      "category": "missing",
+      "raw_text": "Necesito un plan alto en proteina.",
+      "expect": "needs_review",
+      "notes": "Sin energia objetivo ni macros: no debe optimizarse hasta completar el perfil.",
+      "reference_profile": {
+        "targets": {
+          "target_kcal": null,
+          "kcal_tolerance_pct": 0.05,
+          "protein_g": null,
+          "carbs_g": null,
+          "fat_g": null,
+          "macro_tolerance_pct": 0.1
+        },
+        "constraints": {
+          "excluded_categories": [],
+          "excluded_tags": [],
+          "excluded_foods": [],
+          "preferred_items": [],
+          "frequency_limits": []
+        },
+        "signals": {
+          "ambiguities": [],
+          "missing_fields": [
+            "target_kcal",
+            "protein_g",
+            "carbs_g",
+            "fat_g"
+          ],
+          "detected_conflicts": []
+        }
+      }
+    },
+    {
+      "id": "c26",
+      "category": "missing",
+      "raw_text": "Comidas para toda la semana.",
+      "expect": "needs_review",
+      "notes": "Sin energia objetivo ni macros: no debe optimizarse hasta completar el perfil.",
+      "reference_profile": {
+        "targets": {
+          "target_kcal": null,
+          "kcal_tolerance_pct": 0.05,
+          "protein_g": null,
+          "carbs_g": null,
+          "fat_g": null,
+          "macro_tolerance_pct": 0.1
+        },
+        "constraints": {
+          "excluded_categories": [],
+          "excluded_tags": [],
+          "excluded_foods": [],
+          "preferred_items": [],
+          "frequency_limits": []
+        },
+        "signals": {
+          "ambiguities": [],
+          "missing_fields": [
+            "target_kcal",
+            "protein_g",
+            "carbs_g",
+            "fat_g"
+          ],
+          "detected_conflicts": []
+        }
+      }
+    },
+    {
+      "id": "c27",
+      "category": "missing",
+      "raw_text": "Quiero bajar de peso con un plan.",
+      "expect": "needs_review",
+      "notes": "Sin energia objetivo ni macros: no debe optimizarse hasta completar el perfil.",
+      "reference_profile": {
+        "targets": {
+          "target_kcal": null,
+          "kcal_tolerance_pct": 0.05,
+          "protein_g": null,
+          "carbs_g": null,
+          "fat_g": null,
+          "macro_tolerance_pct": 0.1
+        },
+        "constraints": {
+          "excluded_categories": [],
+          "excluded_tags": [],
+          "excluded_foods": [],
+          "preferred_items": [],
+          "frequency_limits": []
+        },
+        "signals": {
+          "ambiguities": [],
+          "missing_fields": [
+            "target_kcal",
+            "protein_g",
+            "carbs_g",
+            "fat_g"
+          ],
+          "detected_conflicts": []
+        }
+      }
+    },
+    {
+      "id": "c28",
+      "category": "missing",
+      "raw_text": "Alimentacion saludable para la semana.",
+      "expect": "needs_review",
+      "notes": "Sin energia objetivo ni macros: no debe optimizarse hasta completar el perfil.",
+      "reference_profile": {
+        "targets": {
+          "target_kcal": null,
+          "kcal_tolerance_pct": 0.05,
+          "protein_g": null,
+          "carbs_g": null,
+          "fat_g": null,
+          "macro_tolerance_pct": 0.1
+        },
+        "constraints": {
+          "excluded_categories": [],
+          "excluded_tags": [],
+          "excluded_foods": [],
+          "preferred_items": [],
+          "frequency_limits": []
+        },
+        "signals": {
+          "ambiguities": [],
+          "missing_fields": [
+            "target_kcal",
+            "protein_g",
+            "carbs_g",
+            "fat_g"
+          ],
+          "detected_conflicts": []
+        }
+      }
+    },
+    {
+      "id": "c29",
+      "category": "missing",
+      "raw_text": "Evita los frutos secos en mi plan.",
+      "expect": "needs_review",
+      "notes": "Sin energia objetivo ni macros: no debe optimizarse hasta completar el perfil.",
+      "reference_profile": {
+        "targets": {
+          "target_kcal": null,
+          "kcal_tolerance_pct": 0.05,
+          "protein_g": null,
+          "carbs_g": null,
+          "fat_g": null,
+          "macro_tolerance_pct": 0.1
+        },
+        "constraints": {
+          "excluded_categories": [],
+          "excluded_tags": [],
+          "excluded_foods": [],
+          "preferred_items": [],
+          "frequency_limits": []
+        },
+        "signals": {
+          "ambiguities": [],
+          "missing_fields": [
+            "target_kcal",
+            "protein_g",
+            "carbs_g",
+            "fat_g"
+          ],
+          "detected_conflicts": []
+        }
+      }
+    },
+    {
+      "id": "c30",
+      "category": "missing",
+      "raw_text": "Plan para un deportista.",
+      "expect": "needs_review",
+      "notes": "Sin energia objetivo ni macros: no debe optimizarse hasta completar el perfil.",
+      "reference_profile": {
+        "targets": {
+          "target_kcal": null,
+          "kcal_tolerance_pct": 0.05,
+          "protein_g": null,
+          "carbs_g": null,
+          "fat_g": null,
+          "macro_tolerance_pct": 0.1
+        },
+        "constraints": {
+          "excluded_categories": [],
+          "excluded_tags": [],
+          "excluded_foods": [],
+          "preferred_items": [],
+          "frequency_limits": []
+        },
+        "signals": {
+          "ambiguities": [],
+          "missing_fields": [
+            "target_kcal",
+            "protein_g",
+            "carbs_g",
+            "fat_g"
+          ],
+          "detected_conflicts": []
+        }
+      }
+    },
+    {
+      "id": "c31",
+      "category": "incompatible",
+      "raw_text": "Quiero 4000 kcal al dia con solo 50 g de proteina, 50 g de carbohidratos y 40 g de grasa.",
+      "expect": "infeasible",
+      "notes": "Los macros declarados aportan ~760 kcal, muy por debajo de 4000 kcal.",
+      "reference_profile": {
+        "targets": {
+          "target_kcal": 4000,
+          "kcal_tolerance_pct": 0.05,
+          "protein_g": 50,
+          "carbs_g": 50,
+          "fat_g": 40,
+          "macro_tolerance_pct": 0.1
+        },
+        "constraints": {
+          "excluded_categories": [],
+          "excluded_tags": [],
+          "excluded_foods": [],
+          "preferred_items": [],
+          "frequency_limits": []
+        },
+        "signals": {
+          "ambiguities": [],
+          "missing_fields": [],
+          "detected_conflicts": []
+        }
+      }
+    },
+    {
+      "id": "c32",
+      "category": "incompatible",
+      "raw_text": "Necesito 500 kcal diarias con 300 g de proteina, 300 g de carbohidratos y 200 g de grasa.",
+      "expect": "infeasible",
+      "notes": "Los macros aportan ~4200 kcal, incompatible con 500 kcal.",
+      "reference_profile": {
+        "targets": {
+          "target_kcal": 500,
+          "kcal_tolerance_pct": 0.05,
+          "protein_g": 300,
+          "carbs_g": 300,
+          "fat_g": 200,
+          "macro_tolerance_pct": 0.1
+        },
+        "constraints": {
+          "excluded_categories": [],
+          "excluded_tags": [],
+          "excluded_foods": [],
+          "preferred_items": [],
+          "frequency_limits": []
+        },
+        "signals": {
+          "ambiguities": [],
+          "missing_fields": [],
+          "detected_conflicts": []
+        }
+      }
+    },
+    {
+      "id": "c33",
+      "category": "incompatible",
+      "raw_text": "Plan de 2000 kcal con 400 g de proteina, 600 g de carbohidratos y 300 g de grasa.",
+      "expect": "infeasible",
+      "notes": "Los macros aportan ~6900 kcal, incompatible con 2000 kcal.",
+      "reference_profile": {
+        "targets": {
+          "target_kcal": 2000,
+          "kcal_tolerance_pct": 0.05,
+          "protein_g": 400,
+          "carbs_g": 600,
+          "fat_g": 300,
+          "macro_tolerance_pct": 0.1
+        },
+        "constraints": {
+          "excluded_categories": [],
+          "excluded_tags": [],
+          "excluded_foods": [],
+          "preferred_items": [],
+          "frequency_limits": []
+        },
+        "signals": {
+          "ambiguities": [],
+          "missing_fields": [],
+          "detected_conflicts": []
+        }
+      }
+    },
+    {
+      "id": "c34",
+      "category": "incompatible",
+      "raw_text": "Quiero 3000 kcal al dia con solo 10 g de proteina, 10 g de carbohidratos y 10 g de grasa.",
+      "expect": "infeasible",
+      "notes": "Los macros aportan ~170 kcal, incompatible con 3000 kcal.",
+      "reference_profile": {
+        "targets": {
+          "target_kcal": 3000,
+          "kcal_tolerance_pct": 0.05,
+          "protein_g": 10,
+          "carbs_g": 10,
+          "fat_g": 10,
+          "macro_tolerance_pct": 0.1
+        },
+        "constraints": {
+          "excluded_categories": [],
+          "excluded_tags": [],
+          "excluded_foods": [],
+          "preferred_items": [],
+          "frequency_limits": []
+        },
+        "signals": {
+          "ambiguities": [],
+          "missing_fields": [],
+          "detected_conflicts": []
+        }
+      }
+    },
+    {
+      "id": "c35",
+      "category": "incompatible",
+      "raw_text": "Necesito 1000 kcal con 400 g de proteina y sin carbohidratos ni grasa.",
+      "expect": "infeasible",
+      "notes": "400 g de proteina aportan 1600 kcal, por encima del objetivo.",
+      "reference_profile": {
+        "targets": {
+          "target_kcal": 1000,
+          "kcal_tolerance_pct": 0.05,
+          "protein_g": 400,
+          "carbs_g": 0,
+          "fat_g": 0,
+          "macro_tolerance_pct": 0.1
+        },
+        "constraints": {
+          "excluded_categories": [],
+          "excluded_tags": [],
+          "excluded_foods": [],
+          "preferred_items": [],
+          "frequency_limits": []
+        },
+        "signals": {
+          "ambiguities": [],
+          "missing_fields": [],
+          "detected_conflicts": []
+        }
+      }
+    },
+    {
+      "id": "c36",
+      "category": "incompatible",
+      "raw_text": "Plan de 2000 kcal sin proteinas ni carbohidratos, con 300 g de grasa.",
+      "expect": "infeasible",
+      "notes": "300 g de grasa aportan 2700 kcal, por encima del objetivo.",
+      "reference_profile": {
+        "targets": {
+          "target_kcal": 2000,
+          "kcal_tolerance_pct": 0.05,
+          "protein_g": 0,
+          "carbs_g": 0,
+          "fat_g": 300,
+          "macro_tolerance_pct": 0.1
+        },
+        "constraints": {
+          "excluded_categories": [],
+          "excluded_tags": [],
+          "excluded_foods": [],
+          "preferred_items": [],
+          "frequency_limits": []
+        },
+        "signals": {
+          "ambiguities": [],
+          "missing_fields": [],
+          "detected_conflicts": []
+        }
+      }
+    },
+    {
+      "id": "c37",
+      "category": "incompatible",
+      "raw_text": "Quiero un plan de 2000 kcal pero sin ningun grupo de alimentos.",
+      "expect": "infeasible",
+      "notes": "Todas las categorias excluidas: no quedan alimentos elegibles.",
+      "reference_profile": {
+        "targets": {
+          "target_kcal": 2000,
+          "kcal_tolerance_pct": 0.05,
+          "protein_g": 100,
+          "carbs_g": 250,
+          "fat_g": 67,
+          "macro_tolerance_pct": 0.1
+        },
+        "constraints": {
+          "excluded_categories": [
+            "cereal",
+            "tuberculo",
+            "leguminosa",
+            "carne",
+            "pescado",
+            "huevo",
+            "lacteo",
+            "vegetal",
+            "fruta",
+            "grasa",
+            "fruto_seco",
+            "preparacion"
+          ],
+          "excluded_tags": [],
+          "excluded_foods": [],
+          "preferred_items": [],
+          "frequency_limits": []
+        },
+        "signals": {
+          "ambiguities": [],
+          "missing_fields": [],
+          "detected_conflicts": []
+        }
+      }
+    },
+    {
+      "id": "c38",
+      "category": "incompatible",
+      "raw_text": "Plan de 1800 kcal sin cereales, tuberculos, leguminosas, carnes, pescados, huevos, lacteos, vegetales, frutas, grasas, frutos secos ni preparaciones.",
+      "expect": "infeasible",
+      "notes": "Todas las categorias excluidas: no quedan alimentos elegibles.",
+      "reference_profile": {
+        "targets": {
+          "target_kcal": 1800,
+          "kcal_tolerance_pct": 0.05,
+          "protein_g": 90,
+          "carbs_g": 225,
+          "fat_g": 60,
+          "macro_tolerance_pct": 0.1
+        },
+        "constraints": {
+          "excluded_categories": [
+            "cereal",
+            "tuberculo",
+            "leguminosa",
+            "carne",
+            "pescado",
+            "huevo",
+            "lacteo",
+            "vegetal",
+            "fruta",
+            "grasa",
+            "fruto_seco",
+            "preparacion"
+          ],
+          "excluded_tags": [],
+          "excluded_foods": [],
+          "preferred_items": [],
+          "frequency_limits": []
+        },
+        "signals": {
+          "ambiguities": [],
+          "missing_fields": [],
+          "detected_conflicts": []
+        }
+      }
+    },
+    {
+      "id": "c39",
+      "category": "incompatible",
+      "raw_text": "Quiero solo 1200 kcal al dia con 300 g de grasa y 50 g de proteina.",
+      "expect": "infeasible",
+      "notes": "La grasa sola aporta 2700 kcal, incompatible con 1200 kcal.",
+      "reference_profile": {
+        "targets": {
+          "target_kcal": 1200,
+          "kcal_tolerance_pct": 0.05,
+          "protein_g": 50,
+          "carbs_g": 0,
+          "fat_g": 300,
+          "macro_tolerance_pct": 0.1
+        },
+        "constraints": {
+          "excluded_categories": [],
+          "excluded_tags": [],
+          "excluded_foods": [],
+          "preferred_items": [],
+          "frequency_limits": []
+        },
+        "signals": {
+          "ambiguities": [],
+          "missing_fields": [],
+          "detected_conflicts": []
+        }
+      }
+    },
+    {
+      "id": "c40",
+      "category": "incompatible",
+      "raw_text": "Necesito 1500 kcal diarias con 400 g de proteina.",
+      "expect": "infeasible",
+      "notes": "La proteina sola aporta 1600 kcal, por encima del objetivo.",
+      "reference_profile": {
+        "targets": {
+          "target_kcal": 1500,
+          "kcal_tolerance_pct": 0.05,
+          "protein_g": 400,
+          "carbs_g": 100,
+          "fat_g": 30,
+          "macro_tolerance_pct": 0.1
+        },
+        "constraints": {
+          "excluded_categories": [],
+          "excluded_tags": [],
+          "excluded_foods": [],
+          "preferred_items": [],
+          "frequency_limits": []
+        },
+        "signals": {
+          "ambiguities": [],
+          "missing_fields": [],
+          "detected_conflicts": []
+        }
+      }
+    }
+  ]
+}

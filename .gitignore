@@ -25,3 +25,6 @@ data/requests/*.json
 data/requests/*.json.tmp
 data/plans/*.json
 data/plans/*.json.tmp
+
+# Resultados de evaluacion (se regeneran con scripts/run_evaluation.py)
+data/evaluation/runs/

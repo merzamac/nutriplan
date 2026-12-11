@@ -78,11 +78,38 @@ jobs:
 
       - name: Typecheck frontend
         if: steps.check.outputs.exists == 'true'
-        run: npx tsc --noEmit
+        run: npm run typecheck
+
+      - name: Pruebas frontend
+        if: steps.check.outputs.exists == 'true'
+        run: npm test
 
       - name: Build frontend
         if: steps.check.outputs.exists == 'true'
         run: npm run build
+
+  evaluation:
+    runs-on: ubuntu-latest
+    needs: backend-quality
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalar uv y Python 3.12
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+          enable-cache: true
+          cache-dependency-glob: "backend/uv.lock"
+
+      - name: Instalar dependencias
+        working-directory: backend
+        run: uv sync --frozen
+
+      - name: Banco de 40 casos (perfiles de referencia)
+        run: >
+          uv run --project backend python scripts/run_evaluation.py
+          --store json --fail-on-mismatch
+          --output-dir "$RUNNER_TEMP/evaluation"
 
   docker-smoke:
     runs-on: ubuntu-latest

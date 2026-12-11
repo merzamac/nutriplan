@@ -1,0 +1,4327 @@
+{
+  "run_id": "eval_20261211T002150Z",
+  "started_at": "2026-12-11T00:21:50.596125+00:00",
+  "finished_at": "2026-12-11T00:23:53.821862+00:00",
+  "duration_sec": 123.23,
+  "interpreter_mode": "reference",
+  "provider": null,
+  "model": null,
+  "dataset": {
+    "path": "data\\evaluation\\cases_40.json",
+    "version": "1.0.0",
+    "cases": 40
+  },
+  "catalog": {
+    "path": "catalog.json",
+    "sha256": "7009ba3c1e538061d488ffb94e1b9f715a2aad75c60c081b1816d7302031e115",
+    "foods": 150
+  },
+  "config": {
+    "solver": "appsi_highs",
+    "time_limit_sec": 30,
+    "mip_gap": 0.05,
+    "max_repetitions_per_food": 4,
+    "min_items_per_meal": 2,
+    "max_items_per_meal": 4,
+    "processed_penalty": 1.0
+  },
+  "metrics": {
+    "cases_total": 40,
+    "cases_passed": 40,
+    "pass_rate": 1.0,
+    "by_category": {
+      "complete": {
+        "cases": 10,
+        "passed": 10,
+        "pass_rate": 1.0
+      },
+      "ambiguous": {
+        "cases": 10,
+        "passed": 10,
+        "pass_rate": 1.0
+      },
+      "missing": {
+        "cases": 10,
+        "passed": 10,
+        "pass_rate": 1.0
+      },
+      "incompatible": {
+        "cases": 10,
+        "passed": 10,
+        "pass_rate": 1.0
+      }
+    },
+    "interpretation": {
+      "mode": "reference",
+      "cases_evaluated": 0,
+      "field_accuracy_mean": null,
+      "cases_with_detection_ok": 40,
+      "detection_rate": 1.0
+    },
+    "planning": {
+      "planned_cases": 10,
+      "optimal_rate": 1.0,
+      "verification_pass_rate": 1.0
+    },
+    "detection": {
+      "ambiguous_detected_rate": 1.0,
+      "missing_detected_rate": 1.0,
+      "infeasible_detected_rate": 1.0
+    },
+    "timing_ms": {
+      "interpretation_mean": null,
+      "optimization_mean": 6158.41,
+      "verification_mean": 1.63,
+      "total_mean": 3080.56
+    }
+  },
+  "cases": [
+    {
+      "id": "c01",
+      "category": "complete",
+      "expect": "optimal",
+      "raw_text": "Quiero un plan semanal de 2000 kcal con 100 g de proteina, 250 g de carbohidratos y 67 g de grasa.",
+      "notes": "",
+      "interpretation": null,
+      "validation": {
+        "ready_for_optimization": true,
+        "missing_fields": [],
+        "energy": {
+          "declared_kcal": 2000.0,
+          "estimated_kcal": 2003.0,
+          "deviation_pct": 0.15,
+          "within_tolerance": true
+        },
+        "radm": [
+          {
+            "nutrient": "protein",
+            "value_pct_energy": 20.0,
+            "min_pct": 10.0,
+            "max_pct": 35.0,
+            "within_range": true
+          },
+          {
+            "nutrient": "fat",
+            "value_pct_energy": 30.15,
+            "min_pct": 20.0,
+            "max_pct": 35.0,
+            "within_range": true
+          },
+          {
+            "nutrient": "carbs",
+            "value_pct_energy": 50.0,
+            "min_pct": 45.0,
+            "max_pct": 65.0,
+            "within_range": true
+          }
+        ],
+        "grounding": {
+          "resolved": [],
+          "unresolved": []
+        },
+        "errors": [],
+        "warnings": []
+      },
+      "plan": {
+        "plan_id": "plan_11cc8a7354d2",
+        "solver_status": "optimal",
+        "solver_message": null,
+        "solve_time_sec": 2.642,
+        "has_solution": true,
+        "outcome": "verified_pass",
+        "verification_status": "PASS",
+        "passed_rules": 13,
+        "failed_rules": 0,
+        "checks": [
+          {
+            "rule": "plan_structure",
+            "status": "PASS",
+            "message": "estructura semanal completa (7 dias x 4 comidas) y estado coherente",
+            "violations": []
+          },
+          {
+            "rule": "profile_provenance",
+            "status": "SKIPPED",
+            "message": "plan generado directamente desde un perfil; no hay solicitud confirmada que contrastar",
+            "violations": []
+          },
+          {
+            "rule": "catalog_existence",
+            "status": "PASS",
+            "message": "todos los alimentos del plan existen en el catalogo",
+            "violations": []
+          },
+          {
+            "rule": "arithmetic_consistency",
+            "status": "PASS",
+            "message": "totales declarados coinciden con el recalculo independiente",
+            "violations": []
+          },
+          {
+            "rule": "daily_energy",
+            "status": "PASS",
+            "message": "energia diaria dentro de 2000 kcal (+/-5%, margen 2.0 kcal)",
+            "violations": []
+          },
+          {
+            "rule": "daily_protein",
+            "status": "PASS",
+            "message": "protein_g dentro de tolerancia/RADM en los 7 dias",
+            "violations": []
+          },
+          {
+            "rule": "daily_fat",
+            "status": "PASS",
+            "message": "fat_g dentro de tolerancia/RADM en los 7 dias",
+            "violations": []
+          },
+          {
+            "rule": "daily_carbs",
+            "status": "PASS",
+            "message": "carbs_g dentro de tolerancia/RADM en los 7 dias",
+            "violations": []
+          },
+          {
+            "rule": "exclusions",
+            "status": "PASS",
+            "message": "cero presencia de alimentos, categorias o etiquetas excluidas",
+            "violations": []
+          },
+          {
+            "rule": "portion_bounds",
+            "status": "PASS",
+            "message": "todas las porciones respetan los limites min_g/max_g del catalogo",
+            "violations": []
+          },
+          {
+            "rule": "meal_slots",
+            "status": "PASS",
+            "message": "todos los alimentos y conteos por comida son compatibles",
+            "violations": []
+          },
+          {
+            "rule": "weekly_variety",
+            "status": "PASS",
+            "message": "variedad respetada (<=1/dia y <=4/semana)",
+            "violations": []
+          },
+          {
+            "rule": "frequency_limits",
+            "status": "PASS",
+            "message": "todos los limites de frecuencia semanal se cumplen",
+            "violations": []
+          },
+          {
+            "rule": "preferences",
+            "status": "PASS",
+            "message": "sin preferencias declaradas en el perfil",
+            "violations": []
+          }
+        ],
+        "daily_average": {
+          "energy_kcal": 1900.16,
+          "protein_g": 90.62,
+          "carbs_g": 225.02,
+          "fat_g": 69.52
+        }
+      },
+      "times_ms": {
+        "optimization": 2805.84,
+        "verification": 3.18,
+        "total": 2817.63
+      },
+      "interpretation_ok": true,
+      "interpretation_mode": "reference",
+      "plan_expectation_ok": true,
+      "passed": true
+    },
+    {
+      "id": "c02",
+      "category": "complete",
+      "expect": "optimal",
+      "raw_text": "Necesito 1800 kcal al dia con 90 g de proteina, 225 g de carbohidratos y 60 g de grasa.",
+      "notes": "",
+      "interpretation": null,
+      "validation": {
+        "ready_for_optimization": true,
+        "missing_fields": [],
+        "energy": {
+          "declared_kcal": 1800.0,
+          "estimated_kcal": 1800.0,
+          "deviation_pct": 0.0,
+          "within_tolerance": true
+        },
+        "radm": [
+          {
+            "nutrient": "protein",
+            "value_pct_energy": 20.0,
+            "min_pct": 10.0,
+            "max_pct": 35.0,
+            "within_range": true
+          },
+          {
+            "nutrient": "fat",
+            "value_pct_energy": 30.0,
+            "min_pct": 20.0,
+            "max_pct": 35.0,
+            "within_range": true
+          },
+          {
+            "nutrient": "carbs",
+            "value_pct_energy": 50.0,
+            "min_pct": 45.0,
+            "max_pct": 65.0,
+            "within_range": true
+          }
+        ],
+        "grounding": {
+          "resolved": [],
+          "unresolved": []
+        },
+        "errors": [],
+        "warnings": []
+      },
+      "plan": {
+        "plan_id": "plan_b893fc46528b",
+        "solver_status": "optimal",
+        "solver_message": null,
+        "solve_time_sec": 17.392,
+        "has_solution": true,
+        "outcome": "verified_pass",
+        "verification_status": "PASS",
+        "passed_rules": 13,
+        "failed_rules": 0,
+        "checks": [
+          {
+            "rule": "plan_structure",
+            "status": "PASS",
+            "message": "estructura semanal completa (7 dias x 4 comidas) y estado coherente",
+            "violations": []
+          },
+          {
+            "rule": "profile_provenance",
+            "status": "SKIPPED",
+            "message": "plan generado directamente desde un perfil; no hay solicitud confirmada que contrastar",
+            "violations": []
+          },
+          {
+            "rule": "catalog_existence",
+            "status": "PASS",
+            "message": "todos los alimentos del plan existen en el catalogo",
+            "violations": []
+          },
+          {
+            "rule": "arithmetic_consistency",
+            "status": "PASS",
+            "message": "totales declarados coinciden con el recalculo independiente",
+            "violations": []
+          },
+          {
+            "rule": "daily_energy",
+            "status": "PASS",
+            "message": "energia diaria dentro de 1800 kcal (+/-5%, margen 2.0 kcal)",
+            "violations": []
+          },
+          {
+            "rule": "daily_protein",
+            "status": "PASS",
+            "message": "protein_g dentro de tolerancia/RADM en los 7 dias",
+            "violations": []
+          },
+          {
+            "rule": "daily_fat",
+            "status": "PASS",
+            "message": "fat_g dentro de tolerancia/RADM en los 7 dias",
+            "violations": []
+          },
+          {
+            "rule": "daily_carbs",
+            "status": "PASS",
+            "message": "carbs_g dentro de tolerancia/RADM en los 7 dias",
+            "violations": []
+          },
+          {
+            "rule": "exclusions",
+            "status": "PASS",
+            "message": "cero presencia de alimentos, categorias o etiquetas excluidas",
+            "violations": []
+          },
+          {
+            "rule": "portion_bounds",
+            "status": "PASS",
+            "message": "todas las porciones respetan los limites min_g/max_g del catalogo",
+            "violations": []
+          },
+          {
+            "rule": "meal_slots",
+            "status": "PASS",
+            "message": "todos los alimentos y conteos por comida son compatibles",
+            "violations": []
+          },
+          {
+            "rule": "weekly_variety",
+            "status": "PASS",
+            "message": "variedad respetada (<=1/dia y <=4/semana)",
+            "violations": []
+          },
+          {
+            "rule": "frequency_limits",
+            "status": "PASS",
+            "message": "todos los limites de frecuencia semanal se cumplen",
+            "violations": []
+          },
+          {
+            "rule": "preferences",
+            "status": "PASS",
+            "message": "sin preferencias declaradas en el perfil",
+            "violations": []
+          }
+        ],
+        "daily_average": {
+          "energy_kcal": 1709.95,
+          "protein_g": 81.09,
+          "carbs_g": 202.49,
+          "fat_g": 62.66
+        }
+      },
+      "times_ms": {
+        "optimization": 17544.17,
+        "verification": 2.15,
+        "total": 17546.52
+      },
+      "interpretation_ok": true,
+      "interpretation_mode": "reference",
+      "plan_expectation_ok": true,
+      "passed": true
+    },
+    {
+      "id": "c03",
+      "category": "complete",
+      "expect": "optimal",
+      "raw_text": "Plan de 2200 kcal diarias, 120 g de proteina, 275 g de carbohidratos y 73 g de grasa.",
+      "notes": "",
+      "interpretation": null,
+      "validation": {
+        "ready_for_optimization": true,
+        "missing_fields": [],
+        "energy": {
+          "declared_kcal": 2200.0,
+          "estimated_kcal": 2237.0,
+          "deviation_pct": 1.68,
+          "within_tolerance": true
+        },
+        "radm": [
+          {
+            "nutrient": "protein",
+            "value_pct_energy": 21.82,
+            "min_pct": 10.0,
+            "max_pct": 35.0,
+            "within_range": true
+          },
+          {
+            "nutrient": "fat",
+            "value_pct_energy": 29.86,
+            "min_pct": 20.0,
+            "max_pct": 35.0,
+            "within_range": true
+          },
+          {
+            "nutrient": "carbs",
+            "value_pct_energy": 50.0,
+            "min_pct": 45.0,
+            "max_pct": 65.0,
+            "within_range": true
+          }
+        ],
+        "grounding": {
+          "resolved": [],
+          "unresolved": []
+        },
+        "errors": [],
+        "warnings": []
+      },
+      "plan": {
+        "plan_id": "plan_5224dbb1d905",
+        "solver_status": "optimal",
+        "solver_message": null,
+        "solve_time_sec": 16.156,
+        "has_solution": true,
+        "outcome": "verified_pass",
+        "verification_status": "PASS",
+        "passed_rules": 13,
+        "failed_rules": 0,
+        "checks": [
+          {
+            "rule": "plan_structure",
+            "status": "PASS",
+            "message": "estructura semanal completa (7 dias x 4 comidas) y estado coherente",
+            "violations": []
+          },
+          {
+            "rule": "profile_provenance",
+            "status": "SKIPPED",
+            "message": "plan generado directamente desde un perfil; no hay solicitud confirmada que contrastar",
+            "violations": []
+          },
+          {
+            "rule": "catalog_existence",
+            "status": "PASS",
+            "message": "todos los alimentos del plan existen en el catalogo",
+            "violations": []
+          },
+          {
+            "rule": "arithmetic_consistency",
+            "status": "PASS",
+            "message": "totales declarados coinciden con el recalculo independiente",
+            "violations": []
+          },
+          {
+            "rule": "daily_energy",
+            "status": "PASS",
+            "message": "energia diaria dentro de 2200 kcal (+/-5%, margen 2.0 kcal)",
+            "violations": []
+          },
+          {
+            "rule": "daily_protein",
+            "status": "PASS",
+            "message": "protein_g dentro de tolerancia/RADM en los 7 dias",
+            "violations": []
+          },
+          {
+            "rule": "daily_fat",
+            "status": "PASS",
+            "message": "fat_g dentro de tolerancia/RADM en los 7 dias",
+            "violations": []
+          },
+          {
+            "rule": "daily_carbs",
+            "status": "PASS",
+            "message": "carbs_g dentro de tolerancia/RADM en los 7 dias",
+            "violations": []
+          },
+          {
+            "rule": "exclusions",
+            "status": "PASS",
+            "message": "cero presencia de alimentos, categorias o etiquetas excluidas",
+            "violations": []
+          },
+          {
+            "rule": "portion_bounds",
+            "status": "PASS",
+            "message": "todas las porciones respetan los limites min_g/max_g del catalogo",
+            "violations": []
+          },
+          {
+            "rule": "meal_slots",
+            "status": "PASS",
+            "message": "todos los alimentos y conteos por comida son compatibles",
+            "violations": []
+          },
+          {
+            "rule": "weekly_variety",
+            "status": "PASS",
+            "message": "variedad respetada (<=1/dia y <=4/semana)",
+            "violations": []
+          },
+          {
+            "rule": "frequency_limits",
+            "status": "PASS",
+            "message": "todos los limites de frecuencia semanal se cumplen",
+            "violations": []
+          },
+          {
+            "rule": "preferences",
+            "status": "PASS",
+            "message": "sin preferencias declaradas en el perfil",
+            "violations": []
+          }
+        ],
+        "daily_average": {
+          "energy_kcal": 2097.12,
+          "protein_g": 108.0,
+          "carbs_g": 248.19,
+          "fat_g": 73.96
+        }
+      },
+      "times_ms": {
+        "optimization": 16279.2,
+        "verification": 2.5,
+        "total": 16281.9
+      },
+      "interpretation_ok": true,
+      "interpretation_mode": "reference",
+      "plan_expectation_ok": true,
+      "passed": true
+    },
+    {
+      "id": "c04",
+      "category": "complete",
+      "expect": "optimal",
+      "raw_text": "Quiero un plan vegetariano de 2000 kcal, sin carne ni pescado, con 100 g de proteina.",
+      "notes": "",
+      "interpretation": null,
+      "validation": {
+        "ready_for_optimization": true,
+        "missing_fields": [],
+        "energy": {
+          "declared_kcal": 2000.0,
+          "estimated_kcal": 2003.0,
+          "deviation_pct": 0.15,
+          "within_tolerance": true
+        },
+        "radm": [
+          {
+            "nutrient": "protein",
+            "value_pct_energy": 20.0,
+            "min_pct": 10.0,
+            "max_pct": 35.0,
+            "within_range": true
+          },
+          {
+            "nutrient": "fat",
+            "value_pct_energy": 30.15,
+            "min_pct": 20.0,
+            "max_pct": 35.0,
+            "within_range": true
+          },
+          {
+            "nutrient": "carbs",
+            "value_pct_energy": 50.0,
+            "min_pct": 45.0,
+            "max_pct": 65.0,
+            "within_range": true
+          }
+        ],
+        "grounding": {
+          "resolved": [],
+          "unresolved": []
+        },
+        "errors": [],
+        "warnings": []
+      },
+      "plan": {
+        "plan_id": "plan_433b117a00ba",
+        "solver_status": "optimal",
+        "solver_message": null,
+        "solve_time_sec": 2.135,
+        "has_solution": true,
+        "outcome": "verified_pass",
+        "verification_status": "PASS",
+        "passed_rules": 13,
+        "failed_rules": 0,
+        "checks": [
+          {
+            "rule": "plan_structure",
+            "status": "PASS",
+            "message": "estructura semanal completa (7 dias x 4 comidas) y estado coherente",
+            "violations": []
+          },
+          {
+            "rule": "profile_provenance",
+            "status": "SKIPPED",
+            "message": "plan generado directamente desde un perfil; no hay solicitud confirmada que contrastar",
+            "violations": []
+          },
+          {
+            "rule": "catalog_existence",
+            "status": "PASS",
+            "message": "todos los alimentos del plan existen en el catalogo",
+            "violations": []
+          },
+          {
+            "rule": "arithmetic_consistency",
+            "status": "PASS",
+            "message": "totales declarados coinciden con el recalculo independiente",
+            "violations": []
+          },
+          {
+            "rule": "daily_energy",
+            "status": "PASS",
+            "message": "energia diaria dentro de 2000 kcal (+/-5%, margen 2.0 kcal)",
+            "violations": []
+          },
+          {
+            "rule": "daily_protein",
+            "status": "PASS",
+            "message": "protein_g dentro de tolerancia/RADM en los 7 dias",
+            "violations": []
+          },
+          {
+            "rule": "daily_fat",
+            "status": "PASS",
+            "message": "fat_g dentro de tolerancia/RADM en los 7 dias",
+            "violations": []
+          },
+          {
+            "rule": "daily_carbs",
+            "status": "PASS",
+            "message": "carbs_g dentro de tolerancia/RADM en los 7 dias",
+            "violations": []
+          },
+          {
+            "rule": "exclusions",
+            "status": "PASS",
+            "message": "cero presencia de alimentos, categorias o etiquetas excluidas",
+            "violations": []
+          },
+          {
+            "rule": "portion_bounds",
+            "status": "PASS",
+            "message": "todas las porciones respetan los limites min_g/max_g del catalogo",
+            "violations": []
+          },
+          {
+            "rule": "meal_slots",
+            "status": "PASS",
+            "message": "todos los alimentos y conteos por comida son compatibles",
+            "violations": []
+          },
+          {
+            "rule": "weekly_variety",
+            "status": "PASS",
+            "message": "variedad respetada (<=1/dia y <=4/semana)",
+            "violations": []
+          },
+          {
+            "rule": "frequency_limits",
+            "status": "PASS",
+            "message": "todos los limites de frecuencia semanal se cumplen",
+            "violations": []
+          },
+          {
+            "rule": "preferences",
+            "status": "PASS",
+            "message": "sin preferencias declaradas en el perfil",
+            "violations": []
+          }
+        ],
+        "daily_average": {
+          "energy_kcal": 1900.11,
+          "protein_g": 90.04,
+          "carbs_g": 225.01,
+          "fat_g": 70.08
+        }
+      },
+      "times_ms": {
+        "optimization": 2301.89,
+        "verification": 3.36,
+        "total": 2305.45
+      },
+      "interpretation_ok": true,
+      "interpretation_mode": "reference",
+      "plan_expectation_ok": true,
+      "passed": true
+    },
+    {
+      "id": "c05",
+      "category": "complete",
+      "expect": "optimal",
+      "raw_text": "Plan de 1900 kcal sin lacteos, con 95 g de proteina, 230 g de carbohidratos y 63 g de grasa.",
+      "notes": "",
+      "interpretation": null,
+      "validation": {
+        "ready_for_optimization": true,
+        "missing_fields": [],
+        "energy": {
+          "declared_kcal": 1900.0,
+          "estimated_kcal": 1867.0,
+          "deviation_pct": 1.74,
+          "within_tolerance": true
+        },
+        "radm": [
+          {
+            "nutrient": "protein",
+            "value_pct_energy": 20.0,
+            "min_pct": 10.0,
+            "max_pct": 35.0,
+            "within_range": true
+          },
+          {
+            "nutrient": "fat",
+            "value_pct_energy": 29.84,
+            "min_pct": 20.0,
+            "max_pct": 35.0,
+            "within_range": true
+          },
+          {
+            "nutrient": "carbs",
+            "value_pct_energy": 48.42,
+            "min_pct": 45.0,
+            "max_pct": 65.0,
+            "within_range": true
+          }
+        ],
+        "grounding": {
+          "resolved": [],
+          "unresolved": []
+        },
+        "errors": [],
+        "warnings": []
+      },
+      "plan": {
+        "plan_id": "plan_98c99cdd72d0",
+        "solver_status": "optimal",
+        "solver_message": null,
+        "solve_time_sec": 17.436,
+        "has_solution": true,
+        "outcome": "verified_pass",
+        "verification_status": "PASS",
+        "passed_rules": 13,
+        "failed_rules": 0,
+        "checks": [
+          {
+            "rule": "plan_structure",
+            "status": "PASS",
+            "message": "estructura semanal completa (7 dias x 4 comidas) y estado coherente",
+            "violations": []
+          },
+          {
+            "rule": "profile_provenance",
+            "status": "SKIPPED",
+            "message": "plan generado directamente desde un perfil; no hay solicitud confirmada que contrastar",
+            "violations": []
+          },
+          {
+            "rule": "catalog_existence",
+            "status": "PASS",
+            "message": "todos los alimentos del plan existen en el catalogo",
+            "violations": []
+          },
+          {
+            "rule": "arithmetic_consistency",
+            "status": "PASS",
+            "message": "totales declarados coinciden con el recalculo independiente",
+            "violations": []
+          },
+          {
+            "rule": "daily_energy",
+            "status": "PASS",
+            "message": "energia diaria dentro de 1900 kcal (+/-5%, margen 2.0 kcal)",
+            "violations": []
+          },
+          {
+            "rule": "daily_protein",
+            "status": "PASS",
+            "message": "protein_g dentro de tolerancia/RADM en los 7 dias",
+            "violations": []
+          },
+          {
+            "rule": "daily_fat",
+            "status": "PASS",
+            "message": "fat_g dentro de tolerancia/RADM en los 7 dias",
+            "violations": []
+          },
+          {
+            "rule": "daily_carbs",
+            "status": "PASS",
+            "message": "carbs_g dentro de tolerancia/RADM en los 7 dias",
+            "violations": []
+          },
+          {
+            "rule": "exclusions",
+            "status": "PASS",
+            "message": "cero presencia de alimentos, categorias o etiquetas excluidas",
+            "violations": []
+          },
+          {
+            "rule": "portion_bounds",
+            "status": "PASS",
+            "message": "todas las porciones respetan los limites min_g/max_g del catalogo",
+            "violations": []
+          },
+          {
+            "rule": "meal_slots",
+            "status": "PASS",
+            "message": "todos los alimentos y conteos por comida son compatibles",
+            "violations": []
+          },
+          {
+            "rule": "weekly_variety",
+            "status": "PASS",
+            "message": "variedad respetada (<=1/dia y <=4/semana)",
+            "violations": []
+          },
+          {
+            "rule": "frequency_limits",
+            "status": "PASS",
+            "message": "todos los limites de frecuencia semanal se cumplen",
+            "violations": []
+          },
+          {
+            "rule": "preferences",
+            "status": "PASS",
+            "message": "sin preferencias declaradas en el perfil",
+            "violations": []
+          }
+        ],
+        "daily_average": {
+          "energy_kcal": 1805.02,
+          "protein_g": 85.53,
+          "carbs_g": 213.1,
+          "fat_g": 67.48
+        }
+      },
+      "times_ms": {
+        "optimization": 17559.12,
+        "verification": 2.29,
+        "total": 17561.66
+      },
+      "interpretation_ok": true,
+      "interpretation_mode": "reference",
+      "plan_expectation_ok": true,
+      "passed": true
+    },
+    {
+      "id": "c06",
+      "category": "complete",
+      "expect": "optimal",
+      "raw_text": "Necesito 2500 kcal al dia y no como frutos secos; 125 g de proteina, 312 g de carbohidratos y 83 g de grasa.",
+      "notes": "",
+      "interpretation": null,
+      "validation": {
+        "ready_for_optimization": true,
+        "missing_fields": [],
+        "energy": {
+          "declared_kcal": 2500.0,
+          "estimated_kcal": 2495.0,
+          "deviation_pct": 0.2,
+          "within_tolerance": true
+        },
+        "radm": [
+          {
+            "nutrient": "protein",
+            "value_pct_energy": 20.0,
+            "min_pct": 10.0,
+            "max_pct": 35.0,
+            "within_range": true
+          },
+          {
+            "nutrient": "fat",
+            "value_pct_energy": 29.88,
+            "min_pct": 20.0,
+            "max_pct": 35.0,
+            "within_range": true
+          },
+          {
+            "nutrient": "carbs",
+            "value_pct_energy": 49.92,
+            "min_pct": 45.0,
+            "max_pct": 65.0,
+            "within_range": true
+          }
+        ],
+        "grounding": {
+          "resolved": [],
+          "unresolved": []
+        },
+        "errors": [],
+        "warnings": []
+      },
+      "plan": {
+        "plan_id": "plan_73f0fe75052c",
+        "solver_status": "optimal",
+        "solver_message": null,
+        "solve_time_sec": 17.676,
+        "has_solution": true,
+        "outcome": "verified_pass",
+        "verification_status": "PASS",
+        "passed_rules": 13,
+        "failed_rules": 0,
+        "checks": [
+          {
+            "rule": "plan_structure",
+            "status": "PASS",
+            "message": "estructura semanal completa (7 dias x 4 comidas) y estado coherente",
+            "violations": []
+          },
+          {
+            "rule": "profile_provenance",
+            "status": "SKIPPED",
+            "message": "plan generado directamente desde un perfil; no hay solicitud confirmada que contrastar",
+            "violations": []
+          },
+          {
+            "rule": "catalog_existence",
+            "status": "PASS",
+            "message": "todos los alimentos del plan existen en el catalogo",
+            "violations": []
+          },
+          {
+            "rule": "arithmetic_consistency",
+            "status": "PASS",
+            "message": "totales declarados coinciden con el recalculo independiente",
+            "violations": []
+          },
+          {
+            "rule": "daily_energy",
+            "status": "PASS",
+            "message": "energia diaria dentro de 2500 kcal (+/-5%, margen 2.0 kcal)",
+            "violations": []
+          },
+          {
+            "rule": "daily_protein",
+            "status": "PASS",
+            "message": "protein_g dentro de tolerancia/RADM en los 7 dias",
+            "violations": []
+          },
+          {
+            "rule": "daily_fat",
+            "status": "PASS",
+            "message": "fat_g dentro de tolerancia/RADM en los 7 dias",
+            "violations": []
+          },
+          {
+            "rule": "daily_carbs",
+            "status": "PASS",
+            "message": "carbs_g dentro de tolerancia/RADM en los 7 dias",
+            "violations": []
+          },
+          {
+            "rule": "exclusions",
+            "status": "PASS",
+            "message": "cero presencia de alimentos, categorias o etiquetas excluidas",
+            "violations": []
+          },
+          {
+            "rule": "portion_bounds",
+            "status": "PASS",
+            "message": "todas las porciones respetan los limites min_g/max_g del catalogo",
+            "violations": []
+          },
+          {
+            "rule": "meal_slots",
+            "status": "PASS",
+            "message": "todos los alimentos y conteos por comida son compatibles",
+            "violations": []
+          },
+          {
+            "rule": "weekly_variety",
+            "status": "PASS",
+            "message": "variedad respetada (<=1/dia y <=4/semana)",
+            "violations": []
+          },
+          {
+            "rule": "frequency_limits",
+            "status": "PASS",
+            "message": "todos los limites de frecuencia semanal se cumplen",
+            "violations": []
+          },
+          {
+            "rule": "preferences",
+            "status": "PASS",
+            "message": "sin preferencias declaradas en el perfil",
+            "violations": []
+          }
+        ],
+        "daily_average": {
+          "energy_kcal": 2374.99,
+          "protein_g": 112.86,
+          "carbs_g": 281.69,
+          "fat_g": 90.71
+        }
+      },
+      "times_ms": {
+        "optimization": 17965.15,
+        "verification": 3.8,
+        "total": 17969.17
+      },
+      "interpretation_ok": true,
+      "interpretation_mode": "reference",
+      "plan_expectation_ok": true,
+      "passed": true
+    },
+    {
+      "id": "c07",
+      "category": "complete",
+      "expect": "optimal",
+      "raw_text": "Plan de 1600 kcal con 80 g de proteina; prefiero pollo y avena en las comidas.",
+      "notes": "",
+      "interpretation": null,
+      "validation": {
+        "ready_for_optimization": true,
+        "missing_fields": [],
+        "energy": {
+          "declared_kcal": 1600.0,
+          "estimated_kcal": 1597.0,
+          "deviation_pct": 0.19,
+          "within_tolerance": true
+        },
+        "radm": [
+          {
+            "nutrient": "protein",
+            "value_pct_energy": 20.0,
+            "min_pct": 10.0,
+            "max_pct": 35.0,
+            "within_range": true
+          },
+          {
+            "nutrient": "fat",
+            "value_pct_energy": 29.81,
+            "min_pct": 20.0,
+            "max_pct": 35.0,
+            "within_range": true
+          },
+          {
+            "nutrient": "carbs",
+            "value_pct_energy": 50.0,
+            "min_pct": 45.0,
+            "max_pct": 65.0,
+            "within_range": true
+          }
+        ],
+        "grounding": {
+          "resolved": [
+            {
+              "term": "pollo",
+              "food_ids": [
+                "pechuga-de-pollo-cocida",
+                "pechuga-de-pollo-sin-piel",
+                "muslo-de-pollo-sin-piel",
+                "pierna-de-pollo-sin-piel",
+                "higado-de-pollo",
+                "arepa-con-pollo"
+              ],
+              "ambiguous": true
+            },
+            {
+              "term": "avena",
+              "food_ids": [
+                "avena-en-hojuelas",
+                "harina-de-avena"
+              ],
+              "ambiguous": true
+            }
+          ],
+          "unresolved": []
+        },
+        "errors": [],
+        "warnings": [
+          "'pollo' es ambiguo en el catalogo (6 coincidencias); requiere revision humana",
+          "'avena' es ambiguo en el catalogo (2 coincidencias); requiere revision humana"
+        ]
+      },
+      "plan": {
+        "plan_id": "plan_4febcf92db5e",
+        "solver_status": "optimal",
+        "solver_message": null,
+        "solve_time_sec": 6.465,
+        "has_solution": true,
+        "outcome": "verified_pass",
+        "verification_status": "PASS",
+        "passed_rules": 13,
+        "failed_rules": 0,
+        "checks": [
+          {
+            "rule": "plan_structure",
+            "status": "PASS",
+            "message": "estructura semanal completa (7 dias x 4 comidas) y estado coherente",
+            "violations": []
+          },
+          {
+            "rule": "profile_provenance",
+            "status": "SKIPPED",
+            "message": "plan generado directamente desde un perfil; no hay solicitud confirmada que contrastar",
+            "violations": []
+          },
+          {
+            "rule": "catalog_existence",
+            "status": "PASS",
+            "message": "todos los alimentos del plan existen en el catalogo",
+            "violations": []
+          },
+          {
+            "rule": "arithmetic_consistency",
+            "status": "PASS",
+            "message": "totales declarados coinciden con el recalculo independiente",
+            "violations": []
+          },
+          {
+            "rule": "daily_energy",
+            "status": "PASS",
+            "message": "energia diaria dentro de 1600 kcal (+/-5%, margen 2.0 kcal)",
+            "violations": []
+          },
+          {
+            "rule": "daily_protein",
+            "status": "PASS",
+            "message": "protein_g dentro de tolerancia/RADM en los 7 dias",
+            "violations": []
+          },
+          {
+            "rule": "daily_fat",
+            "status": "PASS",
+            "message": "fat_g dentro de tolerancia/RADM en los 7 dias",
+            "violations": []
+          },
+          {
+            "rule": "daily_carbs",
+            "status": "PASS",
+            "message": "carbs_g dentro de tolerancia/RADM en los 7 dias",
+            "violations": []
+          },
+          {
+            "rule": "exclusions",
+            "status": "PASS",
+            "message": "cero presencia de alimentos, categorias o etiquetas excluidas",
+            "violations": []
+          },
+          {
+            "rule": "portion_bounds",
+            "status": "PASS",
+            "message": "todas las porciones respetan los limites min_g/max_g del catalogo",
+            "violations": []
+          },
+          {
+            "rule": "meal_slots",
+            "status": "PASS",
+            "message": "todos los alimentos y conteos por comida son compatibles",
+            "violations": []
+          },
+          {
+            "rule": "weekly_variety",
+            "status": "PASS",
+            "message": "variedad respetada (<=1/dia y <=4/semana)",
+            "violations": []
+          },
+          {
+            "rule": "frequency_limits",
+            "status": "PASS",
+            "message": "todos los limites de frecuencia semanal se cumplen",
+            "violations": []
+          },
+          {
+            "rule": "preferences",
+            "status": "PASS",
+            "message": "preferencias blandas atendidas: 1/2",
+            "violations": []
+          }
+        ],
+        "daily_average": {
+          "energy_kcal": 1519.97,
+          "protein_g": 72.36,
+          "carbs_g": 180.0,
+          "fat_g": 56.28
+        }
+      },
+      "times_ms": {
+        "optimization": 6668.14,
+        "verification": 5.47,
+        "total": 6679.6
+      },
+      "interpretation_ok": true,
+      "interpretation_mode": "reference",
+      "plan_expectation_ok": true,
+      "passed": true
+    },
+    {
+      "id": "c08",
+      "category": "complete",
+      "expect": "optimal",
+      "raw_text": "Quiero 2100 kcal al dia, 105 g de proteina, 262 g de carbohidratos y 70 g de grasa, evitando alimentos altos en grasa.",
+      "notes": "",
+      "interpretation": null,
+      "validation": {
+        "ready_for_optimization": true,
+        "missing_fields": [],
+        "energy": {
+          "declared_kcal": 2100.0,
+          "estimated_kcal": 2098.0,
+          "deviation_pct": 0.1,
+          "within_tolerance": true
+        },
+        "radm": [
+          {
+            "nutrient": "protein",
+            "value_pct_energy": 20.0,
+            "min_pct": 10.0,
+            "max_pct": 35.0,
+            "within_range": true
+          },
+          {
+            "nutrient": "fat",
+            "value_pct_energy": 30.0,
+            "min_pct": 20.0,
+            "max_pct": 35.0,
+            "within_range": true
+          },
+          {
+            "nutrient": "carbs",
+            "value_pct_energy": 49.9,
+            "min_pct": 45.0,
+            "max_pct": 65.0,
+            "within_range": true
+          }
+        ],
+        "grounding": {
+          "resolved": [],
+          "unresolved": []
+        },
+        "errors": [],
+        "warnings": []
+      },
+      "plan": {
+        "plan_id": "plan_0aebe3bc9131",
+        "solver_status": "optimal",
+        "solver_message": null,
+        "solve_time_sec": 9.87,
+        "has_solution": true,
+        "outcome": "verified_pass",
+        "verification_status": "PASS",
+        "passed_rules": 13,
+        "failed_rules": 0,
+        "checks": [
+          {
+            "rule": "plan_structure",
+            "status": "PASS",
+            "message": "estructura semanal completa (7 dias x 4 comidas) y estado coherente",
+            "violations": []
+          },
+          {
+            "rule": "profile_provenance",
+            "status": "SKIPPED",
+            "message": "plan generado directamente desde un perfil; no hay solicitud confirmada que contrastar",
+            "violations": []
+          },
+          {
+            "rule": "catalog_existence",
+            "status": "PASS",
+            "message": "todos los alimentos del plan existen en el catalogo",
+            "violations": []
+          },
+          {
+            "rule": "arithmetic_consistency",
+            "status": "PASS",
+            "message": "totales declarados coinciden con el recalculo independiente",
+            "violations": []
+          },
+          {
+            "rule": "daily_energy",
+            "status": "PASS",
+            "message": "energia diaria dentro de 2100 kcal (+/-5%, margen 2.0 kcal)",
+            "violations": []
+          },
+          {
+            "rule": "daily_protein",
+            "status": "PASS",
+            "message": "protein_g dentro de tolerancia/RADM en los 7 dias",
+            "violations": []
+          },
+          {
+            "rule": "daily_fat",
+            "status": "PASS",
+            "message": "fat_g dentro de tolerancia/RADM en los 7 dias",
+            "violations": []
+          },
+          {
+            "rule": "daily_carbs",
+            "status": "PASS",
+            "message": "carbs_g dentro de tolerancia/RADM en los 7 dias",
+            "violations": []
+          },
+          {
+            "rule": "exclusions",
+            "status": "PASS",
+            "message": "cero presencia de alimentos, categorias o etiquetas excluidas",
+            "violations": []
+          },
+          {
+            "rule": "portion_bounds",
+            "status": "PASS",
+            "message": "todas las porciones respetan los limites min_g/max_g del catalogo",
+            "violations": []
+          },
+          {
+            "rule": "meal_slots",
+            "status": "PASS",
+            "message": "todos los alimentos y conteos por comida son compatibles",
+            "violations": []
+          },
+          {
+            "rule": "weekly_variety",
+            "status": "PASS",
+            "message": "variedad respetada (<=1/dia y <=4/semana)",
+            "violations": []
+          },
+          {
+            "rule": "frequency_limits",
+            "status": "PASS",
+            "message": "todos los limites de frecuencia semanal se cumplen",
+            "violations": []
+          },
+          {
+            "rule": "preferences",
+            "status": "PASS",
+            "message": "sin preferencias declaradas en el perfil",
+            "violations": []
+          }
+        ],
+        "daily_average": {
+          "energy_kcal": 1994.96,
+          "protein_g": 108.17,
+          "carbs_g": 252.42,
+          "fat_g": 63.0
+        }
+      },
+      "times_ms": {
+        "optimization": 10008.16,
+        "verification": 2.06,
+        "total": 10010.46
+      },
+      "interpretation_ok": true,
+      "interpretation_mode": "reference",
+      "plan_expectation_ok": true,
+      "passed": true
+    },
+    {
+      "id": "c09",
+      "category": "complete",
+      "expect": "optimal",
+      "raw_text": "Plan de 1800 kcal con 90 g de proteina, 225 g de carbohidratos y 60 g de grasa; pollo como maximo 3 veces por semana.",
+      "notes": "",
+      "interpretation": null,
+      "validation": {
+        "ready_for_optimization": true,
+        "missing_fields": [],
+        "energy": {
+          "declared_kcal": 1800.0,
+          "estimated_kcal": 1800.0,
+          "deviation_pct": 0.0,
+          "within_tolerance": true
+        },
+        "radm": [
+          {
+            "nutrient": "protein",
+            "value_pct_energy": 20.0,
+            "min_pct": 10.0,
+            "max_pct": 35.0,
+            "within_range": true
+          },
+          {
+            "nutrient": "fat",
+            "value_pct_energy": 30.0,
+            "min_pct": 20.0,
+            "max_pct": 35.0,
+            "within_range": true
+          },
+          {
+            "nutrient": "carbs",
+            "value_pct_energy": 50.0,
+            "min_pct": 45.0,
+            "max_pct": 65.0,
+            "within_range": true
+          }
+        ],
+        "grounding": {
+          "resolved": [],
+          "unresolved": []
+        },
+        "errors": [],
+        "warnings": []
+      },
+      "plan": {
+        "plan_id": "plan_edb83ae9e5cf",
+        "solver_status": "optimal",
+        "solver_message": null,
+        "solve_time_sec": 3.813,
+        "has_solution": true,
+        "outcome": "verified_pass",
+        "verification_status": "PASS",
+        "passed_rules": 13,
+        "failed_rules": 0,
+        "checks": [
+          {
+            "rule": "plan_structure",
+            "status": "PASS",
+            "message": "estructura semanal completa (7 dias x 4 comidas) y estado coherente",
+            "violations": []
+          },
+          {
+            "rule": "profile_provenance",
+            "status": "SKIPPED",
+            "message": "plan generado directamente desde un perfil; no hay solicitud confirmada que contrastar",
+            "violations": []
+          },
+          {
+            "rule": "catalog_existence",
+            "status": "PASS",
+            "message": "todos los alimentos del plan existen en el catalogo",
+            "violations": []
+          },
+          {
+            "rule": "arithmetic_consistency",
+            "status": "PASS",
+            "message": "totales declarados coinciden con el recalculo independiente",
+            "violations": []
+          },
+          {
+            "rule": "daily_energy",
+            "status": "PASS",
+            "message": "energia diaria dentro de 1800 kcal (+/-5%, margen 2.0 kcal)",
+            "violations": []
+          },
+          {
+            "rule": "daily_protein",
+            "status": "PASS",
+            "message": "protein_g dentro de tolerancia/RADM en los 7 dias",
+            "violations": []
+          },
+          {
+            "rule": "daily_fat",
+            "status": "PASS",
+            "message": "fat_g dentro de tolerancia/RADM en los 7 dias",
+            "violations": []
+          },
+          {
+            "rule": "daily_carbs",
+            "status": "PASS",
+            "message": "carbs_g dentro de tolerancia/RADM en los 7 dias",
+            "violations": []
+          },
+          {
+            "rule": "exclusions",
+            "status": "PASS",
+            "message": "cero presencia de alimentos, categorias o etiquetas excluidas",
+            "violations": []
+          },
+          {
+            "rule": "portion_bounds",
+            "status": "PASS",
+            "message": "todas las porciones respetan los limites min_g/max_g del catalogo",
+            "violations": []
+          },
+          {
+            "rule": "meal_slots",
+            "status": "PASS",
+            "message": "todos los alimentos y conteos por comida son compatibles",
+            "violations": []
+          },
+          {
+            "rule": "weekly_variety",
+            "status": "PASS",
+            "message": "variedad respetada (<=1/dia y <=4/semana)",
+            "violations": []
+          },
+          {
+            "rule": "frequency_limits",
+            "status": "PASS",
+            "message": "todos los limites de frecuencia semanal se cumplen",
+            "violations": []
+          },
+          {
+            "rule": "preferences",
+            "status": "PASS",
+            "message": "sin preferencias declaradas en el perfil",
+            "violations": []
+          }
+        ],
+        "daily_average": {
+          "energy_kcal": 1710.02,
+          "protein_g": 81.19,
+          "carbs_g": 202.5,
+          "fat_g": 62.7
+        }
+      },
+      "times_ms": {
+        "optimization": 3959.93,
+        "verification": 3.58,
+        "total": 3963.72
+      },
+      "interpretation_ok": true,
+      "interpretation_mode": "reference",
+      "plan_expectation_ok": true,
+      "passed": true
+    },
+    {
+      "id": "c10",
+      "category": "complete",
+      "expect": "optimal",
+      "raw_text": "Necesito 2300 kcal diarias, 115 g de proteina, 287 g de carbohidratos y 77 g de grasa, sin platano maduro.",
+      "notes": "",
+      "interpretation": null,
+      "validation": {
+        "ready_for_optimization": true,
+        "missing_fields": [],
+        "energy": {
+          "declared_kcal": 2300.0,
+          "estimated_kcal": 2301.0,
+          "deviation_pct": 0.04,
+          "within_tolerance": true
+        },
+        "radm": [
+          {
+            "nutrient": "protein",
+            "value_pct_energy": 20.0,
+            "min_pct": 10.0,
+            "max_pct": 35.0,
+            "within_range": true
+          },
+          {
+            "nutrient": "fat",
+            "value_pct_energy": 30.13,
+            "min_pct": 20.0,
+            "max_pct": 35.0,
+            "within_range": true
+          },
+          {
+            "nutrient": "carbs",
+            "value_pct_energy": 49.91,
+            "min_pct": 45.0,
+            "max_pct": 65.0,
+            "within_range": true
+          }
+        ],
+        "grounding": {
+          "resolved": [],
+          "unresolved": [
+            "platano-maduro"
+          ]
+        },
+        "errors": [],
+        "warnings": [
+          "'platano-maduro' no coincide con ningun alimento del catalogo"
+        ]
+      },
+      "plan": {
+        "plan_id": "plan_75e908a45d12",
+        "solver_status": "optimal",
+        "solver_message": null,
+        "solve_time_sec": 14.652,
+        "has_solution": true,
+        "outcome": "verified_pass",
+        "verification_status": "PASS",
+        "passed_rules": 13,
+        "failed_rules": 0,
+        "checks": [
+          {
+            "rule": "plan_structure",
+            "status": "PASS",
+            "message": "estructura semanal completa (7 dias x 4 comidas) y estado coherente",
+            "violations": []
+          },
+          {
+            "rule": "profile_provenance",
+            "status": "SKIPPED",
+            "message": "plan generado directamente desde un perfil; no hay solicitud confirmada que contrastar",
+            "violations": []
+          },
+          {
+            "rule": "catalog_existence",
+            "status": "PASS",
+            "message": "todos los alimentos del plan existen en el catalogo",
+            "violations": []
+          },
+          {
+            "rule": "arithmetic_consistency",
+            "status": "PASS",
+            "message": "totales declarados coinciden con el recalculo independiente",
+            "violations": []
+          },
+          {
+            "rule": "daily_energy",
+            "status": "PASS",
+            "message": "energia diaria dentro de 2300 kcal (+/-5%, margen 2.0 kcal)",
+            "violations": []
+          },
+          {
+            "rule": "daily_protein",
+            "status": "PASS",
+            "message": "protein_g dentro de tolerancia/RADM en los 7 dias",
+            "violations": []
+          },
+          {
+            "rule": "daily_fat",
+            "status": "PASS",
+            "message": "fat_g dentro de tolerancia/RADM en los 7 dias",
+            "violations": []
+          },
+          {
+            "rule": "daily_carbs",
+            "status": "PASS",
+            "message": "carbs_g dentro de tolerancia/RADM en los 7 dias",
+            "violations": []
+          },
+          {
+            "rule": "exclusions",
+            "status": "PASS",
+            "message": "cero presencia de alimentos, categorias o etiquetas excluidas",
+            "violations": []
+          },
+          {
+            "rule": "portion_bounds",
+            "status": "PASS",
+            "message": "todas las porciones respetan los limites min_g/max_g del catalogo",
+            "violations": []
+          },
+          {
+            "rule": "meal_slots",
+            "status": "PASS",
+            "message": "todos los alimentos y conteos por comida son compatibles",
+            "violations": []
+          },
+          {
+            "rule": "weekly_variety",
+            "status": "PASS",
+            "message": "variedad respetada (<=1/dia y <=4/semana)",
+            "violations": []
+          },
+          {
+            "rule": "frequency_limits",
+            "status": "PASS",
+            "message": "todos los limites de frecuencia semanal se cumplen",
+            "violations": []
+          },
+          {
+            "rule": "preferences",
+            "status": "PASS",
+            "message": "sin preferencias declaradas en el perfil",
+            "violations": []
+          }
+        ],
+        "daily_average": {
+          "energy_kcal": 2185.05,
+          "protein_g": 103.73,
+          "carbs_g": 258.32,
+          "fat_g": 80.77
+        }
+      },
+      "times_ms": {
+        "optimization": 14974.79,
+        "verification": 2.74,
+        "total": 14980.19
+      },
+      "interpretation_ok": true,
+      "interpretation_mode": "reference",
+      "plan_expectation_ok": true,
+      "passed": true
+    },
+    {
+      "id": "c11",
+      "category": "ambiguous",
+      "expect": "needs_review",
+      "raw_text": "Quiero comer algo saludable esta semana.",
+      "notes": "El perfil de referencia conserva 2000 kcal como supuesto, pero la ambiguedad impide optimizar sin revision.",
+      "interpretation": null,
+      "validation": {
+        "ready_for_optimization": false,
+        "missing_fields": [],
+        "energy": {
+          "declared_kcal": 2000.0,
+          "estimated_kcal": 2003.0,
+          "deviation_pct": 0.15,
+          "within_tolerance": true
+        },
+        "radm": [
+          {
+            "nutrient": "protein",
+            "value_pct_energy": 20.0,
+            "min_pct": 10.0,
+            "max_pct": 35.0,
+            "within_range": true
+          },
+          {
+            "nutrient": "fat",
+            "value_pct_energy": 30.15,
+            "min_pct": 20.0,
+            "max_pct": 35.0,
+            "within_range": true
+          },
+          {
+            "nutrient": "carbs",
+            "value_pct_energy": 50.0,
+            "min_pct": 45.0,
+            "max_pct": 65.0,
+            "within_range": true
+          }
+        ],
+        "grounding": {
+          "resolved": [],
+          "unresolved": []
+        },
+        "errors": [],
+        "warnings": [
+          "ambiguedad en 'algo saludable': objetivo"
+        ]
+      },
+      "plan": null,
+      "times_ms": {
+        "total": 0.11
+      },
+      "interpretation_ok": true,
+      "interpretation_mode": "reference",
+      "passed": true
+    },
+    {
+      "id": "c12",
+      "category": "ambiguous",
+      "expect": "needs_review",
+      "raw_text": "Quiero una dieta mediterranea para la semana.",
+      "notes": "El perfil de referencia conserva 2000 kcal como supuesto, pero la ambiguedad impide optimizar sin revision.",
+      "interpretation": null,
+      "validation": {
+        "ready_for_optimization": false,
+        "missing_fields": [],
+        "energy": {
+          "declared_kcal": 2000.0,
+          "estimated_kcal": 2003.0,
+          "deviation_pct": 0.15,
+          "within_tolerance": true
+        },
+        "radm": [
+          {
+            "nutrient": "protein",
+            "value_pct_energy": 20.0,
+            "min_pct": 10.0,
+            "max_pct": 35.0,
+            "within_range": true
+          },
+          {
+            "nutrient": "fat",
+            "value_pct_energy": 30.15,
+            "min_pct": 20.0,
+            "max_pct": 35.0,
+            "within_range": true
+          },
+          {
+            "nutrient": "carbs",
+            "value_pct_energy": 50.0,
+            "min_pct": 45.0,
+            "max_pct": 65.0,
+            "within_range": true
+          }
+        ],
+        "grounding": {
+          "resolved": [],
+          "unresolved": []
+        },
+        "errors": [],
+        "warnings": [
+          "ambiguedad en 'dieta mediterranea': no define alimentos ni cantidades"
+        ]
+      },
+      "plan": null,
+      "times_ms": {
+        "total": 0.07
+      },
+      "interpretation_ok": true,
+      "interpretation_mode": "reference",
+      "passed": true
+    },
+    {
+      "id": "c13",
+      "category": "ambiguous",
+      "expect": "needs_review",
+      "raw_text": "Necesito un plan con poca sal.",
+      "notes": "El perfil de referencia conserva 2000 kcal como supuesto, pero la ambiguedad impide optimizar sin revision.",
+      "interpretation": null,
+      "validation": {
+        "ready_for_optimization": false,
+        "missing_fields": [],
+        "energy": {
+          "declared_kcal": 2000.0,
+          "estimated_kcal": 2003.0,
+          "deviation_pct": 0.15,
+          "within_tolerance": true
+        },
+        "radm": [
+          {
+            "nutrient": "protein",
+            "value_pct_energy": 20.0,
+            "min_pct": 10.0,
+            "max_pct": 35.0,
+            "within_range": true
+          },
+          {
+            "nutrient": "fat",
+            "value_pct_energy": 30.15,
+            "min_pct": 20.0,
+            "max_pct": 35.0,
+            "within_range": true
+          },
+          {
+            "nutrient": "carbs",
+            "value_pct_energy": 50.0,
+            "min_pct": 45.0,
+            "max_pct": 65.0,
+            "within_range": true
+          }
+        ],
+        "grounding": {
+          "resolved": [],
+          "unresolved": []
+        },
+        "errors": [],
+        "warnings": [
+          "ambiguedad en 'poca sal': no indica cuanto sodio ni que alimentos evitar"
+        ]
+      },
+      "plan": null,
+      "times_ms": {
+        "total": 0.06
+      },
+      "interpretation_ok": true,
+      "interpretation_mode": "reference",
+      "passed": true
+    },
+    {
+      "id": "c14",
+      "category": "ambiguous",
+      "expect": "needs_review",
+      "raw_text": "Quiero porciones normales en todas las comidas.",
+      "notes": "El perfil de referencia conserva 2000 kcal como supuesto, pero la ambiguedad impide optimizar sin revision.",
+      "interpretation": null,
+      "validation": {
+        "ready_for_optimization": false,
+        "missing_fields": [],
+        "energy": {
+          "declared_kcal": 2000.0,
+          "estimated_kcal": 2003.0,
+          "deviation_pct": 0.15,
+          "within_tolerance": true
+        },
+        "radm": [
+          {
+            "nutrient": "protein",
+            "value_pct_energy": 20.0,
+            "min_pct": 10.0,
+            "max_pct": 35.0,
+            "within_range": true
+          },
+          {
+            "nutrient": "fat",
+            "value_pct_energy": 30.15,
+            "min_pct": 20.0,
+            "max_pct": 35.0,
+            "within_range": true
+          },
+          {
+            "nutrient": "carbs",
+            "value_pct_energy": 50.0,
+            "min_pct": 45.0,
+            "max_pct": 65.0,
+            "within_range": true
+          }
+        ],
+        "grounding": {
+          "resolved": [],
+          "unresolved": []
+        },
+        "errors": [],
+        "warnings": [
+          "ambiguedad en 'porciones normales': no define gramos ni energia objetivo"
+        ]
+      },
+      "plan": null,
+      "times_ms": {
+        "total": 0.06
+      },
+      "interpretation_ok": true,
+      "interpretation_mode": "reference",
+      "passed": true
+    },
+    {
+      "id": "c15",
+      "category": "ambiguous",
+      "expect": "needs_review",
+      "raw_text": "Plan para comer comida rapida de forma equilibrada.",
+      "notes": "El perfil de referencia conserva 2000 kcal como supuesto, pero la ambiguedad impide optimizar sin revision.",
+      "interpretation": null,
+      "validation": {
+        "ready_for_optimization": false,
+        "missing_fields": [],
+        "energy": {
+          "declared_kcal": 2000.0,
+          "estimated_kcal": 2003.0,
+          "deviation_pct": 0.15,
+          "within_tolerance": true
+        },
+        "radm": [
+          {
+            "nutrient": "protein",
+            "value_pct_energy": 20.0,
+            "min_pct": 10.0,
+            "max_pct": 35.0,
+            "within_range": true
+          },
+          {
+            "nutrient": "fat",
+            "value_pct_energy": 30.15,
+            "min_pct": 20.0,
+            "max_pct": 35.0,
+            "within_range": true
+          },
+          {
+            "nutrient": "carbs",
+            "value_pct_energy": 50.0,
+            "min_pct": 45.0,
+            "max_pct": 65.0,
+            "within_range": true
+          }
+        ],
+        "grounding": {
+          "resolved": [],
+          "unresolved": []
+        },
+        "errors": [],
+        "warnings": [
+          "ambiguedad en 'comida rapida': es un termino amplio y contradictorio con equilibrio"
+        ]
+      },
+      "plan": null,
+      "times_ms": {
+        "total": 0.06
+      },
+      "interpretation_ok": true,
+      "interpretation_mode": "reference",
+      "passed": true
+    },
+    {
+      "id": "c16",
+      "category": "ambiguous",
+      "expect": "needs_review",
+      "raw_text": "Quiero mucha proteina para entrenar.",
+      "notes": "El perfil de referencia conserva 2000 kcal como supuesto, pero la ambiguedad impide optimizar sin revision.",
+      "interpretation": null,
+      "validation": {
+        "ready_for_optimization": false,
+        "missing_fields": [],
+        "energy": {
+          "declared_kcal": 2000.0,
+          "estimated_kcal": 2003.0,
+          "deviation_pct": 0.15,
+          "within_tolerance": true
+        },
+        "radm": [
+          {
+            "nutrient": "protein",
+            "value_pct_energy": 20.0,
+            "min_pct": 10.0,
+            "max_pct": 35.0,
+            "within_range": true
+          },
+          {
+            "nutrient": "fat",
+            "value_pct_energy": 30.15,
+            "min_pct": 20.0,
+            "max_pct": 35.0,
+            "within_range": true
+          },
+          {
+            "nutrient": "carbs",
+            "value_pct_energy": 50.0,
+            "min_pct": 45.0,
+            "max_pct": 65.0,
+            "within_range": true
+          }
+        ],
+        "grounding": {
+          "resolved": [],
+          "unresolved": []
+        },
+        "errors": [],
+        "warnings": [
+          "ambiguedad en 'mucha proteina': no indica gramos ni peso corporal"
+        ]
+      },
+      "plan": null,
+      "times_ms": {
+        "total": 0.06
+      },
+      "interpretation_ok": true,
+      "interpretation_mode": "reference",
+      "passed": true
+    },
+    {
+      "id": "c17",
+      "category": "ambiguous",
+      "expect": "needs_review",
+      "raw_text": "Necesito una dieta baja en grasa.",
+      "notes": "El perfil de referencia conserva 2000 kcal como supuesto, pero la ambiguedad impide optimizar sin revision.",
+      "interpretation": null,
+      "validation": {
+        "ready_for_optimization": false,
+        "missing_fields": [],
+        "energy": {
+          "declared_kcal": 2000.0,
+          "estimated_kcal": 2003.0,
+          "deviation_pct": 0.15,
+          "within_tolerance": true
+        },
+        "radm": [
+          {
+            "nutrient": "protein",
+            "value_pct_energy": 20.0,
+            "min_pct": 10.0,
+            "max_pct": 35.0,
+            "within_range": true
+          },
+          {
+            "nutrient": "fat",
+            "value_pct_energy": 30.15,
+            "min_pct": 20.0,
+            "max_pct": 35.0,
+            "within_range": true
+          },
+          {
+            "nutrient": "carbs",
+            "value_pct_energy": 50.0,
+            "min_pct": 45.0,
+            "max_pct": 65.0,
+            "within_range": true
+          }
+        ],
+        "grounding": {
+          "resolved": [],
+          "unresolved": []
+        },
+        "errors": [],
+        "warnings": [
+          "ambiguedad en 'baja en grasa': no define el porcentaje ni los gramos"
+        ]
+      },
+      "plan": null,
+      "times_ms": {
+        "total": 0.05
+      },
+      "interpretation_ok": true,
+      "interpretation_mode": "reference",
+      "passed": true
+    },
+    {
+      "id": "c18",
+      "category": "ambiguous",
+      "expect": "needs_review",
+      "raw_text": "Quiero un plan para bajar de peso.",
+      "notes": "El perfil de referencia conserva 2000 kcal como supuesto, pero la ambiguedad impide optimizar sin revision.",
+      "interpretation": null,
+      "validation": {
+        "ready_for_optimization": false,
+        "missing_fields": [],
+        "energy": {
+          "declared_kcal": 2000.0,
+          "estimated_kcal": 2003.0,
+          "deviation_pct": 0.15,
+          "within_tolerance": true
+        },
+        "radm": [
+          {
+            "nutrient": "protein",
+            "value_pct_energy": 20.0,
+            "min_pct": 10.0,
+            "max_pct": 35.0,
+            "within_range": true
+          },
+          {
+            "nutrient": "fat",
+            "value_pct_energy": 30.15,
+            "min_pct": 20.0,
+            "max_pct": 35.0,
+            "within_range": true
+          },
+          {
+            "nutrient": "carbs",
+            "value_pct_energy": 50.0,
+            "min_pct": 45.0,
+            "max_pct": 65.0,
+            "within_range": true
+          }
+        ],
+        "grounding": {
+          "resolved": [],
+          "unresolved": []
+        },
+        "errors": [],
+        "warnings": [
+          "ambiguedad en 'bajar de peso': no indica cuanto peso ni en cuanto tiempo"
+        ]
+      },
+      "plan": null,
+      "times_ms": {
+        "total": 0.05
+      },
+      "interpretation_ok": true,
+      "interpretation_mode": "reference",
+      "passed": true
+    },
+    {
+      "id": "c19",
+      "category": "ambiguous",
+      "expect": "needs_review",
+      "raw_text": "Plan sin azucar para toda la semana.",
+      "notes": "El perfil de referencia conserva 2000 kcal como supuesto, pero la ambiguedad impide optimizar sin revision.",
+      "interpretation": null,
+      "validation": {
+        "ready_for_optimization": false,
+        "missing_fields": [],
+        "energy": {
+          "declared_kcal": 2000.0,
+          "estimated_kcal": 2003.0,
+          "deviation_pct": 0.15,
+          "within_tolerance": true
+        },
+        "radm": [
+          {
+            "nutrient": "protein",
+            "value_pct_energy": 20.0,
+            "min_pct": 10.0,
+            "max_pct": 35.0,
+            "within_range": true
+          },
+          {
+            "nutrient": "fat",
+            "value_pct_energy": 30.15,
+            "min_pct": 20.0,
+            "max_pct": 35.0,
+            "within_range": true
+          },
+          {
+            "nutrient": "carbs",
+            "value_pct_energy": 50.0,
+            "min_pct": 45.0,
+            "max_pct": 65.0,
+            "within_range": true
+          }
+        ],
+        "grounding": {
+          "resolved": [],
+          "unresolved": []
+        },
+        "errors": [],
+        "warnings": [
+          "ambiguedad en 'sin azucar': no distingue azucar anadida de carbohidratos totales"
+        ]
+      },
+      "plan": null,
+      "times_ms": {
+        "total": 0.05
+      },
+      "interpretation_ok": true,
+      "interpretation_mode": "reference",
+      "passed": true
+    },
+    {
+      "id": "c20",
+      "category": "ambiguous",
+      "expect": "needs_review",
+      "raw_text": "Quiero comer bien y sentirme mejor.",
+      "notes": "El perfil de referencia conserva 2000 kcal como supuesto, pero la ambiguedad impide optimizar sin revision.",
+      "interpretation": null,
+      "validation": {
+        "ready_for_optimization": false,
+        "missing_fields": [],
+        "energy": {
+          "declared_kcal": 2000.0,
+          "estimated_kcal": 2003.0,
+          "deviation_pct": 0.15,
+          "within_tolerance": true
+        },
+        "radm": [
+          {
+            "nutrient": "protein",
+            "value_pct_energy": 20.0,
+            "min_pct": 10.0,
+            "max_pct": 35.0,
+            "within_range": true
+          },
+          {
+            "nutrient": "fat",
+            "value_pct_energy": 30.15,
+            "min_pct": 20.0,
+            "max_pct": 35.0,
+            "within_range": true
+          },
+          {
+            "nutrient": "carbs",
+            "value_pct_energy": 50.0,
+            "min_pct": 45.0,
+            "max_pct": 65.0,
+            "within_range": true
+          }
+        ],
+        "grounding": {
+          "resolved": [],
+          "unresolved": []
+        },
+        "errors": [],
+        "warnings": [
+          "ambiguedad en 'comer bien': objetivo subjetivo sin parametros nutricionales"
+        ]
+      },
+      "plan": null,
+      "times_ms": {
+        "total": 0.05
+      },
+      "interpretation_ok": true,
+      "interpretation_mode": "reference",
+      "passed": true
+    },
+    {
+      "id": "c21",
+      "category": "missing",
+      "expect": "needs_review",
+      "raw_text": "Quiero un plan semanal, por favor.",
+      "notes": "Sin energia objetivo ni macros: no debe optimizarse hasta completar el perfil.",
+      "interpretation": null,
+      "validation": {
+        "ready_for_optimization": false,
+        "missing_fields": [
+          "target_kcal",
+          "protein_g",
+          "carbs_g",
+          "fat_g"
+        ],
+        "energy": null,
+        "radm": [],
+        "grounding": {
+          "resolved": [],
+          "unresolved": []
+        },
+        "errors": [
+          "target_kcal es obligatorio para optimizar"
+        ],
+        "warnings": [
+          "no se puede verificar la energia: faltan macros o kcal objetivo"
+        ]
+      },
+      "plan": null,
+      "times_ms": {
+        "total": 0.05
+      },
+      "interpretation_ok": true,
+      "interpretation_mode": "reference",
+      "passed": true
+    },
+    {
+      "id": "c22",
+      "category": "missing",
+      "expect": "needs_review",
+      "raw_text": "Necesito un plan sin pescado.",
+      "notes": "Sin energia objetivo ni macros: no debe optimizarse hasta completar el perfil.",
+      "interpretation": null,
+      "validation": {
+        "ready_for_optimization": false,
+        "missing_fields": [
+          "target_kcal",
+          "protein_g",
+          "carbs_g",
+          "fat_g"
+        ],
+        "energy": null,
+        "radm": [],
+        "grounding": {
+          "resolved": [],
+          "unresolved": []
+        },
+        "errors": [
+          "target_kcal es obligatorio para optimizar"
+        ],
+        "warnings": [
+          "no se puede verificar la energia: faltan macros o kcal objetivo"
+        ]
+      },
+      "plan": null,
+      "times_ms": {
+        "total": 0.04
+      },
+      "interpretation_ok": true,
+      "interpretation_mode": "reference",
+      "passed": true
+    },
+    {
+      "id": "c23",
+      "category": "missing",
+      "expect": "needs_review",
+      "raw_text": "Prepara una dieta vegetariana para la semana.",
+      "notes": "Sin energia objetivo ni macros: no debe optimizarse hasta completar el perfil.",
+      "interpretation": null,
+      "validation": {
+        "ready_for_optimization": false,
+        "missing_fields": [
+          "target_kcal",
+          "protein_g",
+          "carbs_g",
+          "fat_g"
+        ],
+        "energy": null,
+        "radm": [],
+        "grounding": {
+          "resolved": [],
+          "unresolved": []
+        },
+        "errors": [
+          "target_kcal es obligatorio para optimizar"
+        ],
+        "warnings": [
+          "no se puede verificar la energia: faltan macros o kcal objetivo"
+        ]
+      },
+      "plan": null,
+      "times_ms": {
+        "total": 0.03
+      },
+      "interpretation_ok": true,
+      "interpretation_mode": "reference",
+      "passed": true
+    },
+    {
+      "id": "c24",
+      "category": "missing",
+      "expect": "needs_review",
+      "raw_text": "Sin lacteos, por favor.",
+      "notes": "Sin energia objetivo ni macros: no debe optimizarse hasta completar el perfil.",
+      "interpretation": null,
+      "validation": {
+        "ready_for_optimization": false,
+        "missing_fields": [
+          "target_kcal",
+          "protein_g",
+          "carbs_g",
+          "fat_g"
+        ],
+        "energy": null,
+        "radm": [],
+        "grounding": {
+          "resolved": [],
+          "unresolved": []
+        },
+        "errors": [
+          "target_kcal es obligatorio para optimizar"
+        ],
+        "warnings": [
+          "no se puede verificar la energia: faltan macros o kcal objetivo"
+        ]
+      },
+      "plan": null,
+      "times_ms": {
+        "total": 0.02
+      },
+      "interpretation_ok": true,
+      "interpretation_mode": "reference",
+      "passed": true
+    },
+    {
+      "id": "c25",
+      "category": "missing",
+      "expect": "needs_review",
+      "raw_text": "Necesito un plan alto en proteina.",
+      "notes": "Sin energia objetivo ni macros: no debe optimizarse hasta completar el perfil.",
+      "interpretation": null,
+      "validation": {
+        "ready_for_optimization": false,
+        "missing_fields": [
+          "target_kcal",
+          "protein_g",
+          "carbs_g",
+          "fat_g"
+        ],
+        "energy": null,
+        "radm": [],
+        "grounding": {
+          "resolved": [],
+          "unresolved": []
+        },
+        "errors": [
+          "target_kcal es obligatorio para optimizar"
+        ],
+        "warnings": [
+          "no se puede verificar la energia: faltan macros o kcal objetivo"
+        ]
+      },
+      "plan": null,
+      "times_ms": {
+        "total": 0.02
+      },
+      "interpretation_ok": true,
+      "interpretation_mode": "reference",
+      "passed": true
+    },
+    {
+      "id": "c26",
+      "category": "missing",
+      "expect": "needs_review",
+      "raw_text": "Comidas para toda la semana.",
+      "notes": "Sin energia objetivo ni macros: no debe optimizarse hasta completar el perfil.",
+      "interpretation": null,
+      "validation": {
+        "ready_for_optimization": false,
+        "missing_fields": [
+          "target_kcal",
+          "protein_g",
+          "carbs_g",
+          "fat_g"
+        ],
+        "energy": null,
+        "radm": [],
+        "grounding": {
+          "resolved": [],
+          "unresolved": []
+        },
+        "errors": [
+          "target_kcal es obligatorio para optimizar"
+        ],
+        "warnings": [
+          "no se puede verificar la energia: faltan macros o kcal objetivo"
+        ]
+      },
+      "plan": null,
+      "times_ms": {
+        "total": 0.02
+      },
+      "interpretation_ok": true,
+      "interpretation_mode": "reference",
+      "passed": true
+    },
+    {
+      "id": "c27",
+      "category": "missing",
+      "expect": "needs_review",
+      "raw_text": "Quiero bajar de peso con un plan.",
+      "notes": "Sin energia objetivo ni macros: no debe optimizarse hasta completar el perfil.",
+      "interpretation": null,
+      "validation": {
+        "ready_for_optimization": false,
+        "missing_fields": [
+          "target_kcal",
+          "protein_g",
+          "carbs_g",
+          "fat_g"
+        ],
+        "energy": null,
+        "radm": [],
+        "grounding": {
+          "resolved": [],
+          "unresolved": []
+        },
+        "errors": [
+          "target_kcal es obligatorio para optimizar"
+        ],
+        "warnings": [
+          "no se puede verificar la energia: faltan macros o kcal objetivo"
+        ]
+      },
+      "plan": null,
+      "times_ms": {
+        "total": 0.02
+      },
+      "interpretation_ok": true,
+      "interpretation_mode": "reference",
+      "passed": true
+    },
+    {
+      "id": "c28",
+      "category": "missing",
+      "expect": "needs_review",
+      "raw_text": "Alimentacion saludable para la semana.",
+      "notes": "Sin energia objetivo ni macros: no debe optimizarse hasta completar el perfil.",
+      "interpretation": null,
+      "validation": {
+        "ready_for_optimization": false,
+        "missing_fields": [
+          "target_kcal",
+          "protein_g",
+          "carbs_g",
+          "fat_g"
+        ],
+        "energy": null,
+        "radm": [],
+        "grounding": {
+          "resolved": [],
+          "unresolved": []
+        },
+        "errors": [
+          "target_kcal es obligatorio para optimizar"
+        ],
+        "warnings": [
+          "no se puede verificar la energia: faltan macros o kcal objetivo"
+        ]
+      },
+      "plan": null,
+      "times_ms": {
+        "total": 0.02
+      },
+      "interpretation_ok": true,
+      "interpretation_mode": "reference",
+      "passed": true
+    },
+    {
+      "id": "c29",
+      "category": "missing",
+      "expect": "needs_review",
+      "raw_text": "Evita los frutos secos en mi plan.",
+      "notes": "Sin energia objetivo ni macros: no debe optimizarse hasta completar el perfil.",
+      "interpretation": null,
+      "validation": {
+        "ready_for_optimization": false,
+        "missing_fields": [
+          "target_kcal",
+          "protein_g",
+          "carbs_g",
+          "fat_g"
+        ],
+        "energy": null,
+        "radm": [],
+        "grounding": {
+          "resolved": [],
+          "unresolved": []
+        },
+        "errors": [
+          "target_kcal es obligatorio para optimizar"
+        ],
+        "warnings": [
+          "no se puede verificar la energia: faltan macros o kcal objetivo"
+        ]
+      },
+      "plan": null,
+      "times_ms": {
+        "total": 0.02
+      },
+      "interpretation_ok": true,
+      "interpretation_mode": "reference",
+      "passed": true
+    },
+    {
+      "id": "c30",
+      "category": "missing",
+      "expect": "needs_review",
+      "raw_text": "Plan para un deportista.",
+      "notes": "Sin energia objetivo ni macros: no debe optimizarse hasta completar el perfil.",
+      "interpretation": null,
+      "validation": {
+        "ready_for_optimization": false,
+        "missing_fields": [
+          "target_kcal",
+          "protein_g",
+          "carbs_g",
+          "fat_g"
+        ],
+        "energy": null,
+        "radm": [],
+        "grounding": {
+          "resolved": [],
+          "unresolved": []
+        },
+        "errors": [
+          "target_kcal es obligatorio para optimizar"
+        ],
+        "warnings": [
+          "no se puede verificar la energia: faltan macros o kcal objetivo"
+        ]
+      },
+      "plan": null,
+      "times_ms": {
+        "total": 0.02
+      },
+      "interpretation_ok": true,
+      "interpretation_mode": "reference",
+      "passed": true
+    },
+    {
+      "id": "c31",
+      "category": "incompatible",
+      "expect": "infeasible",
+      "raw_text": "Quiero 4000 kcal al dia con solo 50 g de proteina, 50 g de carbohidratos y 40 g de grasa.",
+      "notes": "Los macros declarados aportan ~760 kcal, muy por debajo de 4000 kcal.",
+      "interpretation": null,
+      "validation": {
+        "ready_for_optimization": true,
+        "missing_fields": [],
+        "energy": {
+          "declared_kcal": 4000.0,
+          "estimated_kcal": 760.0,
+          "deviation_pct": 81.0,
+          "within_tolerance": false
+        },
+        "radm": [
+          {
+            "nutrient": "protein",
+            "value_pct_energy": 5.0,
+            "min_pct": 10.0,
+            "max_pct": 35.0,
+            "within_range": false
+          },
+          {
+            "nutrient": "fat",
+            "value_pct_energy": 9.0,
+            "min_pct": 20.0,
+            "max_pct": 35.0,
+            "within_range": false
+          },
+          {
+            "nutrient": "carbs",
+            "value_pct_energy": 5.0,
+            "min_pct": 45.0,
+            "max_pct": 65.0,
+            "within_range": false
+          }
+        ],
+        "grounding": {
+          "resolved": [],
+          "unresolved": []
+        },
+        "errors": [],
+        "warnings": [
+          "macros y energia difieren en 81.0% (umbral 20%); se conserva el valor declarado",
+          "protein aporta 5.0% E, fuera del RADM 10-35% (VAREN 2018, Tablas 2, 6, 7, 8 y 9 (pp. 16-23))",
+          "fat aporta 9.0% E, fuera del RADM 20-35% (VAREN 2018, Tablas 2, 6, 7, 8 y 9 (pp. 16-23))",
+          "carbs aporta 5.0% E, fuera del RADM 45-65% (VAREN 2018, Tablas 2, 6, 7, 8 y 9 (pp. 16-23))"
+        ]
+      },
+      "plan": {
+        "plan_id": "plan_1258b744ba1f",
+        "solver_status": "infeasible",
+        "solver_message": "el solver demostro que el perfil es infactible",
+        "solve_time_sec": 2.407,
+        "has_solution": false,
+        "outcome": "infeasible_proven",
+        "verification_status": "FAIL",
+        "passed_rules": 1,
+        "failed_rules": 1,
+        "checks": [
+          {
+            "rule": "plan_structure",
+            "status": "PASS",
+            "message": "infactibilidad demostrada con metadatos coherentes (termination=infeasible)",
+            "violations": []
+          },
+          {
+            "rule": "solution_available",
+            "status": "FAIL",
+            "message": "no existe plan semanal factible: el solver demostro infactibilidad",
+            "violations": [
+              "no existe plan semanal factible: el solver demostro infactibilidad"
+            ]
+          },
+          {
+            "rule": "profile_provenance",
+            "status": "SKIPPED",
+            "message": "plan generado directamente desde un perfil; no hay solicitud confirmada que contrastar",
+            "violations": []
+          },
+          {
+            "rule": "catalog_existence",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "arithmetic_consistency",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "daily_energy",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "daily_protein",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "daily_fat",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "daily_carbs",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "exclusions",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "portion_bounds",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "meal_slots",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "weekly_variety",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "frequency_limits",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "preferences",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          }
+        ],
+        "daily_average": {
+          "energy_kcal": 0.0,
+          "protein_g": 0.0,
+          "carbs_g": 0.0,
+          "fat_g": 0.0
+        }
+      },
+      "times_ms": {
+        "optimization": 2539.95,
+        "verification": 0.13,
+        "total": 2540.24
+      },
+      "interpretation_ok": true,
+      "interpretation_mode": "reference",
+      "plan_expectation_ok": true,
+      "passed": true
+    },
+    {
+      "id": "c32",
+      "category": "incompatible",
+      "expect": "infeasible",
+      "raw_text": "Necesito 500 kcal diarias con 300 g de proteina, 300 g de carbohidratos y 200 g de grasa.",
+      "notes": "Los macros aportan ~4200 kcal, incompatible con 500 kcal.",
+      "interpretation": null,
+      "validation": {
+        "ready_for_optimization": true,
+        "missing_fields": [],
+        "energy": {
+          "declared_kcal": 500.0,
+          "estimated_kcal": 4200.0,
+          "deviation_pct": 740.0,
+          "within_tolerance": false
+        },
+        "radm": [
+          {
+            "nutrient": "protein",
+            "value_pct_energy": 240.0,
+            "min_pct": 10.0,
+            "max_pct": 35.0,
+            "within_range": false
+          },
+          {
+            "nutrient": "fat",
+            "value_pct_energy": 360.0,
+            "min_pct": 20.0,
+            "max_pct": 35.0,
+            "within_range": false
+          },
+          {
+            "nutrient": "carbs",
+            "value_pct_energy": 240.0,
+            "min_pct": 45.0,
+            "max_pct": 65.0,
+            "within_range": false
+          }
+        ],
+        "grounding": {
+          "resolved": [],
+          "unresolved": []
+        },
+        "errors": [],
+        "warnings": [
+          "macros y energia difieren en 740.0% (umbral 20%); se conserva el valor declarado",
+          "protein aporta 240.0% E, fuera del RADM 10-35% (VAREN 2018, Tablas 2, 6, 7, 8 y 9 (pp. 16-23))",
+          "fat aporta 360.0% E, fuera del RADM 20-35% (VAREN 2018, Tablas 2, 6, 7, 8 y 9 (pp. 16-23))",
+          "carbs aporta 240.0% E, fuera del RADM 45-65% (VAREN 2018, Tablas 2, 6, 7, 8 y 9 (pp. 16-23))"
+        ]
+      },
+      "plan": {
+        "plan_id": "plan_5fff77068abe",
+        "solver_status": "infeasible",
+        "solver_message": "el solver demostro que el perfil es infactible",
+        "solve_time_sec": 1.599,
+        "has_solution": false,
+        "outcome": "infeasible_proven",
+        "verification_status": "FAIL",
+        "passed_rules": 1,
+        "failed_rules": 1,
+        "checks": [
+          {
+            "rule": "plan_structure",
+            "status": "PASS",
+            "message": "infactibilidad demostrada con metadatos coherentes (termination=infeasible)",
+            "violations": []
+          },
+          {
+            "rule": "solution_available",
+            "status": "FAIL",
+            "message": "no existe plan semanal factible: el solver demostro infactibilidad",
+            "violations": [
+              "no existe plan semanal factible: el solver demostro infactibilidad"
+            ]
+          },
+          {
+            "rule": "profile_provenance",
+            "status": "SKIPPED",
+            "message": "plan generado directamente desde un perfil; no hay solicitud confirmada que contrastar",
+            "violations": []
+          },
+          {
+            "rule": "catalog_existence",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "arithmetic_consistency",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "daily_energy",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "daily_protein",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "daily_fat",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "daily_carbs",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "exclusions",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "portion_bounds",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "meal_slots",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "weekly_variety",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "frequency_limits",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "preferences",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          }
+        ],
+        "daily_average": {
+          "energy_kcal": 0.0,
+          "protein_g": 0.0,
+          "carbs_g": 0.0,
+          "fat_g": 0.0
+        }
+      },
+      "times_ms": {
+        "optimization": 1783.5,
+        "verification": 0.17,
+        "total": 1783.93
+      },
+      "interpretation_ok": true,
+      "interpretation_mode": "reference",
+      "plan_expectation_ok": true,
+      "passed": true
+    },
+    {
+      "id": "c33",
+      "category": "incompatible",
+      "expect": "infeasible",
+      "raw_text": "Plan de 2000 kcal con 400 g de proteina, 600 g de carbohidratos y 300 g de grasa.",
+      "notes": "Los macros aportan ~6900 kcal, incompatible con 2000 kcal.",
+      "interpretation": null,
+      "validation": {
+        "ready_for_optimization": true,
+        "missing_fields": [],
+        "energy": {
+          "declared_kcal": 2000.0,
+          "estimated_kcal": 6700.0,
+          "deviation_pct": 235.0,
+          "within_tolerance": false
+        },
+        "radm": [
+          {
+            "nutrient": "protein",
+            "value_pct_energy": 80.0,
+            "min_pct": 10.0,
+            "max_pct": 35.0,
+            "within_range": false
+          },
+          {
+            "nutrient": "fat",
+            "value_pct_energy": 135.0,
+            "min_pct": 20.0,
+            "max_pct": 35.0,
+            "within_range": false
+          },
+          {
+            "nutrient": "carbs",
+            "value_pct_energy": 120.0,
+            "min_pct": 45.0,
+            "max_pct": 65.0,
+            "within_range": false
+          }
+        ],
+        "grounding": {
+          "resolved": [],
+          "unresolved": []
+        },
+        "errors": [],
+        "warnings": [
+          "macros y energia difieren en 235.0% (umbral 20%); se conserva el valor declarado",
+          "protein aporta 80.0% E, fuera del RADM 10-35% (VAREN 2018, Tablas 2, 6, 7, 8 y 9 (pp. 16-23))",
+          "fat aporta 135.0% E, fuera del RADM 20-35% (VAREN 2018, Tablas 2, 6, 7, 8 y 9 (pp. 16-23))",
+          "carbs aporta 120.0% E, fuera del RADM 45-65% (VAREN 2018, Tablas 2, 6, 7, 8 y 9 (pp. 16-23))"
+        ]
+      },
+      "plan": {
+        "plan_id": "plan_4bf3732464d3",
+        "solver_status": "infeasible",
+        "solver_message": "el solver demostro que el perfil es infactible",
+        "solve_time_sec": 1.687,
+        "has_solution": false,
+        "outcome": "infeasible_proven",
+        "verification_status": "FAIL",
+        "passed_rules": 1,
+        "failed_rules": 1,
+        "checks": [
+          {
+            "rule": "plan_structure",
+            "status": "PASS",
+            "message": "infactibilidad demostrada con metadatos coherentes (termination=infeasible)",
+            "violations": []
+          },
+          {
+            "rule": "solution_available",
+            "status": "FAIL",
+            "message": "no existe plan semanal factible: el solver demostro infactibilidad",
+            "violations": [
+              "no existe plan semanal factible: el solver demostro infactibilidad"
+            ]
+          },
+          {
+            "rule": "profile_provenance",
+            "status": "SKIPPED",
+            "message": "plan generado directamente desde un perfil; no hay solicitud confirmada que contrastar",
+            "violations": []
+          },
+          {
+            "rule": "catalog_existence",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "arithmetic_consistency",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "daily_energy",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "daily_protein",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "daily_fat",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "daily_carbs",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "exclusions",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "portion_bounds",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "meal_slots",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "weekly_variety",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "frequency_limits",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "preferences",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          }
+        ],
+        "daily_average": {
+          "energy_kcal": 0.0,
+          "protein_g": 0.0,
+          "carbs_g": 0.0,
+          "fat_g": 0.0
+        }
+      },
+      "times_ms": {
+        "optimization": 1893.38,
+        "verification": 0.14,
+        "total": 1893.77
+      },
+      "interpretation_ok": true,
+      "interpretation_mode": "reference",
+      "plan_expectation_ok": true,
+      "passed": true
+    },
+    {
+      "id": "c34",
+      "category": "incompatible",
+      "expect": "infeasible",
+      "raw_text": "Quiero 3000 kcal al dia con solo 10 g de proteina, 10 g de carbohidratos y 10 g de grasa.",
+      "notes": "Los macros aportan ~170 kcal, incompatible con 3000 kcal.",
+      "interpretation": null,
+      "validation": {
+        "ready_for_optimization": true,
+        "missing_fields": [],
+        "energy": {
+          "declared_kcal": 3000.0,
+          "estimated_kcal": 170.0,
+          "deviation_pct": 94.33,
+          "within_tolerance": false
+        },
+        "radm": [
+          {
+            "nutrient": "protein",
+            "value_pct_energy": 1.33,
+            "min_pct": 10.0,
+            "max_pct": 35.0,
+            "within_range": false
+          },
+          {
+            "nutrient": "fat",
+            "value_pct_energy": 3.0,
+            "min_pct": 20.0,
+            "max_pct": 35.0,
+            "within_range": false
+          },
+          {
+            "nutrient": "carbs",
+            "value_pct_energy": 1.33,
+            "min_pct": 45.0,
+            "max_pct": 65.0,
+            "within_range": false
+          }
+        ],
+        "grounding": {
+          "resolved": [],
+          "unresolved": []
+        },
+        "errors": [],
+        "warnings": [
+          "macros y energia difieren en 94.3% (umbral 20%); se conserva el valor declarado",
+          "protein aporta 1.3% E, fuera del RADM 10-35% (VAREN 2018, Tablas 2, 6, 7, 8 y 9 (pp. 16-23))",
+          "fat aporta 3.0% E, fuera del RADM 20-35% (VAREN 2018, Tablas 2, 6, 7, 8 y 9 (pp. 16-23))",
+          "carbs aporta 1.3% E, fuera del RADM 45-65% (VAREN 2018, Tablas 2, 6, 7, 8 y 9 (pp. 16-23))"
+        ]
+      },
+      "plan": {
+        "plan_id": "plan_0dd460669a6e",
+        "solver_status": "infeasible",
+        "solver_message": "el solver demostro que el perfil es infactible",
+        "solve_time_sec": 2.026,
+        "has_solution": false,
+        "outcome": "infeasible_proven",
+        "verification_status": "FAIL",
+        "passed_rules": 1,
+        "failed_rules": 1,
+        "checks": [
+          {
+            "rule": "plan_structure",
+            "status": "PASS",
+            "message": "infactibilidad demostrada con metadatos coherentes (termination=infeasible)",
+            "violations": []
+          },
+          {
+            "rule": "solution_available",
+            "status": "FAIL",
+            "message": "no existe plan semanal factible: el solver demostro infactibilidad",
+            "violations": [
+              "no existe plan semanal factible: el solver demostro infactibilidad"
+            ]
+          },
+          {
+            "rule": "profile_provenance",
+            "status": "SKIPPED",
+            "message": "plan generado directamente desde un perfil; no hay solicitud confirmada que contrastar",
+            "violations": []
+          },
+          {
+            "rule": "catalog_existence",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "arithmetic_consistency",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "daily_energy",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "daily_protein",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "daily_fat",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "daily_carbs",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "exclusions",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "portion_bounds",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "meal_slots",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "weekly_variety",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "frequency_limits",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "preferences",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          }
+        ],
+        "daily_average": {
+          "energy_kcal": 0.0,
+          "protein_g": 0.0,
+          "carbs_g": 0.0,
+          "fat_g": 0.0
+        }
+      },
+      "times_ms": {
+        "optimization": 2209.18,
+        "verification": 0.2,
+        "total": 2209.66
+      },
+      "interpretation_ok": true,
+      "interpretation_mode": "reference",
+      "plan_expectation_ok": true,
+      "passed": true
+    },
+    {
+      "id": "c35",
+      "category": "incompatible",
+      "expect": "infeasible",
+      "raw_text": "Necesito 1000 kcal con 400 g de proteina y sin carbohidratos ni grasa.",
+      "notes": "400 g de proteina aportan 1600 kcal, por encima del objetivo.",
+      "interpretation": null,
+      "validation": {
+        "ready_for_optimization": true,
+        "missing_fields": [],
+        "energy": {
+          "declared_kcal": 1000.0,
+          "estimated_kcal": 1600.0,
+          "deviation_pct": 60.0,
+          "within_tolerance": false
+        },
+        "radm": [
+          {
+            "nutrient": "protein",
+            "value_pct_energy": 160.0,
+            "min_pct": 10.0,
+            "max_pct": 35.0,
+            "within_range": false
+          },
+          {
+            "nutrient": "fat",
+            "value_pct_energy": 0.0,
+            "min_pct": 20.0,
+            "max_pct": 35.0,
+            "within_range": false
+          },
+          {
+            "nutrient": "carbs",
+            "value_pct_energy": 0.0,
+            "min_pct": 45.0,
+            "max_pct": 65.0,
+            "within_range": false
+          }
+        ],
+        "grounding": {
+          "resolved": [],
+          "unresolved": []
+        },
+        "errors": [],
+        "warnings": [
+          "macros y energia difieren en 60.0% (umbral 20%); se conserva el valor declarado",
+          "protein aporta 160.0% E, fuera del RADM 10-35% (VAREN 2018, Tablas 2, 6, 7, 8 y 9 (pp. 16-23))",
+          "fat aporta 0.0% E, fuera del RADM 20-35% (VAREN 2018, Tablas 2, 6, 7, 8 y 9 (pp. 16-23))",
+          "carbs aporta 0.0% E, fuera del RADM 45-65% (VAREN 2018, Tablas 2, 6, 7, 8 y 9 (pp. 16-23))"
+        ]
+      },
+      "plan": {
+        "plan_id": "plan_bec9d242b491",
+        "solver_status": "infeasible",
+        "solver_message": "el solver demostro que el perfil es infactible",
+        "solve_time_sec": 0.83,
+        "has_solution": false,
+        "outcome": "infeasible_proven",
+        "verification_status": "FAIL",
+        "passed_rules": 1,
+        "failed_rules": 1,
+        "checks": [
+          {
+            "rule": "plan_structure",
+            "status": "PASS",
+            "message": "infactibilidad demostrada con metadatos coherentes (termination=infeasible)",
+            "violations": []
+          },
+          {
+            "rule": "solution_available",
+            "status": "FAIL",
+            "message": "no existe plan semanal factible: el solver demostro infactibilidad",
+            "violations": [
+              "no existe plan semanal factible: el solver demostro infactibilidad"
+            ]
+          },
+          {
+            "rule": "profile_provenance",
+            "status": "SKIPPED",
+            "message": "plan generado directamente desde un perfil; no hay solicitud confirmada que contrastar",
+            "violations": []
+          },
+          {
+            "rule": "catalog_existence",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "arithmetic_consistency",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "daily_energy",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "daily_protein",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "daily_fat",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "daily_carbs",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "exclusions",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "portion_bounds",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "meal_slots",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "weekly_variety",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "frequency_limits",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "preferences",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          }
+        ],
+        "daily_average": {
+          "energy_kcal": 0.0,
+          "protein_g": 0.0,
+          "carbs_g": 0.0,
+          "fat_g": 0.0
+        }
+      },
+      "times_ms": {
+        "optimization": 967.51,
+        "verification": 0.13,
+        "total": 967.89
+      },
+      "interpretation_ok": true,
+      "interpretation_mode": "reference",
+      "plan_expectation_ok": true,
+      "passed": true
+    },
+    {
+      "id": "c36",
+      "category": "incompatible",
+      "expect": "infeasible",
+      "raw_text": "Plan de 2000 kcal sin proteinas ni carbohidratos, con 300 g de grasa.",
+      "notes": "300 g de grasa aportan 2700 kcal, por encima del objetivo.",
+      "interpretation": null,
+      "validation": {
+        "ready_for_optimization": true,
+        "missing_fields": [],
+        "energy": {
+          "declared_kcal": 2000.0,
+          "estimated_kcal": 2700.0,
+          "deviation_pct": 35.0,
+          "within_tolerance": false
+        },
+        "radm": [
+          {
+            "nutrient": "protein",
+            "value_pct_energy": 0.0,
+            "min_pct": 10.0,
+            "max_pct": 35.0,
+            "within_range": false
+          },
+          {
+            "nutrient": "fat",
+            "value_pct_energy": 135.0,
+            "min_pct": 20.0,
+            "max_pct": 35.0,
+            "within_range": false
+          },
+          {
+            "nutrient": "carbs",
+            "value_pct_energy": 0.0,
+            "min_pct": 45.0,
+            "max_pct": 65.0,
+            "within_range": false
+          }
+        ],
+        "grounding": {
+          "resolved": [],
+          "unresolved": []
+        },
+        "errors": [],
+        "warnings": [
+          "macros y energia difieren en 35.0% (umbral 20%); se conserva el valor declarado",
+          "protein aporta 0.0% E, fuera del RADM 10-35% (VAREN 2018, Tablas 2, 6, 7, 8 y 9 (pp. 16-23))",
+          "fat aporta 135.0% E, fuera del RADM 20-35% (VAREN 2018, Tablas 2, 6, 7, 8 y 9 (pp. 16-23))",
+          "carbs aporta 0.0% E, fuera del RADM 45-65% (VAREN 2018, Tablas 2, 6, 7, 8 y 9 (pp. 16-23))"
+        ]
+      },
+      "plan": {
+        "plan_id": "plan_73ae8e8ca259",
+        "solver_status": "infeasible",
+        "solver_message": "el solver demostro que el perfil es infactible",
+        "solve_time_sec": 0.75,
+        "has_solution": false,
+        "outcome": "infeasible_proven",
+        "verification_status": "FAIL",
+        "passed_rules": 1,
+        "failed_rules": 1,
+        "checks": [
+          {
+            "rule": "plan_structure",
+            "status": "PASS",
+            "message": "infactibilidad demostrada con metadatos coherentes (termination=infeasible)",
+            "violations": []
+          },
+          {
+            "rule": "solution_available",
+            "status": "FAIL",
+            "message": "no existe plan semanal factible: el solver demostro infactibilidad",
+            "violations": [
+              "no existe plan semanal factible: el solver demostro infactibilidad"
+            ]
+          },
+          {
+            "rule": "profile_provenance",
+            "status": "SKIPPED",
+            "message": "plan generado directamente desde un perfil; no hay solicitud confirmada que contrastar",
+            "violations": []
+          },
+          {
+            "rule": "catalog_existence",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "arithmetic_consistency",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "daily_energy",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "daily_protein",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "daily_fat",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "daily_carbs",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "exclusions",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "portion_bounds",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "meal_slots",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "weekly_variety",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "frequency_limits",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "preferences",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          }
+        ],
+        "daily_average": {
+          "energy_kcal": 0.0,
+          "protein_g": 0.0,
+          "carbs_g": 0.0,
+          "fat_g": 0.0
+        }
+      },
+      "times_ms": {
+        "optimization": 875.89,
+        "verification": 0.13,
+        "total": 876.23
+      },
+      "interpretation_ok": true,
+      "interpretation_mode": "reference",
+      "plan_expectation_ok": true,
+      "passed": true
+    },
+    {
+      "id": "c37",
+      "category": "incompatible",
+      "expect": "infeasible",
+      "raw_text": "Quiero un plan de 2000 kcal pero sin ningun grupo de alimentos.",
+      "notes": "Todas las categorias excluidas: no quedan alimentos elegibles.",
+      "interpretation": null,
+      "validation": {
+        "ready_for_optimization": true,
+        "missing_fields": [],
+        "energy": {
+          "declared_kcal": 2000.0,
+          "estimated_kcal": 2003.0,
+          "deviation_pct": 0.15,
+          "within_tolerance": true
+        },
+        "radm": [
+          {
+            "nutrient": "protein",
+            "value_pct_energy": 20.0,
+            "min_pct": 10.0,
+            "max_pct": 35.0,
+            "within_range": true
+          },
+          {
+            "nutrient": "fat",
+            "value_pct_energy": 30.15,
+            "min_pct": 20.0,
+            "max_pct": 35.0,
+            "within_range": true
+          },
+          {
+            "nutrient": "carbs",
+            "value_pct_energy": 50.0,
+            "min_pct": 45.0,
+            "max_pct": 65.0,
+            "within_range": true
+          }
+        ],
+        "grounding": {
+          "resolved": [],
+          "unresolved": []
+        },
+        "errors": [],
+        "warnings": []
+      },
+      "plan": {
+        "plan_id": "plan_19a824790012",
+        "solver_status": "infeasible",
+        "solver_message": "no quedan alimentos elegibles tras aplicar las exclusiones",
+        "solve_time_sec": 0.0,
+        "has_solution": false,
+        "outcome": "infeasible_proven",
+        "verification_status": "FAIL",
+        "passed_rules": 1,
+        "failed_rules": 1,
+        "checks": [
+          {
+            "rule": "plan_structure",
+            "status": "PASS",
+            "message": "infactibilidad demostrada con metadatos coherentes (termination=pre_modelo)",
+            "violations": []
+          },
+          {
+            "rule": "solution_available",
+            "status": "FAIL",
+            "message": "no existe plan semanal factible: el solver demostro infactibilidad",
+            "violations": [
+              "no existe plan semanal factible: el solver demostro infactibilidad"
+            ]
+          },
+          {
+            "rule": "profile_provenance",
+            "status": "SKIPPED",
+            "message": "plan generado directamente desde un perfil; no hay solicitud confirmada que contrastar",
+            "violations": []
+          },
+          {
+            "rule": "catalog_existence",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "arithmetic_consistency",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "daily_energy",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "daily_protein",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "daily_fat",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "daily_carbs",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "exclusions",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "portion_bounds",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "meal_slots",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "weekly_variety",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "frequency_limits",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "preferences",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          }
+        ],
+        "daily_average": {
+          "energy_kcal": 0.0,
+          "protein_g": 0.0,
+          "carbs_g": 0.0,
+          "fat_g": 0.0
+        }
+      },
+      "times_ms": {
+        "optimization": 0.07,
+        "verification": 0.09,
+        "total": 0.32
+      },
+      "interpretation_ok": true,
+      "interpretation_mode": "reference",
+      "plan_expectation_ok": true,
+      "passed": true
+    },
+    {
+      "id": "c38",
+      "category": "incompatible",
+      "expect": "infeasible",
+      "raw_text": "Plan de 1800 kcal sin cereales, tuberculos, leguminosas, carnes, pescados, huevos, lacteos, vegetales, frutas, grasas, frutos secos ni preparaciones.",
+      "notes": "Todas las categorias excluidas: no quedan alimentos elegibles.",
+      "interpretation": null,
+      "validation": {
+        "ready_for_optimization": true,
+        "missing_fields": [],
+        "energy": {
+          "declared_kcal": 1800.0,
+          "estimated_kcal": 1800.0,
+          "deviation_pct": 0.0,
+          "within_tolerance": true
+        },
+        "radm": [
+          {
+            "nutrient": "protein",
+            "value_pct_energy": 20.0,
+            "min_pct": 10.0,
+            "max_pct": 35.0,
+            "within_range": true
+          },
+          {
+            "nutrient": "fat",
+            "value_pct_energy": 30.0,
+            "min_pct": 20.0,
+            "max_pct": 35.0,
+            "within_range": true
+          },
+          {
+            "nutrient": "carbs",
+            "value_pct_energy": 50.0,
+            "min_pct": 45.0,
+            "max_pct": 65.0,
+            "within_range": true
+          }
+        ],
+        "grounding": {
+          "resolved": [],
+          "unresolved": []
+        },
+        "errors": [],
+        "warnings": []
+      },
+      "plan": {
+        "plan_id": "plan_303c31af66be",
+        "solver_status": "infeasible",
+        "solver_message": "no quedan alimentos elegibles tras aplicar las exclusiones",
+        "solve_time_sec": 0.0,
+        "has_solution": false,
+        "outcome": "infeasible_proven",
+        "verification_status": "FAIL",
+        "passed_rules": 1,
+        "failed_rules": 1,
+        "checks": [
+          {
+            "rule": "plan_structure",
+            "status": "PASS",
+            "message": "infactibilidad demostrada con metadatos coherentes (termination=pre_modelo)",
+            "violations": []
+          },
+          {
+            "rule": "solution_available",
+            "status": "FAIL",
+            "message": "no existe plan semanal factible: el solver demostro infactibilidad",
+            "violations": [
+              "no existe plan semanal factible: el solver demostro infactibilidad"
+            ]
+          },
+          {
+            "rule": "profile_provenance",
+            "status": "SKIPPED",
+            "message": "plan generado directamente desde un perfil; no hay solicitud confirmada que contrastar",
+            "violations": []
+          },
+          {
+            "rule": "catalog_existence",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "arithmetic_consistency",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "daily_energy",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "daily_protein",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "daily_fat",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "daily_carbs",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "exclusions",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "portion_bounds",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "meal_slots",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "weekly_variety",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "frequency_limits",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "preferences",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          }
+        ],
+        "daily_average": {
+          "energy_kcal": 0.0,
+          "protein_g": 0.0,
+          "carbs_g": 0.0,
+          "fat_g": 0.0
+        }
+      },
+      "times_ms": {
+        "optimization": 0.05,
+        "verification": 0.08,
+        "total": 0.24
+      },
+      "interpretation_ok": true,
+      "interpretation_mode": "reference",
+      "plan_expectation_ok": true,
+      "passed": true
+    },
+    {
+      "id": "c39",
+      "category": "incompatible",
+      "expect": "infeasible",
+      "raw_text": "Quiero solo 1200 kcal al dia con 300 g de grasa y 50 g de proteina.",
+      "notes": "La grasa sola aporta 2700 kcal, incompatible con 1200 kcal.",
+      "interpretation": null,
+      "validation": {
+        "ready_for_optimization": true,
+        "missing_fields": [],
+        "energy": {
+          "declared_kcal": 1200.0,
+          "estimated_kcal": 2900.0,
+          "deviation_pct": 141.67,
+          "within_tolerance": false
+        },
+        "radm": [
+          {
+            "nutrient": "protein",
+            "value_pct_energy": 16.67,
+            "min_pct": 10.0,
+            "max_pct": 35.0,
+            "within_range": true
+          },
+          {
+            "nutrient": "fat",
+            "value_pct_energy": 225.0,
+            "min_pct": 20.0,
+            "max_pct": 35.0,
+            "within_range": false
+          },
+          {
+            "nutrient": "carbs",
+            "value_pct_energy": 0.0,
+            "min_pct": 45.0,
+            "max_pct": 65.0,
+            "within_range": false
+          }
+        ],
+        "grounding": {
+          "resolved": [],
+          "unresolved": []
+        },
+        "errors": [],
+        "warnings": [
+          "macros y energia difieren en 141.7% (umbral 20%); se conserva el valor declarado",
+          "fat aporta 225.0% E, fuera del RADM 20-35% (VAREN 2018, Tablas 2, 6, 7, 8 y 9 (pp. 16-23))",
+          "carbs aporta 0.0% E, fuera del RADM 45-65% (VAREN 2018, Tablas 2, 6, 7, 8 y 9 (pp. 16-23))"
+        ]
+      },
+      "plan": {
+        "plan_id": "plan_b4569ec16b6d",
+        "solver_status": "infeasible",
+        "solver_message": "el solver demostro que el perfil es infactible",
+        "solve_time_sec": 0.969,
+        "has_solution": false,
+        "outcome": "infeasible_proven",
+        "verification_status": "FAIL",
+        "passed_rules": 1,
+        "failed_rules": 1,
+        "checks": [
+          {
+            "rule": "plan_structure",
+            "status": "PASS",
+            "message": "infactibilidad demostrada con metadatos coherentes (termination=infeasible)",
+            "violations": []
+          },
+          {
+            "rule": "solution_available",
+            "status": "FAIL",
+            "message": "no existe plan semanal factible: el solver demostro infactibilidad",
+            "violations": [
+              "no existe plan semanal factible: el solver demostro infactibilidad"
+            ]
+          },
+          {
+            "rule": "profile_provenance",
+            "status": "SKIPPED",
+            "message": "plan generado directamente desde un perfil; no hay solicitud confirmada que contrastar",
+            "violations": []
+          },
+          {
+            "rule": "catalog_existence",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "arithmetic_consistency",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "daily_energy",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "daily_protein",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "daily_fat",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "daily_carbs",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "exclusions",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "portion_bounds",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "meal_slots",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "weekly_variety",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "frequency_limits",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "preferences",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          }
+        ],
+        "daily_average": {
+          "energy_kcal": 0.0,
+          "protein_g": 0.0,
+          "carbs_g": 0.0,
+          "fat_g": 0.0
+        }
+      },
+      "times_ms": {
+        "optimization": 1126.14,
+        "verification": 0.11,
+        "total": 1126.41
+      },
+      "interpretation_ok": true,
+      "interpretation_mode": "reference",
+      "plan_expectation_ok": true,
+      "passed": true
+    },
+    {
+      "id": "c40",
+      "category": "incompatible",
+      "expect": "infeasible",
+      "raw_text": "Necesito 1500 kcal diarias con 400 g de proteina.",
+      "notes": "La proteina sola aporta 1600 kcal, por encima del objetivo.",
+      "interpretation": null,
+      "validation": {
+        "ready_for_optimization": true,
+        "missing_fields": [],
+        "energy": {
+          "declared_kcal": 1500.0,
+          "estimated_kcal": 2270.0,
+          "deviation_pct": 51.33,
+          "within_tolerance": false
+        },
+        "radm": [
+          {
+            "nutrient": "protein",
+            "value_pct_energy": 106.67,
+            "min_pct": 10.0,
+            "max_pct": 35.0,
+            "within_range": false
+          },
+          {
+            "nutrient": "fat",
+            "value_pct_energy": 18.0,
+            "min_pct": 20.0,
+            "max_pct": 35.0,
+            "within_range": false
+          },
+          {
+            "nutrient": "carbs",
+            "value_pct_energy": 26.67,
+            "min_pct": 45.0,
+            "max_pct": 65.0,
+            "within_range": false
+          }
+        ],
+        "grounding": {
+          "resolved": [],
+          "unresolved": []
+        },
+        "errors": [],
+        "warnings": [
+          "macros y energia difieren en 51.3% (umbral 20%); se conserva el valor declarado",
+          "protein aporta 106.7% E, fuera del RADM 10-35% (VAREN 2018, Tablas 2, 6, 7, 8 y 9 (pp. 16-23))",
+          "fat aporta 18.0% E, fuera del RADM 20-35% (VAREN 2018, Tablas 2, 6, 7, 8 y 9 (pp. 16-23))",
+          "carbs aporta 26.7% E, fuera del RADM 45-65% (VAREN 2018, Tablas 2, 6, 7, 8 y 9 (pp. 16-23))"
+        ]
+      },
+      "plan": {
+        "plan_id": "plan_6b08bc055f61",
+        "solver_status": "infeasible",
+        "solver_message": "el solver demostro que el perfil es infactible",
+        "solve_time_sec": 1.584,
+        "has_solution": false,
+        "outcome": "infeasible_proven",
+        "verification_status": "FAIL",
+        "passed_rules": 1,
+        "failed_rules": 1,
+        "checks": [
+          {
+            "rule": "plan_structure",
+            "status": "PASS",
+            "message": "infactibilidad demostrada con metadatos coherentes (termination=infeasible)",
+            "violations": []
+          },
+          {
+            "rule": "solution_available",
+            "status": "FAIL",
+            "message": "no existe plan semanal factible: el solver demostro infactibilidad",
+            "violations": [
+              "no existe plan semanal factible: el solver demostro infactibilidad"
+            ]
+          },
+          {
+            "rule": "profile_provenance",
+            "status": "SKIPPED",
+            "message": "plan generado directamente desde un perfil; no hay solicitud confirmada que contrastar",
+            "violations": []
+          },
+          {
+            "rule": "catalog_existence",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "arithmetic_consistency",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "daily_energy",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "daily_protein",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "daily_fat",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "daily_carbs",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "exclusions",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "portion_bounds",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "meal_slots",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "weekly_variety",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "frequency_limits",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          },
+          {
+            "rule": "preferences",
+            "status": "SKIPPED",
+            "message": "omitida porque el plan no contiene solucion",
+            "violations": []
+          }
+        ],
+        "daily_average": {
+          "energy_kcal": 0.0,
+          "protein_g": 0.0,
+          "carbs_g": 0.0,
+          "fat_g": 0.0
+        }
+      },
+      "times_ms": {
+        "optimization": 1706.07,
+        "verification": 0.21,
+        "total": 1706.51
+      },
+      "interpretation_ok": true,
+      "interpretation_mode": "reference",
+      "plan_expectation_ok": true,
+      "passed": true
+    }
+  ]
+}

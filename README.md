@@ -3,8 +3,7 @@
 Planificacion nutricional semanal personalizada y verificable para adultos activos.
 
 Repositorio monorepo con backend FastAPI, catalogo de alimentos derivado de la
-Tabla de Composicion de Alimentos (INN Venezuela, revision 2012) y, mas adelante,
-frontend React.
+Tabla de Composicion de Alimentos (INN Venezuela, revision 2012) y frontend React.
 
 ## Estructura
 
@@ -13,7 +12,7 @@ backend/     API FastAPI (Python 3.12+, Pydantic v2)
 data/        catalogo curado, datos crudos y casos de evaluacion
 docs/        referencias bibliograficas
 scripts/     extraccion, validacion y comparacion de modelos
-frontend/    React + Vite + TS (Fase 5)
+frontend/    React 19 + Vite + TypeScript + Tailwind (Fase 5)
 ```
 
 ## Arranque local
@@ -33,6 +32,34 @@ docker compose up --build
 ```
 
 API en `http://localhost:8000` y documentacion en `http://localhost:8000/docs`.
+
+### Frontend (Fase 5)
+
+El frontend vive en `frontend/` y consume la API mediante tipos generados desde
+OpenAPI. Incluye tres vistas: solicitud en lenguaje natural, revision HITL del
+perfil y plan semanal con el reporte del verificador.
+
+```bash
+cd frontend
+npm install
+npm run dev          # http://localhost:5173
+npm run typecheck
+npm run lint
+npm test
+npm run build
+```
+
+`VITE_API_BASE_URL` permite apuntar a otra API (por defecto
+`http://localhost:8000`). Para regenerar los tipos desde una API en ejecucion:
+
+```bash
+curl http://localhost:8000/openapi.json -o openapi.json
+npm run generate:types
+```
+
+Si no hay claves de LLM configuradas, la interfaz ofrece el **modo demo**: una
+interpretacion local y determinista que permite recorrer el flujo completo sin
+inventar datos nutricionales (el perfil queda marcado como demo).
 
 ## Configuracion del interprete
 
@@ -136,6 +163,36 @@ uv run pytest -m live    # comparacion real; requiere API keys
 uv run ruff check .
 uv run mypy app tests
 ```
+
+## Evaluacion experimental (Fase 6)
+
+`data/evaluation/cases_40.json` contiene el banco de 40 solicitudes sinteticas:
+10 completas, 10 ambiguas, 10 con datos faltantes y 10 incompatibles. Cada caso
+incluye su perfil de referencia (*ground truth*) y el resultado esperado.
+
+`scripts/run_evaluation.py` ejecuta el banco, mide tiempos por etapa y guarda
+`evaluation_runs` en MongoDB (si esta disponible) y exportaciones JSON/CSV en
+`data/evaluation/runs/`:
+
+```bash
+# Modo reproducible sin red ni claves: optimiza los perfiles de referencia
+uv run --project backend python scripts/run_evaluation.py
+
+# Evaluacion real del interprete LLM
+uv run --project backend python scripts/run_evaluation.py \
+  --interpreter llm --provider gemini --model gemini-2.5-flash
+
+# Prueba de humo determinista del pipeline completo
+uv run --project backend python scripts/run_evaluation.py --interpreter mock
+
+# Forzar fallo si algun caso no cumple la expectativa (util en CI)
+uv run --project backend python scripts/run_evaluation.py --fail-on-mismatch
+```
+
+Metricas agregadas: fidelidad de interpretacion, tasa de planes optimos y
+verificados, deteccion de ambiguedades/datos faltantes/infactibilidad y tiempos
+medios de interpretacion, optimizacion y verificacion. La corrida de referencia
+queda versionada en `data/evaluation/reference_run.json` y `.csv`.
 
 ## Comparacion de modelos (Fase 6)
 
