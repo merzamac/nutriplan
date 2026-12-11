@@ -49,6 +49,14 @@ npm test
 npm run build
 ```
 
+E2E con Playwright (requiere backend en `:8000` y `npx playwright install chromium`):
+
+```bash
+npm run test:e2e
+# o reutilizar Microsoft Edge en Windows
+PW_CHANNEL=msedge npm run test:e2e
+```
+
 `VITE_API_BASE_URL` permite apuntar a otra API (por defecto
 `http://localhost:8000`). Para regenerar los tipos desde una API en ejecucion:
 

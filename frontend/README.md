@@ -18,6 +18,7 @@ npm run dev          # http://localhost:5173
 npm run typecheck
 npm run lint
 npm test
+npm run test:e2e      # requiere backend en :8000 y navegador instalado
 npm run build
 ```
 
