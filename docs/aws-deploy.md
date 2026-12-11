@@ -43,6 +43,20 @@ Crea el entorno `production` (opcionalmente con **Required reviewers** para apro
 | Secret | `GEMINI_API_KEY` | Clave de Google AI Studio (opcional) |
 | Secret | `OPENROUTER_API_KEY` | Clave de OpenRouter (opcional) |
 
+### Carga automatica desde `.env`
+
+Si prefieres no copiar valores a mano, instala GitHub CLI, autenticate y ejecuta:
+
+```powershell
+winget install --id GitHub.cli
+gh auth login
+uv run --project backend python scripts/push_github_secrets.py --dry-run
+uv run --project backend python scripts/push_github_secrets.py
+```
+
+El script lee `.env` y publica solo las claves presentes, sin imprimir sus
+valores. Omite `MONGO_URI` si apunta a `localhost`.
+
 ## 4. Primer despliegue
 
 1. Haz `git push -u origin main`: `ci.yml` validara `ruff`, `mypy`, `pytest`, `catalog.json`, el banco de evaluacion y el build Docker.
