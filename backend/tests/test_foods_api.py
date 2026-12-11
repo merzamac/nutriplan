@@ -1,8 +1,40 @@
 from fastapi.testclient import TestClient
 
+from app.api.deps import get_food_repository
 from app.main import app
+from app.schemas.food import FoodItem
 
 client = TestClient(app)
+
+
+class _StubRepository:
+    def list(
+        self,
+        *,
+        category: str | None = None,
+        meal_slot: str | None = None,
+        tag: str | None = None,
+        query: str | None = None,
+        offset: int = 0,
+        limit: int | None = None,
+    ) -> list[FoodItem]:
+        return []
+
+    def get(self, food_id: str) -> FoodItem | None:
+        return None
+
+    def count(self) -> int:
+        return 0
+
+
+def test_endpoints_usan_el_repositorio_compartido() -> None:
+    app.dependency_overrides[get_food_repository] = _StubRepository
+    try:
+        assert client.get("/api/v1/foods").json() == []
+        assert client.get("/api/v1/foods/no-existe").status_code == 404
+    finally:
+        app.dependency_overrides.pop(get_food_repository, None)
+
 
 
 def test_listado_por_defecto_devuelve_50() -> None:

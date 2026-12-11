@@ -11,6 +11,7 @@ from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
 
 Provider = Literal["gemini", "openrouter"]
+StorageBackend = Literal["json", "mongo"]
 SolverName = Literal["appsi_highs"]
 
 
@@ -32,6 +33,8 @@ class Settings(BaseSettings):
     )
 
     app_env: str = "local"
+    storage_backend: StorageBackend = "json"
+    cors_origins: Annotated[list[str], NoDecode] = ["http://localhost:5173"]
     catalog_path: Path = PROJECT_ROOT / "data" / "catalog.json"
     requests_path: Path = PROJECT_ROOT / "data" / "requests"
     plans_path: Path = PROJECT_ROOT / "data" / "plans"
@@ -73,7 +76,7 @@ class Settings(BaseSettings):
             return value
         return (PROJECT_ROOT / value).resolve()
 
-    @field_validator("gemini_models", "openrouter_models", mode="before")
+    @field_validator("gemini_models", "openrouter_models", "cors_origins", mode="before")
     @classmethod
     def split_csv(cls, value: object) -> object:
         if isinstance(value, str):
@@ -81,7 +84,7 @@ class Settings(BaseSettings):
             return [item for item in items if item]
         return value
 
-    @field_validator("gemini_models", "openrouter_models")
+    @field_validator("gemini_models", "openrouter_models", "cors_origins")
     @classmethod
     def dedupe(cls, value: list[str]) -> list[str]:
         seen: set[str] = set()

@@ -61,3 +61,11 @@ def test_rutas_relativas_se_resuelven_desde_la_raiz_del_proyecto() -> None:
     assert settings.catalog_path.is_absolute()
     assert settings.catalog_path.name == "catalog.json"
     assert settings.requests_path.is_absolute()
+
+
+def test_cors_origins_acepta_csv_y_elimina_duplicados() -> None:
+    settings = build_settings(
+        cors_origins="https://app.example.com, http://localhost:5173, https://app.example.com"
+    )
+    assert settings.cors_origins == ["https://app.example.com", "http://localhost:5173"]
+    assert settings.storage_backend == "json"

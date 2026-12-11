@@ -2,18 +2,26 @@
 
 from __future__ import annotations
 
-from typing import Annotated
+from typing import Annotated, Any
 
 from fastapi import Depends
+from pymongo import MongoClient
+from pymongo.database import Database
 
 from app.core.config import Settings, settings
 from app.interpreter.factory import InterpreterFactory, SettingsInterpreterFactory
 from app.optimizer.weekly import WeeklyPlanOptimizer
 from app.repositories.food_repository import FoodRepository, JsonFoodRepository
+from app.repositories.mongo_repository import (
+    MongoFoodRepository,
+    MongoPlanRepository,
+    MongoRequestRepository,
+)
 from app.repositories.plan_repository import JsonPlanRepository, PlanRepository
 from app.repositories.request_repository import JsonRequestRepository, RequestRepository
 from app.verifier.audit import PlanVerifier
 
+_mongo_client: MongoClient[dict[str, Any]] | None = None
 _food_repository: FoodRepository | None = None
 _request_repository: RequestRepository | None = None
 _plan_repository: PlanRepository | None = None
@@ -26,24 +34,43 @@ def get_settings() -> Settings:
     return settings
 
 
+def get_mongo_database() -> Database[dict[str, Any]]:
+    global _mongo_client
+    if _mongo_client is None:
+        _mongo_client = MongoClient(settings.mongo_uri, serverSelectionTimeoutMS=5000)
+    return _mongo_client[settings.mongo_db_name]
+
+
 def get_food_repository() -> FoodRepository:
     global _food_repository
     if _food_repository is None:
-        _food_repository = JsonFoodRepository(settings.catalog_path)
+        if settings.storage_backend == "mongo":
+            repo = MongoFoodRepository(get_mongo_database())
+            if repo.count() == 0:
+                repo.seed(JsonFoodRepository(settings.catalog_path).list(limit=None))
+            _food_repository = repo
+        else:
+            _food_repository = JsonFoodRepository(settings.catalog_path)
     return _food_repository
 
 
 def get_request_repository() -> RequestRepository:
     global _request_repository
     if _request_repository is None:
-        _request_repository = JsonRequestRepository(settings.requests_path)
+        if settings.storage_backend == "mongo":
+            _request_repository = MongoRequestRepository(get_mongo_database())
+        else:
+            _request_repository = JsonRequestRepository(settings.requests_path)
     return _request_repository
 
 
 def get_plan_repository() -> PlanRepository:
     global _plan_repository
     if _plan_repository is None:
-        _plan_repository = JsonPlanRepository(settings.plans_path)
+        if settings.storage_backend == "mongo":
+            _plan_repository = MongoPlanRepository(get_mongo_database())
+        else:
+            _plan_repository = JsonPlanRepository(settings.plans_path)
     return _plan_repository
 
 

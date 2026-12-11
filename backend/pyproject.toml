@@ -12,6 +12,7 @@ dependencies = [
     "google-genai>=1.0",
     "pyomo>=6.7",
     "highspy>=1.7",
+    "pymongo>=4.10",
 ]
 
 [dependency-groups]
