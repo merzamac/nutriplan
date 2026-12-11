@@ -209,5 +209,5 @@ uv run --project backend python scripts/compare_llms.py \
 ## CI/CD y Despliegue en AWS
 
 - **CI (`.github/workflows/ci.yml`):** ejecuta `ruff`, `mypy --strict`, `pytest`, validacion de `data/catalog.json`, build/smoke test Docker y verificacion condicional del frontend.
-- **CD (`.github/workflows/cd.yml`):** autenticado mediante **GitHub OIDC** hacia AWS, publica la imagen en **Amazon ECR**, despliega el stack CloudFormation (`infra/app-stack.yaml` con **AWS Lambda Function URL** + **S3/CloudFront**) y sincroniza el frontend.
+- **CD (`.github/workflows/cd.yml`):** autenticado mediante **GitHub OIDC** hacia AWS, publica la imagen en **Amazon ECR**, despliega el stack CloudFormation (`infra/app-stack.yaml` con **AWS Lambda Function URL** + **S3/CloudFront**) y sincroniza el frontend. El disparo automatico tras CI esta desactivado hasta configurar AWS; por ahora se ejecuta con `workflow_dispatch`.
 - Guia de configuracion inicial: [docs/aws-deploy.md](docs/aws-deploy.md).

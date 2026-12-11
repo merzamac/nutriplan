@@ -1,9 +1,12 @@
 name: CD
 
 on:
-  workflow_run:
-    workflows: ["CI"]
-    types: [completed]
+  # El despliegue automatico se habilita cuando AWS, OIDC y los secretos del
+  # environment `production` esten configurados (ver docs/aws-deploy.md).
+  # Descomentar el bloque workflow_run para desplegar tras cada CI en main.
+  # workflow_run:
+  #   workflows: ["CI"]
+  #   types: [completed]
   workflow_dispatch:
 
 permissions:

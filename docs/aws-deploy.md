@@ -45,8 +45,8 @@ Crea el entorno `production` (opcionalmente con **Required reviewers** para apro
 
 ## 4. Primer despliegue
 
-1. Haz `git push -u origin main`: `ci.yml` validara `ruff`, `mypy`, `pytest`, `catalog.json` y el build Docker.
-2. Ejecuta `cd.yml` (automatico en `main` o desde `Actions -> CD -> Run workflow`).
+1. Haz `git push -u origin main`: `ci.yml` validara `ruff`, `mypy`, `pytest`, `catalog.json`, el banco de evaluacion y el build Docker.
+2. Ejecuta `cd.yml` manualmente desde `Actions -> CD -> Run workflow` (el disparo automatico tras CI queda comentado hasta completar esta configuracion; descomenta `workflow_run` en `.github/workflows/cd.yml` para habilitarlo).
 3. Una vez desplegado, siembra el catalogo en Atlas si prefieres poblarlo por adelantado (aunque el backend tambien siembra `foods` automaticamente si la coleccion esta vacia):
 
 ```powershell
