@@ -1,0 +1,182 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Stack Cloud-Native de NutriPlan (Lambda Container + Function URL + S3 + CloudFront)
+
+Parameters:
+  ProjectName:
+    Type: String
+    Default: nutriplan
+  ImageUri:
+    Type: String
+    Description: URI completa de la imagen Docker en Amazon ECR
+  MongoUri:
+    Type: String
+    NoEcho: true
+    Description: Cadena de conexion a MongoDB Atlas
+  MongoDbName:
+    Type: String
+    Default: nutriplan
+  LlmProvider:
+    Type: String
+    Default: gemini
+    AllowedValues:
+      - gemini
+      - openrouter
+  GeminiApiKey:
+    Type: String
+    NoEcho: true
+    Default: ""
+  OpenRouterApiKey:
+    Type: String
+    NoEcho: true
+    Default: ""
+
+Resources:
+  FrontendBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub "${ProjectName}-frontend-${AWS::AccountId}-${AWS::Region}"
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+
+  FrontendOAC:
+    Type: AWS::CloudFront::OriginAccessControl
+    Properties:
+      OriginAccessControlConfig:
+        Name: !Sub "${ProjectName}-frontend-oac"
+        OriginAccessControlOriginType: s3
+        SigningBehavior: always
+        SigningProtocol: sigv4
+
+  FrontendDistribution:
+    Type: AWS::CloudFront::Distribution
+    Properties:
+      DistributionConfig:
+        Enabled: true
+        DefaultRootObject: index.html
+        PriceClass: PriceClass_100
+        Origins:
+          - Id: S3FrontendOrigin
+            DomainName: !GetAtt FrontendBucket.RegionalDomainName
+            OriginAccessControlId: !GetAtt FrontendOAC.Id
+            S3OriginConfig:
+              OriginAccessIdentity: ""
+        DefaultCacheBehavior:
+          TargetOriginId: S3FrontendOrigin
+          ViewerProtocolPolicy: redirect-to-https
+          AllowedMethods:
+            - GET
+            - HEAD
+            - OPTIONS
+          CachedMethods:
+            - GET
+            - HEAD
+          # Politica administrada CachingOptimized de AWS CloudFront
+          CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6
+        CustomErrorResponses:
+          - ErrorCode: 403
+            ResponseCode: 200
+            ResponsePagePath: /index.html
+          - ErrorCode: 404
+            ResponseCode: 200
+            ResponsePagePath: /index.html
+
+  FrontendBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref FrontendBucket
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: cloudfront.amazonaws.com
+            Action: s3:GetObject
+            Resource: !Sub "${FrontendBucket.Arn}/*"
+            Condition:
+              StringEquals:
+                AWS:SourceArn: !Sub "arn:aws:cloudfront::${AWS::AccountId}:distribution/${FrontendDistribution}"
+
+  BackendLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/${ProjectName}-api"
+      RetentionInDays: 14
+
+  BackendExecutionRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Sub "${ProjectName}-lambda-exec"
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: lambda.amazonaws.com
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
+
+  BackendFunction:
+    Type: AWS::Lambda::Function
+    DependsOn: BackendLogGroup
+    Properties:
+      FunctionName: !Sub "${ProjectName}-api"
+      PackageType: Image
+      Architectures:
+        - x86_64
+      Code:
+        ImageUri: !Ref ImageUri
+      Role: !GetAtt BackendExecutionRole.Arn
+      MemorySize: 2048
+      Timeout: 120
+      Environment:
+        Variables:
+          APP_ENV: production
+          STORAGE_BACKEND: mongo
+          MONGO_URI: !Ref MongoUri
+          MONGO_DB_NAME: !Ref MongoDbName
+          CATALOG_PATH: /app/data/catalog.json
+          CORS_ORIGINS: !Sub "https://${FrontendDistribution.DomainName}"
+          LLM_PROVIDER: !Ref LlmProvider
+          GEMINI_API_KEY: !Ref GeminiApiKey
+          OPENROUTER_API_KEY: !Ref OpenRouterApiKey
+
+  BackendFunctionUrl:
+    Type: AWS::Lambda::Url
+    Properties:
+      TargetFunctionArn: !GetAtt BackendFunction.Arn
+      AuthType: NONE
+
+  BackendFunctionUrlPermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !GetAtt BackendFunction.Arn
+      Action: lambda:InvokeFunctionUrl
+      Principal: "*"
+      FunctionUrlAuthType: NONE
+
+  # Una Function URL con AuthType=NONE exige ambos permisos en la politica
+  # basada en recursos: InvokeFunctionUrl e InvokeFunction.
+  BackendFunctionInvokePermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !GetAtt BackendFunction.Arn
+      Action: lambda:InvokeFunction
+      Principal: "*"
+
+Outputs:
+  BackendFunctionUrl:
+    Description: URL HTTPS publica de la API en AWS Lambda
+    Value: !GetAtt BackendFunctionUrl.FunctionUrl
+  FrontendBucketName:
+    Description: Nombre del bucket S3 privado para el frontend
+    Value: !Ref FrontendBucket
+  CloudFrontDistributionId:
+    Description: ID de distribucion CloudFront para invalidaciones
+    Value: !Ref FrontendDistribution
+  CloudFrontUrl:
+    Description: URL HTTPS publica del frontend en CloudFront
+    Value: !Sub "https://${FrontendDistribution.DomainName}"

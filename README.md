@@ -26,6 +26,12 @@ uv run pytest
 uv run uvicorn app.main:app --reload
 ```
 
+### Arranque con Docker Compose (API + MongoDB local)
+
+```bash
+docker compose up --build
+```
+
 API en `http://localhost:8000` y documentacion en `http://localhost:8000/docs`.
 
 ## Configuracion del interprete
@@ -142,3 +148,9 @@ uv run --project backend python scripts/compare_llms.py \
   --provider gemini --model gemini-2.5-flash \
   --provider openrouter --model openrouter/free
 ```
+
+## CI/CD y Despliegue en AWS
+
+- **CI (`.github/workflows/ci.yml`):** ejecuta `ruff`, `mypy --strict`, `pytest`, validacion de `data/catalog.json`, build/smoke test Docker y verificacion condicional del frontend.
+- **CD (`.github/workflows/cd.yml`):** autenticado mediante **GitHub OIDC** hacia AWS, publica la imagen en **Amazon ECR**, despliega el stack CloudFormation (`infra/app-stack.yaml` con **AWS Lambda Function URL** + **S3/CloudFront**) y sincroniza el frontend.
+- Guia de configuracion inicial: [docs/aws-deploy.md](docs/aws-deploy.md).

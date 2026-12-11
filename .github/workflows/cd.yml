@@ -1,0 +1,147 @@
+name: CD
+
+on:
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: cd-production
+  cancel-in-progress: false
+
+jobs:
+  deploy-backend:
+    if: |
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+    outputs:
+      backend_url: ${{ steps.stack.outputs.backend_url }}
+      frontend_bucket: ${{ steps.stack.outputs.frontend_bucket }}
+      cloudfront_id: ${{ steps.stack.outputs.cloudfront_id }}
+      cloudfront_url: ${{ steps.stack.outputs.cloudfront_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Autenticar en AWS via OIDC
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      - name: Iniciar sesion en Amazon ECR
+        id: login-ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Configurar Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build y Push de imagen a ECR
+        id: build
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: backend/Dockerfile
+          push: true
+          tags: |
+            ${{ steps.login-ecr.outputs.registry }}/${{ vars.ECR_REPOSITORY }}:${{ github.sha }}
+            ${{ steps.login-ecr.outputs.registry }}/${{ vars.ECR_REPOSITORY }}:latest
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Desplegar stack CloudFormation
+        run: |
+          IMAGE_URI="${{ steps.login-ecr.outputs.registry }}/${{ vars.ECR_REPOSITORY }}:${{ github.sha }}"
+          aws cloudformation deploy \
+            --stack-name "${{ vars.CLOUDFORMATION_STACK }}" \
+            --template-file infra/app-stack.yaml \
+            --capabilities CAPABILITY_NAMED_IAM \
+            --no-fail-on-empty-changeset \
+            --parameter-overrides \
+              ImageUri="${IMAGE_URI}" \
+              MongoUri="${{ secrets.MONGO_URI }}" \
+              LlmProvider="${{ vars.LLM_PROVIDER || 'gemini' }}" \
+              GeminiApiKey="${{ secrets.GEMINI_API_KEY }}" \
+              OpenRouterApiKey="${{ secrets.OPENROUTER_API_KEY }}"
+
+      - name: Leer outputs del stack y verificar /health
+        id: stack
+        run: |
+          STACK_NAME="${{ vars.CLOUDFORMATION_STACK }}"
+          get_out() {
+            aws cloudformation describe-stacks \
+              --stack-name "$STACK_NAME" \
+              --query "Stacks[0].Outputs[?OutputKey=='$1'].OutputValue" \
+              --output text
+          }
+          BACKEND_URL="$(get_out BackendFunctionUrl)"
+          echo "backend_url=${BACKEND_URL}" >> "$GITHUB_OUTPUT"
+          echo "frontend_bucket=$(get_out FrontendBucketName)" >> "$GITHUB_OUTPUT"
+          echo "cloudfront_id=$(get_out CloudFrontDistributionId)" >> "$GITHUB_OUTPUT"
+          echo "cloudfront_url=$(get_out CloudFrontUrl)" >> "$GITHUB_OUTPUT"
+          for attempt in $(seq 1 20); do
+            if curl -fsS "${BACKEND_URL%/}/health"; then
+              exit 0
+            fi
+            echo "esperando /health (intento ${attempt}/20)..."
+            sleep 5
+          done
+          echo "el backend no respondio /health tras 100 s"
+          exit 1
+
+  deploy-frontend:
+    runs-on: ubuntu-latest
+    needs: deploy-backend
+    environment:
+      name: production
+      url: ${{ needs.deploy-backend.outputs.cloudfront_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Detectar frontend (Fase 5)
+        id: check
+        run: |
+          if [ -f frontend/package.json ]; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Configurar Node.js
+        if: steps.check.outputs.exists == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Build de produccion del frontend
+        if: steps.check.outputs.exists == 'true'
+        working-directory: frontend
+        env:
+          VITE_API_BASE_URL: ${{ needs.deploy-backend.outputs.backend_url }}
+        run: |
+          npm ci
+          npm run build
+
+      - name: Autenticar en AWS via OIDC
+        if: steps.check.outputs.exists == 'true'
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      - name: Subir estaticos a S3 e invalidar CloudFront
+        if: steps.check.outputs.exists == 'true'
+        run: |
+          aws s3 sync frontend/dist "s3://${{ needs.deploy-backend.outputs.frontend_bucket }}" --delete
+          aws cloudfront create-invalidation \
+            --distribution-id "${{ needs.deploy-backend.outputs.cloudfront_id }}" \
+            --paths "/*"
